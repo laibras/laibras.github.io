@@ -72,13 +72,12 @@ a:hover { color: var(--destaque); }
   margin: 0 0 24px; max-width: 14ch; letter-spacing: -0.01em;
 }
 .abertura p { font-size: 20px; color: var(--faixa-suave); max-width: 46ch; margin: 0; }
-/* textura de agregados ao fundo da abertura */
-.abertura .textura {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-}
-.textura .a1 { fill: var(--agregado); }
-.textura .a2 { fill: var(--agregado-2); }
-.textura .faixa-pista { fill: var(--destaque); }
+/* perfil da superfície ao pé da abertura (a versão antiga, com pedrinhas, está em _materiais/hero-pedrinhas-antigo.html) */
+.abertura { padding-bottom: 150px; }
+.abertura .perfil-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ph-solo { fill: #2a343a; }
+.ph-linha { fill: none; stroke: #8fa3ae; stroke-width: 2; }
+.ph-nivel { stroke: var(--faixa-rotulo); stroke-width: 1.5; stroke-dasharray: 6 8; opacity: .6; }
 .abertura .container { z-index: 1; }
 .abertura h1, .abertura p { text-shadow: 0 1px 12px var(--faixa); }
 
@@ -151,7 +150,7 @@ a:hover { color: var(--destaque); }
 .texto p { margin: 0 0 18px; }
 
 figure { margin: 40px 0; }
-figure.largo { margin-left: calc(50% - min(50vw, 540px) + 12px); margin-right: calc(50% - min(50vw, 540px) + 12px); }
+figure.largo, div.largo { margin-left: calc(50% - min(50vw, 540px) + 12px); margin-right: calc(50% - min(50vw, 540px) + 12px); }
 figure img { border-radius: 6px; border: 1px solid var(--linha); background: var(--figura-fundo); }
 figcaption { font-size: 14px; color: var(--suave); margin-top: 10px; }
 figcaption b { color: var(--texto); }
@@ -184,6 +183,7 @@ blockquote {
 
 /* ---------- Rodapé ---------- */
 .rodape { border-top: 1px solid var(--linha); padding: 32px 0 48px; margin-top: 80px; color: var(--suave); font-size: 14px; }
+.rodape-colado { margin-top: 0; }
 .rodape .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Gráficos feitos em HTML/SVG ---------- */
@@ -252,15 +252,18 @@ blockquote {
 .verso p { margin: 0; font-size: 15px; line-height: 1.5; }
 .verso .passo-n { font-size: 14px; font-weight: 600; margin-bottom: auto; opacity: .85; }
 /* cores: cinza, laranja, cinza, azul — o verso inverte */
-.c1 .frente, .c3 .frente { background: #c9d3d9; color: #1d2326; }
-.c1 .verso, .c3 .verso   { background: #1d2326; color: #e4e9ec; }
+.c1 .frente { background: #c9d3d9; color: #1d2326; }
+.c1 .verso  { background: #1d2326; color: #e4e9ec; }
+.c3 .frente { background: var(--faixa); color: #fff; }
+.c3 .verso  { background: #fff; color: #1d2326; }
+.c3 .verso .passo-n { color: var(--faixa); }
 .c2 .frente { background: var(--destaque); color: #fff; }
 .c2 .verso  { background: #fff; color: #1d2326; }
 .c2 .verso .passo-n { color: var(--destaque); }
 .c4 .frente { background: var(--destaque-2); color: #fff; }
 .c4 .verso  { background: #fff; color: #1d2326; }
 .c4 .verso .passo-n { color: var(--destaque-2); }
-.c1 .verso .passo-n, .c3 .verso .passo-n { color: #ff9a5c; }
+.c1 .verso .passo-n { color: #ff9a5c; }
 .passos-dica { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
 @media (max-width: 860px) { .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .card h3 { font-size: 18px; } .verso p { font-size: 13px; } .verso h3 { font-size: 16px; } .frente, .verso { padding: 14px; } }
@@ -283,6 +286,15 @@ blockquote {
 .soma { font-size: 32px; }
 .formula sub { font-size: .6em; vertical-align: -0.4em; }
 .formula small { flex-basis: 100%; font-family: var(--fonte-texto); font-size: 14px; color: var(--suave); }
+/* animação do MPD com as fórmulas ao lado, em tom discreto */
+.mpd-grade { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 28px; margin-bottom: 32px; }
+.mpd-grade > figure { margin: 0; }
+.mpd-grade .formulas { margin: 0; gap: 14px; grid-template-rows: repeat(3, 1fr); }
+.mpd-grade .formula { align-content: center; font-size: 18px; gap: 6px 8px; padding: 12px 14px; border-left-width: 1px; background: transparent; }
+.mpd-grade .soma { font-size: 24px; }
+.mpd-grade .frac i:first-child { border-bottom-width: 1.5px; }
+.mpd-grade .formula small { font-size: 13px; line-height: 1.45; }
+@media (max-width: 900px) { .mpd-grade { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Mancha de areia: foto + corte ---------- */
 .mancha-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; }
