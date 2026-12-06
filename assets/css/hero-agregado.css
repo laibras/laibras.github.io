@@ -1,0 +1,16 @@
+/* =========================================================
+   HERO ALTERNATIVO: "Agregado natural" (guardado para depois)
+   Fundo claro com pedrinhas em tons de granito e brita.
+   Para usar: no <head> do index.html, logo DEPOIS do style.css, adicione
+   <link rel="stylesheet" href="assets/css/hero-agregado.css">
+   Para voltar ao grafite, é só apagar essa linha.
+   ========================================================= */
+.abertura {
+  --faixa: #f3f2ee; --faixa-fundo: none;
+  --faixa-texto: #1d2326; --faixa-suave: #4f585d; --faixa-rotulo: #f26b1d;
+  --agregado: #d9d5cc; --agregado-2: #cfd3d6;
+}
+.textura polygon:nth-child(3n) { fill: #e3cfc2; }
+.textura polygon:nth-child(5n) { fill: #c9ccc4; }
+.textura polygon:nth-child(7n) { fill: #e6dcc4; }
+.textura polygon:nth-child(11n) { fill: #b9bfc3; }
