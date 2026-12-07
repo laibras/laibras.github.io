@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /projetos/_modelo/
+
+Sitemap: https://laibras.github.io/sitemap.xml

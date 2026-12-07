@@ -3,12 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Macrotextura de pavimentos por fotogrametria · Roberto</title>
-  <meta name="description" content="Uma técnica de baixo custo para medir a macrotextura de pavimentos: fotos de celular, modelo 3D e cálculo do MPD em Python.">
+  <title>Medindo a textura do pavimento com fotos de celular · Roberto</title>
+  <meta name="description" content="Fotos de celular viram um modelo 3D do pavimento e medem sua macrotextura (MPD), com resultado próximo ao de um equipamento de laboratório.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Roberto Santos · Portfólio de pesquisa">
+  <meta property="og:title" content="Medindo a textura do pavimento com fotos de celular">
+  <meta property="og:description" content="Fotos de celular viram um modelo 3D do pavimento e medem sua macrotextura (MPD), com resultado próximo ao de um equipamento de laboratório.">
+  <meta property="og:url" content="https://laibras.github.io/projetos/textura-fotogrametria/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/textura-fotogrametria/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=3">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -33,7 +45,7 @@
           <div><dt>Técnica</dt><dd>Fotogrametria de curta distância</dd></div>
           <div><dt>Ferramentas</dt><dd>Celular, Recap Photo, Python</dd></div>
           <div><dt>Testado em</dt><dd>Concreto poroso, SMA e concreto asfáltico</dd></div>
-          <div><dt>Publicação</dt><dd><a href="#publicacao">Rio de Transportes 2024</a></dd></div>
+          <div><dt>Publicação</dt><dd><a href="#publicacao">Rio de Transportes 2024 · IJPE 2025</a></dd></div>
         </dl>
       </div>
     </section>
@@ -237,10 +249,16 @@
       <p class="limitacoes"><strong>Limitações:</strong> o teste usou seis amostras de laboratório, duas de cada material, por isso a concordância ainda não é uma validação definitiva. O AIMS mede só 4 perfis por amostra e, no concreto poroso, deu valores mais altos que a fotogrametria. Os próximos passos são testar mais amostras e levar a técnica para pavimentos em uso, acompanhando como a textura muda com o tráfego e o clima.</p>
 
       <section class="publicacao" id="publicacao">
-        <p class="rotulo">Publicação relacionada</p>
+        <p class="rotulo">Artigos relacionados</p>
         <h3>Caracterização da macrotextura de pavimentos através do mean profile depth utilizando modelagem 3D da superfície</h3>
         <p>Santos, J. R. P.; Ribas, L. V. S.; Castelo Branco, V. T. F. Apresentado no Rio de Transportes 2024 e depois como trabalho de conclusão de curso na Universidade Federal do Ceará.</p>
         <p><a href="https://repositorio.ufc.br/handle/riufc/83915" target="_blank" rel="noopener">Ler no Repositório Institucional da UFC</a></p>
+        <div class="pub-item" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--linha)">
+          <h3>Evaluation of surface characteristics and long-term fracture behaviour of asphalt mixtures functionalised by thermochromic spraying coating</h3>
+          <p>Ribas, L. V. S.; Yazdipanah, F.; Santos, J. R. P.; Teixeira, J. E. S. L.; Castelo Branco, V. T. F. <i>International Journal of Pavement Engineering</i>, v. 26, n. 1, 2025.</p>
+          <p>A mesma técnica mediu o MPD antes e depois de um revestimento termocrômico. <a href="../colorimetria-termocromica/index.html">Ver o projeto</a></p>
+          <p><a href="https://doi.org/10.1080/10298436.2025.2544897" target="_blank" rel="noopener">DOI: 10.1080/10298436.2025.2544897</a></p>
+        </div>
       </section>
 
 
@@ -264,7 +282,16 @@
   </main>
 
   <footer class="rodape">
-    <div class="container"><span>© 2026 Roberto</span></div>
+    <div class="container">
+      <span>© 2026 Roberto Santos · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, exceto imagens com crédito de terceiros</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">jose.roberto.santos@det.ufc.br</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
   </footer>
 
   <script>

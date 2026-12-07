@@ -1,0 +1,169 @@
+/* =========================================================
+   Projeto 2: colorimetria (CIELAB) do revestimento termocrômico
+   Estilos só desta página. Ao mudar, suba o ?v= no <link>.
+   ========================================================= */
+
+/* ---------- Faixa de abertura: frio x quente ---------- */
+.tc-estados { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 36px 0 0; }
+.tc-estado { background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 16px 16px 14px; }
+.tc-estado svg { width: 100%; height: auto; display: block; }
+.tc-estado h3 { font-family: var(--fonte-titulo); font-size: 18px; margin: 10px 0 2px; }
+.tc-estado p { margin: 0; font-size: 15px; color: var(--suave); }
+.tc-sol { fill: #ffb547; }
+.tc-raio { stroke: #f2a33a; stroke-width: 3; stroke-linecap: round; fill: none; }
+.tc-raio-ref { stroke: #f2a33a; stroke-width: 3; stroke-linecap: round; fill: none; stroke-dasharray: 2 7; }
+.tc-calor { stroke: #f26b1d; stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: .85; }
+.tc-base { fill: #2a343a; }
+.tc-temp { font: 600 13px var(--fonte-texto); fill: var(--suave); }
+@media (prefers-reduced-motion: no-preference) {
+  .tc-calor { animation: tc-sobe 2.4s ease-in-out infinite; }
+  .tc-calor:nth-of-type(2) { animation-delay: .8s; }
+  .tc-calor:nth-of-type(3) { animation-delay: 1.6s; }
+}
+@keyframes tc-sobe { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .85; } 100% { transform: translateY(-14px); opacity: 0; } }
+@media (max-width: 640px) { .tc-estados { grid-template-columns: 1fr; } }
+
+/* ---------- Sólido de cor CIELAB ---------- */
+.cl-solido-grade { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: center; margin: 28px 0 36px; }
+#cl-solido { width: 100%; height: auto; display: block; }
+.cl-eixos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 16px; }
+.cl-eixos li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
+.cl-eixos b { font-family: "Cambria Math", Georgia, serif; font-size: 22px; font-style: italic; }
+.cl-eixos .barra { display: block; height: 10px; border-radius: 99px; margin-top: 4px; }
+.cl-eixos small { color: var(--suave); font-size: 14px; }
+.cl-rot { font: 600 12px var(--fonte-texto); fill: var(--suave); }
+.cl-rot-forte { font: 700 13px var(--fonte-texto); fill: var(--texto); }
+@media (max-width: 720px) { .cl-solido-grade { grid-template-columns: 1fr; } }
+
+/* ---------- Escala de percepção do ΔE ---------- */
+.de-escala { margin: 18px 0 8px; }
+.de-barra { display: flex; height: 38px; border-radius: 6px; overflow: hidden; font-size: 12px; position: relative; }
+.de-barra > span { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; padding: 0 4px; color: #1d2326; }
+.de-z1 { flex: 12; background: #eef2f4; }
+.de-z2 { flex: 12; background: #dfe6ea; }
+.de-z3 { flex: 14; background: #ccd7dd; }
+.de-z4 { flex: 12; background: #b5c4cc; }
+.de-z5 { flex: 50; background: #36424a; color: #fff !important; }
+.de-eixo { position: relative; height: 22px; font-size: 12px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.de-eixo span { position: absolute; top: 4px; transform: translateX(-50%); }
+.de-marcas { position: relative; height: 46px; }
+.de-marca { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.de-marca::before { content: ""; display: block; width: 2px; height: 12px; background: var(--destaque); margin: 0 auto 2px; }
+.de-marca.esq { transform: translateX(calc(-100% + 1px)); text-align: right; }
+.de-marca.esq::before { margin: 0 0 2px auto; }
+.de-marca.dir { transform: translateX(-1px); text-align: left; }
+.de-marca.dir::before { margin: 0 0 2px 0; }
+@media (max-width: 600px) {
+  .de-marcas { height: 70px; }
+  .de-marca.dir { transform: translateX(calc(-100% + 1px)); text-align: right; }
+  .de-marca.dir::before { height: 34px; margin: 0 0 2px auto; }
+}
+.de-marca i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.de-nota { font-size: 13px; color: var(--suave); margin: 0; }
+
+/* ---------- Interativo: aqueça a amostra ---------- */
+.cl-lab .aims-abas { margin-bottom: 18px; }
+.cl-grade { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.7fr); gap: 24px; align-items: start; }
+.cl-amostra svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+.cl-termo { margin-top: 14px; }
+.cl-termo-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.cl-play { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: var(--cartao); cursor: pointer; display: grid; place-items: center; flex: none; }
+.cl-play:hover { border-color: var(--destaque); }
+.cl-play svg { width: 16px; height: 16px; fill: var(--texto); }
+.cl-tleitura { font-family: var(--fonte-titulo); font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.cl-tleitura small { font-size: 16px; color: var(--suave); font-weight: 600; }
+.cl-termo input[type=range] { width: 100%; accent-color: var(--destaque); margin: 6px 0 0; height: 28px; }
+.cl-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.cl-plano { position: relative; aspect-ratio: 1; width: 100%; max-width: 340px; margin: 0 auto; }
+.cl-plano canvas, .cl-plano svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; }
+.cl-plano canvas { image-rendering: auto; }
+.cp-eixo { stroke: rgba(255,255,255,.75); stroke-width: 1; }
+.cp-rot { font: 600 11px var(--fonte-texto); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 2.5px; }
+.cp-trilha { fill: none; stroke: #fff; stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .9; }
+.cp-pt { fill: #fff; opacity: .9; }
+.cp-ptrot { font: 600 10px var(--fonte-texto); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.4); stroke-width: 2.5px; }
+.cp-de { stroke: var(--destaque); stroke-width: 2.5; stroke-linecap: round; }
+.cp-atual { stroke: #fff; stroke-width: 3; }
+.cl-leitura { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: stretch; }
+.cl-leitura svg { width: 46px; height: 100%; min-height: 240px; display: block; }
+.cl-valores { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.cl-valores li { border-left: 3px solid var(--linha); padding: 2px 0 2px 10px; }
+.cl-valores li span { display: block; font-size: 12px; color: var(--suave); }
+.cl-valores li b { font-family: var(--fonte-titulo); font-size: 24px; font-variant-numeric: tabular-nums; }
+.cl-valores li.de { border-left-color: var(--destaque); }
+.cl-valores li.de b { color: var(--destaque); }
+.cl-hist { margin-top: 22px; }
+.cl-hist p { font-size: 14px; color: var(--suave); margin: 0 0 6px; }
+.cl-hist svg { width: 100%; height: auto; display: block; }
+.ch-base { stroke: var(--linha); stroke-width: 1; }
+.ch-fantasma { fill: none; stroke: #b9c4ca; stroke-width: 1; }
+.ch-rot { font: 600 11px var(--fonte-texto); fill: var(--suave); }
+@media (max-width: 860px) {
+  .cl-grade { grid-template-columns: 1fr 1fr; }
+  .cl-leitura { grid-column: 1 / -1; grid-template-columns: 1fr; }
+  .cl-leitura svg { display: none; }
+  .cl-valores { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 560px) {
+  .cl-grade { grid-template-columns: 1fr; }
+  .cl-valores { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* fotos reais das amostras, sincronizadas com o controle */
+.cl-fotos { margin-top: 18px; }
+.cl-fotos p { font-size: 14px; color: var(--suave); margin: 0 0 8px; }
+.cl-fotos-fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+.cl-fotos-fila button { border: 0; background: none; padding: 0; cursor: pointer; font: 600 12px var(--fonte-texto); color: var(--suave); font-variant-numeric: tabular-nums; }
+.cl-fotos-fila img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid transparent; transition: border-color .3s, transform .3s; margin-bottom: 4px; }
+.cl-fotos-fila button.on img { border-color: var(--destaque); transform: scale(1.04); }
+.cl-fotos-fila figure { margin: 0; text-align: center; font: 600 12px var(--fonte-texto); color: var(--suave); font-variant-numeric: tabular-nums; }
+.cl-fotos-fila figure span { display: block; }
+.cl-fotos-fila button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- Textura: perfil com revestimento ---------- */
+.tx-grade { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+#tx-perfil { width: 100%; height: auto; display: block; }
+.tx-solo { fill: #2a343a; }
+.tx-cap { fill: #3d6fb0; opacity: .8; }
+.tx-nivel { stroke: var(--destaque); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.tx-ctrl { display: flex; gap: 8px; margin-top: 12px; }
+.tx-ctrl button { min-height: 40px; padding: 0 16px; font: 600 14px var(--fonte-texto); border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); cursor: pointer; }
+.tx-ctrl button[aria-pressed="true"] { background: var(--faixa); border-color: var(--faixa); color: #fff; }
+.tx-barras { display: grid; gap: 14px; }
+.tx-barra span { display: flex; justify-content: space-between; font-size: 14px; color: var(--suave); }
+.tx-barra span b { color: var(--texto); font-variant-numeric: tabular-nums; }
+.tx-barra i { display: block; height: 14px; border-radius: 4px; background: #8fa3ae; margin-top: 4px; transition: width 1s ease; }
+.tx-barra.c3 i { background: #6f95c9; }
+.tx-barra.c6 i { background: #2c4a81; }
+@media (max-width: 760px) { .tx-grade { grid-template-columns: 1fr; } }
+
+/* ---------- Decomposição da imagem em L*, a*, b* ---------- */
+.dc-grade { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); align-items: start; gap: 6px; }
+.dc-op { align-self: center; margin-top: -60px; text-align: center; font: 600 26px var(--fonte-titulo); color: var(--suave); }
+.dc-img { position: relative; aspect-ratio: 1; }
+.dc-img img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; border-radius: 50%; opacity: 0; transition: opacity .6s ease; }
+.dc-img img.on { opacity: 1; }
+.dc-nome { margin: 10px 0 6px; font-size: 14px; font-weight: 600; text-align: center; }
+.dc-nome i { font-family: "Cambria Math", Georgia, serif; font-size: 17px; }
+.dc-barra { height: 8px; border-radius: 99px; border: 1px solid var(--linha); }
+.dc-esc { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.dc-media { margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--suave); }
+.dc-media b { font-family: var(--fonte-titulo); font-size: 20px; color: var(--texto); font-variant-numeric: tabular-nums; margin-left: 4px; }
+@media (max-width: 760px) {
+  .dc-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .dc-op { display: none; }
+}
+
+/* ---------- Segundo estudo: três doses ---------- */
+.ts-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 760px; margin: 0 auto; }
+.ts-grade .dc-img img { opacity: 1; }
+.ts-dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.ts-sub { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.ts-barras .tx-barra i { transition: none; }
+.ts-uv { display: grid; gap: 12px; }
+.ts-uvl { display: grid; grid-template-columns: 40px 1fr 74px; align-items: center; gap: 10px; font-size: 14px; color: var(--suave); }
+.ts-uvl > div { display: grid; gap: 3px; }
+.ts-uvl i { display: block; height: 10px; border-radius: 3px; background: #c9b46a; }
+.ts-uvl i.h48 { background: #9c7f22; }
+.ts-uvl b { color: var(--texto); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+@media (max-width: 760px) { .ts-dupla { grid-template-columns: 1fr; } .ts-grade { gap: 12px; } }

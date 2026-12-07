@@ -4,11 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roberto · Portfólio de pesquisa</title>
-  <meta name="description" content="Portfólio visual de pesquisas em engenharia de transportes.">
+  <meta name="description" content="Pesquisas em infraestrutura de transportes contadas em imagens: textura de pavimentos, cor de revestimentos e clima urbano.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Roberto Santos · Portfólio de pesquisa">
+  <meta property="og:title" content="Roberto Santos · Pesquisa em infraestrutura, contada em imagens">
+  <meta property="og:description" content="Pesquisas em infraestrutura de transportes contadas em imagens: textura de pavimentos, cor de revestimentos e clima urbano.">
+  <meta property="og:url" content="https://laibras.github.io/">
+  <meta property="og:image" content="https://laibras.github.io/assets/img/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -49,9 +61,17 @@
           </a>
           <!-- ====== fim do cartão ====== -->
 
-          <!-- Cartão "em breve": apague quando tiver o segundo projeto -->
-          <div class="cartao em-breve">
-            <img src="assets/img/placeholder.svg" alt="">
+          <a class="cartao" href="projetos/colorimetria-termocromica/index.html">
+            <img src="projetos/colorimetria-termocromica/img/capa.svg" alt="Cinco amostras do revestimento termocrômico, do azul a 20 °C ao cinza claro a 60 °C">
+            <div class="corpo">
+              <h3>Medindo a cor de um asfalto que muda com o calor</h3>
+              <p>Fotos de uma amostra aquecida viram coordenadas de cor CIELAB e mostram o quanto um revestimento termocrômico clareia o asfalto.</p>
+              <div class="etiquetas"><span>Pavimentos frios</span><span>Colorimetria</span><span>2025</span></div>
+            </div>
+          </a>
+
+          <!-- Cartão "em breve" (projeto 3): apague quando o projeto estiver pronto -->
+          <div class="cartao em-breve" style="justify-content:center;align-items:center;text-align:center;border-style:dashed">
             <div class="corpo">
               <h3>Simulação microclimática e conforto urbano</h3>
               <p>Em breve.</p>
@@ -67,8 +87,9 @@
         <!-- Foto em 400x400 px (só o necessário para a tela). Clique direito e arrastar ficam desligados. -->
         <img class="foto" src="assets/img/foto.jpg" alt="Foto de Roberto" width="160" height="160" draggable="false" oncontextmenu="return false">
         <div>
-          <h2>Sobre</h2>
-          <p class="sobre-texto">Trabalho entre duas áreas: a engenharia de transportes, onde pesquiso pavimentos e o clima urbano, e a computação visual, onde aprendi a programar e a contar histórias com imagens. <span class="sobre-destaque">Este portfólio é onde as duas se encontram.</span></p>
+          <h2>Opa, sou o Roberto</h2>
+          <p class="sobre-texto">Trabalho entre duas áreas: a engenharia de transportes, onde pesquiso pavimentos e o clima urbano no Trama (Transportes e Meio Ambiente), e a computação visual, onde aprendi a programar e a contar histórias com imagens. <span class="sobre-destaque">Este portfólio é onde as duas se encontram.</span></p>
+          <p class="sobre-formacao">Bacharel em Sistemas e Mídias Digitais (UFC, 2025)<br>Mestrando no Programa de Pós-Graduação em Engenharia de Transportes (UFC, atual)</p>
         </div>
       </div>
     </section>
@@ -76,12 +97,13 @@
 
   <footer class="rodape rodape-colado" id="contato">
     <div class="container">
-      <span>© 2026 Roberto</span>
+      <span>© 2026 Roberto Santos · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, exceto imagens com crédito de terceiros</span>
       <span>
         <a href="mailto:jose.roberto.santos@det.ufc.br">jose.roberto.santos@det.ufc.br</a> ·
         <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
         <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
-        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
       </span>
     </div>
   </footer>
