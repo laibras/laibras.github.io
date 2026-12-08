@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/colorimetria.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/colorimetria.css?v=8">
 </head>
 <body>
 
@@ -56,34 +56,50 @@
       <div class="container">
         <div class="estreito texto">
           <h2>Um revestimento que muda de cor</h2>
-          <p>O asfalto escuro absorve quase todo o sol e aquece a cidade, um dos motores das ilhas de calor<sup class="ref"><a href="#ref-1">[1]</a></sup>. Pintar a rua de claro resolve o verão, mas a deixa fria no inverno. O pigmento <b>termocrômico</b> faz as duas coisas: é azul abaixo de cerca de 31 °C e fica quase incolor acima disso.</p>
-          <div class="tc-estados">
-            <div class="tc-estado">
-              <svg viewBox="0 0 300 150" role="img" aria-label="Abaixo de 31 graus, superfície azul absorvendo os raios de sol">
-                <circle class="tc-sol" cx="38" cy="30" r="14"/>
-                <path class="tc-raio" d="M62 40 L130 98 M70 26 L180 98 M58 54 L90 98"/>
-                <path class="tc-calor" d="M120 128 q5 -6 0 -12 q-5 -6 0 -12"/>
-                <path class="tc-calor" d="M160 128 q5 -6 0 -12 q-5 -6 0 -12"/>
-                <path class="tc-calor" d="M200 128 q5 -6 0 -12 q-5 -6 0 -12"/>
-                <rect class="tc-base" x="0" y="106" width="300" height="44"/>
-                <rect x="0" y="98" width="300" height="10" fill="#2c4a81"/>
-                <text class="tc-temp" x="292" y="24" text-anchor="end">20 °C</text>
-              </svg>
-              <h3>Frio: azul</h3>
-              <p>A cor escura absorve a luz e aquece a superfície.</p>
+          <p>O asfalto escuro absorve quase todo o sol e aquece a cidade, um dos motores das ilhas de calor<sup class="ref"><a href="#ref-1">[1]</a></sup>. Pintar a rua de claro resolve o verão, mas a deixa fria no inverno. O pigmento <b>termocrômico</b> faz as duas coisas: é azul abaixo de cerca de 31 °C e fica cinza-claro acima disso.</p>
+          <figure class="tc-anim">
+            <svg id="tc-svg" viewBox="0 0 640 320" role="img" aria-label="Rua com revestimento termocrômico sob o sol. Ao aumentar a temperatura, a superfície passa de azul a cinza claro, o brilho de calor some e um feixe de luz refletida aparece.">
+              <defs>
+                <linearGradient id="tc-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26323a"/><stop offset="1" stop-color="#3b4850"/></linearGradient>
+                <radialGradient id="tc-solg"><stop offset="0" stop-color="#fff1cf"/><stop offset=".25" stop-color="#ffc66b" stop-opacity=".9"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+                <linearGradient id="tc-feixe" gradientUnits="userSpaceOnUse" x1="90" y1="70" x2="330" y2="240"><stop offset="0" stop-color="#ffc66b" stop-opacity=".55"/><stop offset="1" stop-color="#ffc66b" stop-opacity=".12"/></linearGradient>
+                <linearGradient id="tc-reflexo" gradientUnits="userSpaceOnUse" x1="330" y1="240" x2="600" y2="40"><stop offset="0" stop-color="#fff6e0" stop-opacity=".75"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient>
+                <radialGradient id="tc-mancha"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+                <linearGradient id="tc-quente" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26b1d" stop-opacity="0"/><stop offset="1" stop-color="#f26b1d" stop-opacity=".55"/></linearGradient>
+                <clipPath id="tc-rua-clip"><polygon points="250,196 390,196 720,320 -80,320"/></clipPath>
+              </defs>
+              <rect width="640" height="320" fill="url(#tc-ceu)"/>
+              <rect id="tc-morno" width="640" height="196" fill="#f26b1d" opacity="0"/>
+              <circle cx="90" cy="70" r="110" fill="url(#tc-solg)"/>
+              <circle cx="90" cy="70" r="20" fill="#ffd27f"/>
+              <rect y="196" width="640" height="124" fill="#2b353b"/>
+              <g clip-path="url(#tc-rua-clip)">
+                <g id="tc-agregados"></g>
+                <rect id="tc-camada" y="196" width="640" height="124" fill="#2c4a81" opacity=".86"/>
+                <rect id="tc-calorrua" y="196" width="640" height="124" fill="url(#tc-quente)"/>
+                <ellipse id="tc-luz" cx="330" cy="248" rx="150" ry="26" fill="url(#tc-mancha)" opacity=".2"/>
+                <g fill="#e9edef" opacity=".85">
+                  <polygon points="318.5,200 321.5,200 322,212 318,212"/><polygon points="317.5,222 322.5,222 323.5,242 316.5,242"/><polygon points="315.5,258 324.5,258 326.5,292 313.5,292"/>
+                </g>
+              </g>
+              <path d="M250 196 L-80 320 M390 196 L720 320" stroke="#e9edef" stroke-width="2" opacity=".6"/>
+              <polygon points="96,62 84,80 270,250 390,232" fill="url(#tc-feixe)"/>
+              <polygon id="tc-ref" points="280,246 380,236 640,30 600,0" fill="url(#tc-reflexo)" opacity="0"/>
+              <g id="tc-onda" fill="none" stroke="#ff9a5c" stroke-width="2.5" stroke-linecap="round">
+                <path d="M210 186 q6 -8 0 -16 q-6 -8 0 -16"/><path d="M300 180 q6 -8 0 -16 q-6 -8 0 -16"/><path d="M390 186 q6 -8 0 -16 q-6 -8 0 -16"/><path d="M470 182 q6 -8 0 -16 q-6 -8 0 -16"/>
+              </g>
+              <text class="tc-temp" id="tc-temp" x="616" y="52" text-anchor="end">20 °C</text>
+              <text class="tc-estado-txt" id="tc-estado" x="616" y="76" text-anchor="end">azul: absorve a luz</text>
+            </svg>
+            <div class="tc-controle">
+              <button class="cl-play" id="tc-play" aria-label="Animar aquecimento"><svg viewBox="0 0 16 16"><path id="tc-play-ic" d="M4 2 L14 8 L4 14 Z"/></svg></button>
+              <div class="tc-slider">
+                <input type="range" id="tc-range" min="20" max="60" step="1" value="20" aria-label="Temperatura da superfície">
+                <div class="cl-ticks"><span>20 °C</span><span>40 °C</span><span>60 °C</span></div>
+              </div>
             </div>
-            <div class="tc-estado">
-              <svg viewBox="0 0 300 150" role="img" aria-label="Acima de 31 graus, superfície mais clara refletindo parte dos raios de sol">
-                <circle class="tc-sol" cx="38" cy="30" r="14"/>
-                <path class="tc-raio" d="M62 40 L130 98 M70 26 L180 98"/>
-                <path class="tc-raio-ref" d="M130 98 L196 40 M180 98 L262 30"/>
-                <rect class="tc-base" x="0" y="106" width="300" height="44"/>
-                <rect x="0" y="98" width="300" height="10" fill="#706e77"/>
-                <text class="tc-temp" x="292" y="24" text-anchor="end">60 °C</text>
-              </svg>
-              <h3>Quente: claro</h3>
-              <p>O pigmento perde a cor e a superfície devolve mais luz.</p>
-            </div>
+            <figcaption>Ilustração. A cor da superfície segue as medidas L*a*b* da amostra com 3% de pigmento; com o calor, menos luz é absorvida e mais é refletida.</figcaption>
+          </figure>
           </div>
         </div>
       </div>
@@ -553,6 +569,52 @@
     });
     // pré-carrega as camadas
     ['l', 'a', 'b'].forEach(function (k) { ['5', '10', '15'].forEach(function (p) { var i = new Image(); i.src = 'img/ts-' + p + '-' + k + '.jpg'; }); });
+  })();
+  </script>
+  <script>
+  /* ---------- Abertura: rua que clareia com a temperatura ---------- */
+  (function () {
+    var svg = document.getElementById('tc-svg'); if (!svg) return;
+    var PT = [[32.0, 7.9, -33.3], [38.3, 3.3, -27.3], [43.7, 2.8, -17.5], [46.1, 1.1, -9.7], [48.4, 2.5, -4.3]];
+    var g = document.getElementById('tc-agregados'), seed = 5;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    el('rect', { y: 196, width: 640, height: 124, fill: '#4a5054' }, g);
+    for (var n = 0; n < 900; n++) {
+      var y = 196 + Math.pow(rnd(), 0.8) * 124, esc = 0.25 + (y - 196) / 124 * 1.1, x = -80 + rnd() * 800;
+      var r = (2 + rnd() * 5) * esc, tom = 70 + Math.floor(rnd() * 90);
+      el('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: r.toFixed(1), ry: (r * (0.35 + 0.25 * esc / 1.35)).toFixed(1), fill: 'rgb(' + tom + ',' + (tom + 4) + ',' + (tom + 8) + ')' }, g);
+    }
+    var camada = document.getElementById('tc-camada'), ref = document.getElementById('tc-ref'), onda = document.getElementById('tc-onda');
+    var calorRua = document.getElementById('tc-calorrua'), luz = document.getElementById('tc-luz'), morno = document.getElementById('tc-morno');
+    var tTxt = document.getElementById('tc-temp'), eTxt = document.getElementById('tc-estado'), range = document.getElementById('tc-range');
+    var playIc = document.getElementById('tc-play-ic'), anim = null;
+    function desenhar(T) {
+      var x = (T - 20) / 10, k = Math.min(3, Math.floor(x)), f = x - k, A = PT[k], B = PT[Math.min(4, k + 1)], c = [];
+      for (var i = 0; i < 3; i++) c.push(A[i] + (B[i] - A[i]) * f);
+      camada.setAttribute('fill', css(lab2rgb(c[0], c[1], c[2])));
+      var t = (c[2] - PT[0][2]) / (PT[4][2] - PT[0][2]);
+      ref.setAttribute('opacity', (t * 0.9).toFixed(2));
+      luz.setAttribute('opacity', (0.15 + 0.45 * t).toFixed(2));
+      onda.style.opacity = (0.9 * (1 - t)).toFixed(2);
+      calorRua.setAttribute('opacity', (0.35 * (1 - t)).toFixed(2));
+      tTxt.textContent = Math.round(T) + ' °C';
+      eTxt.textContent = t < 0.35 ? 'azul: absorve a luz' : t < 0.75 ? 'perdendo a cor' : 'cinza-claro: reflete mais';
+    }
+    range.addEventListener('input', function () { parar(); desenhar(+range.value); });
+    function parar() { if (anim) cancelAnimationFrame(anim); anim = null; playIc.setAttribute('d', 'M4 2 L14 8 L4 14 Z'); }
+    document.getElementById('tc-play').addEventListener('click', function () {
+      if (anim) { parar(); return; }
+      var T0 = +range.value >= 60 ? 20 : +range.value, ini = null;
+      playIc.setAttribute('d', 'M3 2 H7 V14 H3 Z M9 2 H13 V14 H9 Z');
+      function passo(ts) {
+        if (!ini) ini = ts;
+        var T = Math.min(60, T0 + (ts - ini) / 100);
+        range.value = Math.round(T); desenhar(T);
+        if (T < 60) anim = requestAnimationFrame(passo); else parar();
+      }
+      anim = requestAnimationFrame(passo);
+    });
+    desenhar(20);
   })();
   </script>
 </body>
