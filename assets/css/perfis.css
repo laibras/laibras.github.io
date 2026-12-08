@@ -1,0 +1,128 @@
+/* =========================================================
+   Projeto: direção dos perfis no MPD (circular x diametral)
+   (usa a paleta e as variáveis de style.css)
+   ========================================================= */
+:root { --circ: #f26b1d; --diam: #1f6fa8; --poroso: #8fa3ae; --asf: #36424a; }
+
+.pf-abas { display: inline-flex; gap: 4px; background: var(--figura-fundo); border-radius: 99px; padding: 4px; }
+.pf-abas button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--suave); padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+.pf-abas button.on { background: var(--faixa); color: #fff; }
+.pf-abas button:focus-visible { outline: 2px solid var(--destaque-2); outline-offset: 2px; }
+
+/* ---------- Disco com as trajetórias ---------- */
+.pf-disco { width: 100%; height: auto; display: block; overflow: visible; }
+.pf-disco .borda { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 2.5; }
+.pf-disco .miolo { fill: #fff; fill-opacity: 0; transition: fill-opacity .35s; }
+.pf-disco.ver-miolo .miolo { fill-opacity: .32; }
+.pf-disco .anel { fill: none; stroke: #fff; stroke-opacity: 0; stroke-width: 15.5; transition: stroke-opacity .35s; }
+.pf-disco.ver-anel .anel { stroke-opacity: .32; }
+.pf-disco .tr { fill: none; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.4,.1,.3,1); }
+.pf-disco .tr.diam { stroke: var(--diam); stroke-width: .6; }
+.pf-disco .tr.circ { stroke: var(--circ); stroke-width: .7; }
+.pf-disco .resto { fill: none; stroke: #fff; stroke-width: .5; stroke-dasharray: 1.2 1.2; opacity: 0; transition: opacity .5s .6s; }
+.pf-disco.mostra-diam .tr.diam, .pf-disco.mostra-circ .tr.circ { stroke-dashoffset: 0; }
+.pf-disco.mostra-circ .resto { opacity: .8; }
+.pf-disco .tr.halo { stroke: #fff; stroke-opacity: .55; stroke-width: 1.2; }
+.pf-disco .cota { font-size: 3.4px; fill: #fff; font-family: var(--fonte-texto); font-weight: 600; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: .6px; }
+
+.pf-tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.pf-tr .pf-abas { margin: 0 0 18px; }
+.pf-tr p { font-size: 16px; color: var(--suave); margin: 0 0 14px; }
+.pf-tr p b { color: var(--texto); }
+.pf-cob { display: grid; gap: 10px; margin: 18px 0 8px; }
+.pf-cob-linha { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
+.pf-cob-linha > span:first-child { color: var(--suave); text-align: right; }
+.pf-cob-barra { display: flex; height: 26px; border-radius: 4px; overflow: hidden; background: var(--figura-fundo); }
+.pf-cob-barra i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; transition: width .8s cubic-bezier(.3,.7,.3,1), filter .2s; cursor: default; }
+.pf-cob-barra i:hover { filter: brightness(1.12); }
+.pf-cob-barra .m { background: #9aa8b0; } .pf-cob-barra .a { background: #5f6e77; }
+.pf-cob-barra.diam .m { background: var(--diam); } .pf-cob-barra.diam .a { background: #6aa1c9; }
+.pf-cob-barra.circ .m { background: transparent; } .pf-cob-barra.circ .a { background: var(--circ); }
+.pf-cob-leg { font-size: 13px; color: var(--suave); margin: 4px 0 0 96px; }
+.pf-cob-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: #9aa8b0; }
+.pf-cob-leg span + span { margin-left: 16px; }
+.pf-cob-leg span.a::before { background: #5f6e77; }
+@media (max-width: 760px) { .pf-tr { grid-template-columns: 1fr; } }
+
+/* ---------- Amostra por amostra ---------- */
+.pf-sel { display: flex; flex-wrap: wrap; gap: 18px 28px; margin: 6px 0 22px; }
+.pf-sel-grupo p { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 8px; }
+.pf-sel-grupo div { display: flex; gap: 8px; flex-wrap: wrap; }
+.pf-mini { border: 0; padding: 0; background: none; cursor: pointer; font: inherit; text-align: center; width: 54px; }
+.pf-mini img { width: 54px; height: 54px; border-radius: 50%; border: 0; background: none; transition: box-shadow .2s, transform .2s; }
+.pf-mini span { display: block; font-size: 13px; font-weight: 600; color: var(--suave); margin-top: 3px; }
+.pf-mini:hover img { transform: translateY(-2px); box-shadow: 0 0 0 2px #c4ccd1; }
+.pf-mini.on img { box-shadow: 0 0 0 3px var(--destaque); }
+.pf-mini.on span { color: var(--destaque); }
+.pf-mini:focus-visible { outline: 2px solid var(--destaque-2); outline-offset: 3px; border-radius: 6px; }
+
+.pf-am { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 30px; align-items: start; }
+.pf-am h3 { font-family: var(--fonte-titulo); font-size: 24px; margin: 0; }
+.pf-am .tipo { font-size: 14px; color: var(--suave); margin: 0 0 16px; }
+.pf-barras { display: grid; gap: 12px; }
+.pf-barra { display: grid; grid-template-columns: 76px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-size: 14px; }
+.pf-barra > span:first-child { color: var(--suave); text-align: right; }
+.pf-barra .trilho { position: relative; height: 22px; }
+.pf-barra .trilho b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; transition: width .7s cubic-bezier(.3,.7,.3,1); }
+.pf-barra.diam b { background: var(--diam); } .pf-barra.circ b { background: var(--circ); }
+.pf-barra .dp { position: absolute; top: 50%; height: 2px; background: var(--texto); opacity: .55; transition: left .7s cubic-bezier(.3,.7,.3,1), width .7s cubic-bezier(.3,.7,.3,1); }
+.pf-barra .dp::before, .pf-barra .dp::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: inherit; }
+.pf-barra .dp::before { left: 0; } .pf-barra .dp::after { right: 0; }
+.pf-barra strong { font-family: var(--fonte-titulo); font-size: 17px; white-space: nowrap; }
+.pf-escala { display: grid; grid-template-columns: 76px minmax(0, 1fr) 84px; gap: 10px; font-size: 12px; color: var(--suave); }
+.pf-escala div { position: relative; height: 16px; border-top: 1px solid var(--linha); }
+.pf-escala div span { position: absolute; white-space: nowrap; transform: translateX(-50%); top: 2px; }
+.pf-delta { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 18px; padding: 12px 16px; background: var(--figura-fundo); border-radius: 6px; }
+.pf-delta strong { font-family: var(--fonte-titulo); font-size: 34px; line-height: 1; }
+.pf-delta span { font-size: 14px; color: var(--suave); }
+.pf-delta.alta strong { color: var(--destaque); }
+.pf-area { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pf-area div { border-left: 3px solid #c4ccd1; padding: 2px 0 2px 10px; }
+.pf-area dt { font-size: 13px; color: var(--suave); }
+.pf-area dd { margin: 0; font-family: var(--fonte-titulo); font-size: 20px; font-weight: 600; }
+.pf-area i { display: block; height: 4px; border-radius: 2px; background: var(--faixa); margin-top: 4px; transition: width .7s; }
+.pf-nota { font-size: 13px; color: var(--suave); margin: 12px 0 0; }
+@media (max-width: 760px) { .pf-am { grid-template-columns: 1fr; } .pf-am .pf-disco { max-width: 260px; margin: 0 auto; } }
+
+/* ---------- Dispersões ---------- */
+.pf-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pf-dupla .grafico { margin: 0; }
+.pf-disp { width: 100%; height: auto; display: block; overflow: visible; }
+.pf-disp .eixo line, .pf-disp .grade line { stroke: var(--linha); }
+.pf-disp .eixo text { font-size: 11px; fill: var(--suave); }
+.pf-disp .tit { font-size: 12px; fill: var(--suave); }
+.pf-disp .faixa { fill: #eef2f4; }
+.pf-disp .ref { stroke: #9aa8b0; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.pf-disp .ajuste { stroke: var(--destaque); stroke-width: 2; transition: all .8s cubic-bezier(.3,.7,.3,1); }
+.pf-disp .pt { cursor: pointer; transition: opacity .4s; }
+.pf-disp .pt circle { stroke: #fff; stroke-width: 1.5; transition: r .3s, fill .3s; }
+.pf-disp .pt.p circle { fill: var(--poroso); } .pf-disp .pt.a circle { fill: var(--asf); }
+.pf-disp .pt text { font-size: 11px; font-weight: 600; fill: var(--suave); }
+.pf-disp .pt:hover circle { stroke: var(--texto); }
+.pf-disp .pt.on circle { fill: var(--destaque); stroke: var(--texto); }
+.pf-disp .pt.on text { fill: var(--destaque); }
+.pf-disp .pt.fora { opacity: .2; }
+.pf-disp .rot-r { font-family: var(--fonte-titulo); font-size: 15px; font-weight: 600; fill: var(--destaque); }
+.pf-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--suave); margin: 8px 0 0; }
+.pf-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.pf-leg .p::before { background: var(--poroso); } .pf-leg .a::before { background: var(--asf); }
+.pf-leg .l::before { width: 16px; height: 0; border-radius: 0; border-top: 2px dashed #9aa8b0; vertical-align: 3px; }
+.pf-leg .f::before { width: 16px; height: 0; border-radius: 0; border-top: 2px solid var(--destaque); vertical-align: 3px; }
+.pf-chave { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--suave); cursor: pointer; margin: 4px 0 0; }
+.pf-chave input { accent-color: var(--destaque); width: 16px; height: 16px; }
+@media (max-width: 760px) { .pf-dupla { grid-template-columns: 1fr; } }
+
+/* ---------- Textura em área ---------- */
+.pf-params { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.pf-param { background: var(--cartao); border: 1px solid #d3dbe0; border-radius: 8px; padding: 16px 16px 14px; }
+.pf-param svg { width: 100%; height: auto; display: block; margin: 0 0 10px; }
+.pf-param h3 { font-family: var(--fonte-titulo); font-size: 20px; margin: 0 0 4px; }
+.pf-param p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--suave); }
+.pf-param .solo { fill: #c9d3d9; } .pf-param .contorno { fill: none; stroke: var(--faixa); stroke-width: 1.5; }
+.pf-param .media { stroke: var(--suave); stroke-dasharray: 3 3; }
+.pf-param .marca-l { stroke: var(--destaque); stroke-width: 2; }
+.pf-param .marca-t { fill: var(--destaque); font-size: 11px; font-weight: 600; }
+.pf-param .cel { stroke: #fff; stroke-width: 1.5; transition: fill .3s; }
+.pf-param svg.cels { height: 70px; }
+.pf-param .cel:hover { fill: var(--destaque); }
+@media (max-width: 760px) { .pf-params { grid-template-columns: 1fr; } }

@@ -1,0 +1,103 @@
+/* =========================================================
+   Projeto: caracterização de agregados no AIMS
+   (usa a paleta e as variáveis de style.css)
+   ========================================================= */
+
+/* ---------- Três propriedades: o grão mais "baixo" e o mais "alto" ---------- */
+.ag-props { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 36px 0 0; }
+.ag-prop { background: var(--cartao); border: 1px solid #d3dbe0; border-radius: 8px; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.ag-prop h3 { font-family: var(--fonte-titulo); font-size: 22px; margin: 0 0 4px; }
+.ag-prop .ag-escala { font-size: 13px; color: var(--suave); margin: 0 0 14px; }
+.ag-prop p { font-size: 15px; line-height: 1.5; margin: 0 0 16px; color: var(--suave); }
+.ag-par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.ag-par figure { margin: 0; text-align: center; }
+.ag-par svg, .ag-par img { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 6px; background: var(--figura-fundo); border: 0; object-fit: cover; }
+.ag-par svg path { fill: var(--faixa); }
+.ag-par .alto svg path { fill: var(--destaque); }
+.ag-par svg rect.lado { fill: none; stroke: var(--faixa); stroke-width: .6; }
+.ag-par .alto svg rect.lado { stroke: var(--destaque); }
+.ag-par figcaption { font-size: 13px; margin-top: 6px; line-height: 1.35; }
+.ag-par figcaption b { display: block; font-family: var(--fonte-titulo); font-size: 18px; }
+.ag-par .alto figcaption b { color: var(--destaque); }
+@media (max-width: 860px) { .ag-props { grid-template-columns: 1fr; } }
+
+/* ---------- Explorador: 100 grãos ---------- */
+.ag-exp { padding: 22px 22px 18px; }
+.ag-topo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.ag-abas, .ag-fracoes { display: inline-flex; gap: 4px; background: var(--figura-fundo); border-radius: 99px; padding: 4px; }
+.ag-abas button, .ag-fracoes button {
+  font: inherit; font-size: 14px; border: 0; background: none; color: var(--suave);
+  padding: 6px 14px; border-radius: 99px; cursor: pointer;
+}
+.ag-abas button.on { background: var(--faixa); color: #fff; }
+.ag-fracoes button.on { background: var(--cartao); color: var(--texto); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.ag-grade { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.ag-enxame { position: relative; }
+.ag-enxame svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ag-faixa-cls { opacity: .5; }
+.ag-eixo text { font-size: 12px; fill: var(--suave); }
+.ag-eixo line { stroke: #c4ccd1; }
+.ag-cls-rot { font-size: 12px; font-weight: 600; fill: var(--suave); text-anchor: middle; }
+.ag-grao { cursor: pointer; transition: transform .7s cubic-bezier(.3,.7,.3,1), opacity .4s; }
+.ag-grao path { stroke: #fff; stroke-width: .35; vector-effect: non-scaling-stroke; transition: fill .4s; }
+.ag-grao:hover path { stroke: var(--texto); stroke-width: 1.2; }
+.ag-grao.sel path { fill: var(--destaque-2) !important; stroke: var(--texto); stroke-width: 1.4; }
+.ag-grao.fora { opacity: .12; pointer-events: none; }
+.ag-dica { font-size: 13px; color: var(--suave); margin: 6px 0 0; }
+
+.ag-ficha { border-left: 1px solid var(--linha); padding-left: 22px; }
+.ag-ficha h3 { font-family: var(--fonte-titulo); font-size: 19px; margin: 0; }
+.ag-ficha .ag-id { font-size: 13px; color: var(--suave); margin: 0 0 12px; }
+.ag-vistas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.ag-vistas figure { margin: 0; }
+.ag-vistas svg, .ag-vistas img { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 6px; background: var(--figura-fundo); border: 0; object-fit: cover; }
+.ag-vistas svg path.g { fill: var(--faixa); }
+.ag-vistas svg .barra { stroke: var(--texto); stroke-width: 1.5; }
+.ag-vistas svg text { font-size: 2.2px; fill: var(--suave); }
+.ag-vistas figcaption { font-size: 12px; color: var(--suave); margin-top: 4px; }
+.ag-medidas { margin: 0; display: grid; gap: 6px; font-size: 15px; }
+.ag-medidas div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--linha); padding-bottom: 6px; }
+.ag-medidas dt { color: var(--suave); }
+.ag-medidas dd { margin: 0; text-align: right; }
+.ag-medidas dd b { font-family: var(--fonte-titulo); }
+.ag-medidas dd small { display: block; font-size: 12px; color: var(--suave); }
+.ag-medidas div.ativo dt { color: var(--texto); font-weight: 600; }
+.ag-medidas div.ativo dd b { color: var(--destaque); }
+@media (max-width: 860px) {
+  .ag-grade { grid-template-columns: 1fr; }
+  .ag-ficha { border-left: 0; padding-left: 0; border-top: 1px solid var(--linha); padding-top: 16px; }
+}
+
+/* ---------- Angularidade por fração (barras empilhadas) ---------- */
+.ag-fr { padding: 22px; }
+.ag-fr-linhas { display: grid; gap: 6px; margin: 14px 0 10px; }
+.ag-fr-linha { display: grid; grid-template-columns: 82px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 14px; }
+.ag-fr-linha .rot { color: var(--suave); text-align: right; white-space: nowrap; }
+.ag-fr-linha .rot b { color: var(--texto); font-weight: 600; }
+.ag-fr-barra { display: flex; height: 24px; border-radius: 4px; overflow: hidden; background: var(--figura-fundo); }
+.ag-fr-barra span { height: 100%; transition: width .8s cubic-bezier(.3,.7,.3,1); }
+.ag-fr-linha .media { font-family: var(--fonte-titulo); font-weight: 600; font-size: 15px; }
+.ag-fr-linha.grupo { margin-top: 10px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+.ag-fr-linha:hover .ag-fr-barra { outline: 2px solid var(--texto); outline-offset: 1px; }
+.ag-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave); margin: 4px 0 0; padding: 0; list-style: none; }
+.ag-legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.ag-fr-info { font-size: 14px; color: var(--suave); min-height: 1.6em; margin: 6px 0 0; }
+.ag-fr-info b { color: var(--texto); }
+
+/* cores das classes (baixa → extrema) */
+.cls-0 { background: #dfe5e8; fill: #b7c3ca; }
+.cls-1 { background: #9fb0ba; fill: #8597a2; }
+.cls-2 { background: #36424a; fill: #36424a; }
+.cls-3 { background: #f26b1d; fill: #f26b1d; }
+
+/* ---------- Texto + vídeo da bandeja ---------- */
+.ag-ensaio { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(0, .5625fr); gap: 16px; align-items: start; margin: 28px 0 0; }
+.ag-foto, .ag-video { margin: 0; }
+.ag-foto img { width: 100%; aspect-ratio: 1200 / 722; object-fit: cover; }
+.ag-video video { width: 100%; display: block; border-radius: 8px; background: #1d2326; aspect-ratio: 9 / 16; object-fit: cover; }
+
+
+/* ---------- Trabalho relacionado ---------- */
+.ag-pub-grade { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; }
+.ag-pub-grade img { width: 100%; border-radius: 4px; border: 1px solid var(--linha); }
+@media (max-width: 640px) { .ag-pub-grade { grid-template-columns: 1fr; } }

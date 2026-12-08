@@ -72,7 +72,7 @@ a:hover { color: var(--destaque); }
   margin: 0 0 24px; max-width: 14ch; letter-spacing: -0.01em;
 }
 .abertura p { font-size: 20px; color: var(--faixa-suave); max-width: 46ch; margin: 0; }
-/* perfil da superfície ao pé da abertura (a versão antiga, com pedrinhas, está em _materiais/hero-pedrinhas-antigo.html) */
+/* perfil da superfície ao pé da abertura (a versão antiga, com pedrinhas, está em _materiais/geral/hero-pedrinhas-antigo.html) */
 .abertura { padding-bottom: 150px; }
 .abertura .perfil-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ph-solo { fill: #2a343a; }

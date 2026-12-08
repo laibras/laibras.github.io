@@ -10,10 +10,22 @@ assets/css/style.css        ← todo o visual; cores e fontes no topo do arquivo
 assets/img/                 ← imagens da home
 projetos/
   _modelo/                  ← modelo: NÃO edite, só copie
-  textura-fotogrametria/    ← primeiro projeto
+  textura-fotogrametria/    ← um projeto (o nome da pasta vira o endereço da página)
     index.html
     img/                    ← figuras, mapas e gráficos deste projeto
 ```
+
+Fora do site (no `.gitignore`, não vão para o GitHub):
+
+```
+_materiais/                 ← materiais brutos (fotos, ensaios, modelos 3D, PDFs)
+  <nome-do-projeto>/        ← mesmo nome da pasta em projetos/
+  geral/                    ← coisas da home e sobras sem projeto
+_scripts/                   ← scripts Python que geram figuras e dados das páginas
+```
+
+Regra: o material bruto de `projetos/X` fica em `_materiais/X`.
+Não renomeie pastas de `projetos/` depois que a página estiver no ar: o endereço muda e os links antigos quebram.
 
 ## Adicionar um projeto novo (5 minutos)
 
