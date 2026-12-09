@@ -126,3 +126,63 @@
 .pf-param svg.cels { height: 70px; }
 .pf-param .cel:hover { fill: var(--destaque); }
 @media (max-width: 760px) { .pf-params { grid-template-columns: 1fr; } }
+
+/* ---------- Além do artigo: explorador de perfis ---------- */
+.pf-ex-topo { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; margin: 4px 0 18px; }
+.pf-ex-ams { display: flex; flex-wrap: wrap; gap: 4px; }
+.pf-ex-ams button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--linha); background: var(--cartao); color: var(--suave); padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+.pf-ex-ams button.on { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.pf-ex { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start; }
+.pf-ex-mapa svg { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; border-radius: 50%; }
+.pf-ex-mapa svg:active { cursor: grabbing; }
+.pf-ex-mapa svg:focus-visible { outline: 3px solid var(--destaque-2); outline-offset: 3px; }
+.pf-ex-mapa .re { fill: none; stroke: #fff; stroke-width: .4; stroke-dasharray: 1.5 1.5; opacity: .7; }
+.pf-ex-mapa .linha { fill: none; stroke-linecap: round; }
+.pf-ex-mapa .linha.halo { stroke: #fff; stroke-width: 2.2; opacity: .75; }
+.pf-ex-mapa .linha.diam { stroke: var(--diam); stroke-width: 1.1; }
+.pf-ex-mapa .linha.c1 { stroke: var(--circ); stroke-width: 1.2; }
+.pf-ex-mapa .linha.c2 { stroke: #ffb27f; stroke-width: 1.2; }
+.pf-ex-mapa .linha.resto { stroke: #fff; stroke-width: .6; stroke-dasharray: 1.4 1.4; }
+.pf-ex-mapa .alca { fill: #fff; stroke: var(--texto); stroke-width: .5; }
+.pf-dica { font-size: 13px; color: var(--suave); margin: 8px 0 0; text-align: center; }
+.pf-ex-perfil svg { width: 100%; height: auto; display: block; }
+.pf-ex-perfil .eixo text { font-size: 11px; fill: var(--suave); }
+.pf-ex-perfil .eixo line { stroke: var(--linha); }
+.pf-ex-perfil .zero { stroke: #9aa8b0; stroke-dasharray: 4 4; }
+.pf-ex-perfil .meio { stroke: #c4ccd1; stroke-dasharray: 2 4; }
+.pf-ex-perfil .area { fill: #dfe5e8; }
+.pf-ex-perfil .curva { fill: none; stroke: var(--faixa); stroke-width: 1.2; }
+.pf-ex-perfil .curva.c1 { stroke: var(--circ); }
+.pf-ex-perfil .curva.c2 { stroke: #e0975f; }
+.pf-ex-perfil .pico { fill: var(--destaque); stroke: #fff; stroke-width: 1.5; }
+.pf-ex-perfil .pico-t { font-size: 11px; font-weight: 600; fill: var(--destaque); }
+.pf-ex-perfil .nivel { stroke: var(--destaque); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.pf-ex-perfil .nivel-t { font-family: var(--fonte-titulo); font-size: 13px; font-weight: 600; fill: var(--destaque); }
+.pf-ex-perfil .div { stroke: var(--texto); stroke-width: 1; opacity: .35; }
+.pf-ex-leitura { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; font-size: 14px; color: var(--suave); }
+.pf-ex-leitura b { font-family: var(--fonte-titulo); font-size: 22px; color: var(--texto); font-weight: 600; margin-right: 4px; }
+.pf-ex-leitura .msd b { color: var(--destaque); }
+@media (max-width: 760px) { .pf-ex { grid-template-columns: 1fr; } .pf-ex-mapa { max-width: 300px; margin: 0 auto; } }
+
+/* ---------- Onde o círculo começa ---------- */
+.pf-giro .banda-d { fill: var(--diam); opacity: .16; }
+.pf-giro .banda-d-t { font-size: 11px; fill: var(--diam); font-weight: 600; }
+.pf-giro .linha-c { fill: none; stroke: var(--circ); stroke-width: 2; }
+.pf-giro .marca-giro { stroke: var(--texto); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
+.pf-giro .ponto-giro { fill: var(--circ); stroke: #fff; stroke-width: 1.5; }
+.pf-faixas .lin { cursor: pointer; }
+.pf-faixas .lin:hover .fundo { fill: #eef2f4; }
+.pf-faixas .fundo { fill: transparent; }
+.pf-faixas .lin.on .fundo { fill: #fdeee5; }
+.pf-faixas .fd { stroke: var(--diam); stroke-width: 6; stroke-linecap: round; }
+.pf-faixas .fc { stroke: var(--circ); stroke-width: 6; stroke-linecap: round; }
+.pf-faixas .art { stroke: var(--texto); stroke-width: 2; }
+.pf-faixas .rot { font-size: 12px; font-weight: 600; fill: var(--suave); }
+.pf-faixas .lin.on .rot { fill: var(--destaque); }
+.pf-leg .bd::before { background: var(--diam); border-radius: 2px; height: 6px; vertical-align: 2px; }
+.pf-leg .bc::before { background: var(--circ); border-radius: 2px; height: 6px; vertical-align: 2px; }
+.pf-leg .ar::before { width: 2px; height: 12px; border-radius: 0; background: var(--texto); }
+
+/* ---------- Fotos ---------- */
+.pf-foto-topo { margin: 0 0 56px; }
+.pf-foto-topo img { width: 100%; max-height: 520px; object-fit: cover; border-radius: 6px; }

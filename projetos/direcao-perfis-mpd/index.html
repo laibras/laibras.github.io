@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/perfis.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/perfis.css?v=2">
 </head>
 <body>
 
@@ -47,6 +47,11 @@
       </div>
     </section>
 
+    <div class="container">
+      <figure class="capa pf-foto-topo"><img src="img/fotos/amostras-juntas.jpg" alt="Os dez corpos de prova sobre o piso: três de concreto poroso, cinzas, atrás, e sete de concreto asfáltico, pretos, na frente">
+        <figcaption>Os 10 corpos de prova do estudo: 3 de concreto poroso (atrás) e 7 de concreto asfáltico.</figcaption></figure>
+    </div>
+
     <article class="container estreito texto">
 
       <h2>Dois caminhos pela mesma superfície</h2>
@@ -74,7 +79,14 @@
         <figcaption>Geometria usada no estudo, desenhada sobre a amostra A4: 10 diâmetros de cerca de 95 mm, espaçados de 18°, e 5 círculos com raio de 32 mm até a borda útil, cada um com dois trechos de 100 mm (o que sobra é descartado, em tracejado). A faixa branca é a borda removida (5% do raio). As barras mostram onde fica cada milímetro de perfil. Passe o mouse sobre elas.</figcaption>
       </figure>
 
-      <p>Os perfis diametrais gastam dois terços do comprimento no miolo da amostra, onde os circulares nunca passam. Se a textura do centro for diferente da textura da borda, as duas escolhas podem dar MPDs diferentes. Para descobrir se isso acontece, reconstruí 10 corpos de prova em 3D com fotos de celular<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup> e calculei o MPD das duas formas, com 10 perfis em cada uma.</p>
+      <p>Os perfis diametrais gastam dois terços do comprimento no miolo da amostra, onde os circulares nunca passam. Se a textura do centro for diferente da textura da borda, as duas escolhas podem dar MPDs diferentes.</p>
+
+      <h2>Dez amostras em 3D</h2>
+      <p>Para testar, fotografei cada corpo de prova numa caixa de luz, com o celular girando ao redor (pelo menos 20 fotos por amostra)<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup>. O 3DF Zephyr transformou as fotos em nuvens de pontos e um código em Python nivelou a superfície, tirou a borda e calculou o MPD das duas formas, com 10 perfis em cada uma.</p>
+      <div class="dupla">
+        <figure><img src="img/fotos/lightbox-lado.jpg" alt="Caixa de luz branca com um corpo de prova asfáltico dentro e um celular num suporte"></figure>
+        <figure><img src="img/fotos/lightbox.jpg" alt="Celular fotografando o corpo de prova dentro da caixa de luz"></figure>
+      </div>
 
       <h2>Amostra por amostra</h2>
 
@@ -160,7 +172,49 @@
 
       <blockquote>Para a maioria das superfícies, tanto faz a trajetória. Nas mais rugosas, ela passa a fazer diferença, e a textura medida em área ajuda a saber quando isso acontece.</blockquote>
 
-      <p class="limitacoes"><strong>Limitações:</strong> foram 10 corpos de prova moldados em laboratório, sem medição em pista e sem comparação com outro equipamento. Os diâmetros, depois de removida a borda, ficaram com cerca de 95 mm, um pouco abaixo dos 100 mm que a norma recomenda. O próximo passo é testar mais superfícies e olhar diretamente onde a textura do miolo e a do anel se separam.</p>
+      <h2>Além do artigo: trace o seu perfil</h2>
+      <p>Depois do artigo, voltei às nuvens de pontos das 10 amostras e rodei de novo os scripts do estudo, que reproduzem as tabelas. Abaixo, cada amostra virou um mapa de alturas, e os perfis são calculados na hora, a partir dos pontos reais: gire o diâmetro ou mude o círculo e veja os dois picos que formam o MSD.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Trace o seu perfil</p>
+        <div class="pf-ex-topo">
+          <div class="pf-abas" id="exAbas"><button data-m="diam" class="on">Diametral</button><button data-m="circ">Circular</button></div>
+          <div class="pf-ex-ams" id="exAms"></div>
+        </div>
+        <div class="pf-ex">
+          <div class="pf-ex-mapa">
+            <svg id="exMapa" viewBox="-56 -56 112 112" tabindex="0" role="img" aria-label="Mapa de alturas da amostra. Arraste ou use as setas para mudar o perfil."></svg>
+            <p class="pf-dica" id="exDica">Arraste sobre o mapa para girar o diâmetro.</p>
+          </div>
+          <div class="pf-ex-perfil">
+            <svg id="exPerfil" viewBox="0 0 640 250" role="img" aria-label="Perfil de alturas ao longo da trajetória"></svg>
+            <div class="pf-ex-leitura" id="exLeitura"></div>
+          </div>
+        </div>
+        <figcaption>Mapa de alturas de cada nuvem de pontos depois do nivelamento (claro = alto, escuro = baixo). O perfil usa os pontos a até 0,05 mm da trajetória, agrupados a cada 0,5 mm. Em cada metade, o ponto mais alto é um pico, e o MSD é a média das duas alturas.</figcaption>
+      </figure>
+
+      <h2>Onde o círculo começa</h2>
+      <p>Mexendo no explorador, aparece algo que o artigo não mediu. Cada círculo é cortado em trechos de 100 mm, e o que sobra é descartado: no círculo maior, quase um terço da volta fica de fora. O ponto onde o corte começa é uma escolha livre, e ele decide qual parte da superfície entra no cálculo.</p>
+      <p>Girei esse ponto de partida em volta da amostra, de 5 em 5 graus, e recalculei o MPD circular a cada passo. Fiz o mesmo com os diâmetros, girando o conjunto de 10 linhas.</p>
+
+      <div class="pf-dupla largo">
+        <figure class="grafico">
+          <p class="grafico-titulo">Girando o ponto de partida: <span id="giroNome"></span></p>
+          <svg class="pf-disp pf-giro" id="giroLinha" viewBox="0 0 360 300" role="img" aria-label="MPD circular conforme o ponto de partida dos círculos"></svg>
+          <p class="pf-leg"><span class="bc">circular, conforme o ponto de partida</span><span class="bd">faixa do diametral</span></p>
+        </figure>
+        <figure class="grafico">
+          <p class="grafico-titulo">A faixa de cada amostra</p>
+          <svg class="pf-disp pf-faixas" id="giroFaixas" viewBox="0 0 360 300" role="img" aria-label="Faixa de MPD de cada amostra ao girar as trajetórias"></svg>
+          <p class="pf-leg"><span class="bd">diametral</span><span class="bc">circular</span><span class="ar">valor do artigo</span></p>
+        </figure>
+      </div>
+
+      <p>Nas amostras lisas, girar não muda quase nada. Nas rugosas, o MPD circular passeia: na A4, vai de <span class="num" id="nA4c"></span> mm só mudando onde os círculos começam, enquanto o diametral varia <span class="num" id="nA4d"></span> mm. Isso ajuda a explicar a discordância das amostras rugosas: os diâmetros passam todos pelo centro e cobrem a amostra de ponta a ponta, enquanto os círculos dependem de qual trecho fica de fora. No artigo, os círculos começaram em 0° (o traço preto no gráfico da direita).</p>
+      <p>Na prática, numa superfície rugosa, vale fixar e informar o ponto de partida dos círculos ou, melhor, usar a circunferência inteira, sem descartar o que sobra.</p>
+
+      <p class="limitacoes"><strong>Limitações:</strong> foram 10 corpos de prova moldados em laboratório, sem medição em pista e sem comparação com outro equipamento. Os diâmetros, depois de removida a borda, ficaram com cerca de 95 mm, um pouco abaixo dos 100 mm que a norma recomenda. A seção "Além do artigo" é uma análise posterior, ainda não revisada por pares. O próximo passo é testar mais superfícies e olhar diretamente onde a textura do miolo e a do anel se separam.</p>
 
       <section class="publicacao" id="publicacao">
         <p class="rotulo">Publicação</p>
@@ -392,6 +446,202 @@
   var chave = document.getElementById('semA4');
   chave.addEventListener('change', function () { ajuste(chave.checked); });
   ajuste(false);
+
+  // ---------- 4. além do artigo: explorador de perfis (dados das nuvens de pontos) ----------
+  var B = .5, SEG = 200, IDX = null, BIN = {}, ex = {id: 'A4', modo: 'diam', k: 18, r: 40, fi: 0};
+  var exMapa = document.getElementById('exMapa'), exPerfil = document.getElementById('exPerfil'), exLeit = document.getElementById('exLeitura');
+  var exAms = document.getElementById('exAms');
+  D.forEach(function (o) {
+    var b = document.createElement('button'); b.textContent = o.id; b.dataset.id = o.id;
+    b.addEventListener('click', function () { escolhe(o.id); }); exAms.appendChild(b);
+  });
+  function carrega(id, cb) {
+    var vaiIdx = IDX ? Promise.resolve(IDX) : fetch('dados/perfis/indice.json').then(function (r) { return r.json(); }).then(function (j) { IDX = j; return j; });
+    vaiIdx.then(function () {
+      if (BIN[id]) return BIN[id];
+      return fetch('dados/perfis/' + id + '.json').then(function (r) { return r.json(); }).then(function (j) { var t = atob(j.b64), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); BIN[id] = new Int16Array(u.buffer); return BIN[id]; });
+    }).then(cb).catch(function () {
+      exLeit.innerHTML = '<span>Não foi possível carregar os dados. Abra a página por um servidor (no VS Code, Live Server).</span>';
+    });
+  }
+  function total(info) { return 90 * info.nd + info.nb.reduce(function (a, b) { return a + b; }, 0); }
+  // MSD a partir dos grupos de 0,5 mm: tendência linear ponderada pelo nº de pontos, centrada na média dos pontos
+  function msdGrupos(arr, T, idxs) {
+    var W = 0, Sx = 0, Sy = 0, Sxx = 0, Sxy = 0, n = idxs.length;
+    for (var i = 0; i < n; i++) { var g = idxs[i], w = arr[2 * T + g]; if (!w) continue; var x = i * B, y = arr[T + g] / 100; W += w; Sx += w * x; Sy += w * y; Sxx += w * x * x; Sxy += w * x * y; }
+    var a = (W * Sxy - Sx * Sy) / (W * Sxx - Sx * Sx), b0 = (Sy - a * Sx) / W, c = 0;
+    for (i = 0; i < n; i++) { g = idxs[i]; w = arr[2 * T + g]; if (w) c += w * (arr[T + g] / 100 - (a * i * B + b0)); }
+    c /= W;
+    var curva = [], picos = [[-1, -1e9], [-1, -1e9]], h = Math.floor(n / 2);
+    for (i = 0; i < n; i++) {
+      g = idxs[i]; w = arr[2 * T + g];
+      if (!w) { curva.push(null); continue; }
+      var t = a * i * B + b0 + c; curva.push(arr[T + g] / 100 - t);
+      var v = arr[g] / 100 - t, p = i < h ? 0 : 1;
+      if (v > picos[p][1]) picos[p] = [i, v];
+    }
+    return {curva: curva, picos: picos, msd: (picos[0][1] + picos[1][1]) / 2, n: n};
+  }
+  function idxDiam(info, k) { var o = k * info.nd, r = []; for (var i = 0; i < info.nd; i++) r.push(o + i); return r; }
+  function idxCirc(info, j, fi, s) {
+    var o = 90 * info.nd, nb = info.nb[j], r = [], i0 = Math.round(fi * Math.PI / 180 * (32 + j * B) / B);
+    for (var q = 0; q < j; q++) o += info.nb[q];
+    for (var i = 0; i < SEG; i++) r.push(o + ((i0 + s * SEG + i) % nb));
+    return r;
+  }
+  function sv(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (-r * Math.sin(a)).toFixed(2); }
+  function arcoSv(r, a0, a1) { return 'M' + sv(r, a0) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 0 ' + sv(r, a1); }
+  function desenhaMapa(info) {
+    exMapa.innerHTML = '';
+    var im = el('image', {x: -56, y: -56, width: 112, height: 112}, exMapa); im.setAttribute('href', 'dados/mapas/' + ex.id + '.jpg');
+    el('circle', {class: 're', r: Math.min(info.Re, 55)}, exMapa);
+    var g = el('g', {}, exMapa);
+    if (ex.modo === 'diam') {
+      var a = ex.k * 2 * Math.PI / 180, d = 'M' + sv(info.Re, a + Math.PI) + ' L' + sv(info.Re, a);
+      el('path', {class: 'linha halo', d: d}, g); el('path', {class: 'linha diam', d: d}, g);
+      el('circle', {class: 'alca', r: 1.8, cx: (info.Re * Math.cos(a)).toFixed(2), cy: (-info.Re * Math.sin(a)).toFixed(2)}, g);
+    } else {
+      var r = 32 + ex.r * 0, rr = ex.r, a0 = ex.fi * Math.PI / 180, th = 100 / rr;
+      [['c1', 0], ['c2', 1]].forEach(function (c) {
+        var dd = arcoSv(rr, a0 + c[1] * th, a0 + (c[1] + 1) * th);
+        el('path', {class: 'linha halo', d: dd}, g); el('path', {class: 'linha ' + c[0], d: dd}, g);
+      });
+      if (2 * Math.PI - 2 * th > .03) el('path', {class: 'linha resto', d: arcoSv(rr, a0 + 2 * th, a0 + 2 * Math.PI)}, g);
+      el('circle', {class: 'alca', r: 1.8, cx: (rr * Math.cos(a0)).toFixed(2), cy: (-rr * Math.sin(a0)).toFixed(2)}, g);
+    }
+  }
+  function desenhaPerfil(partes, L) {
+    exPerfil.innerHTML = '';
+    var x0 = 40, x1 = 630, y0 = 18, y1 = 214, top = .5, fundo = 0;
+    partes.forEach(function (p) { top = Math.max(top, p.picos[0][1], p.picos[1][1]); p.curva.forEach(function (v) { if (v !== null) fundo = Math.min(fundo, v); }); });
+    top *= 1.25; fundo = Math.max(fundo, -top * 2.2);
+    var X = function (mm) { return x0 + mm / L * (x1 - x0); }, Y = function (v) { return y0 + (top - v) / (top - fundo) * (y1 - y0); };
+    var ge = el('g', {class: 'eixo'}, exPerfil), passo = L > 150 ? 20 : 10;
+    for (var m = 0; m <= L + .01; m += passo) { el('line', {x1: X(m), x2: X(m), y1: y0, y2: y1}, ge); el('text', {x: X(m), y: y1 + 16, 'text-anchor': 'middle'}, ge).textContent = m; }
+    el('text', {x: x1, y: y1 + 32, 'text-anchor': 'end'}, ge).textContent = 'distância ao longo do perfil (mm)';
+    [top / 1.25, 0, fundo].forEach(function (v) { el('text', {x: x0 - 6, y: Y(v) + 4, 'text-anchor': 'end'}, ge).textContent = f2(v).replace('-', '−'); });
+    var cid = 'cp' + (uid++); el('rect', {x: x0, y: y0, width: x1 - x0, height: y1 - y0}, el('clipPath', {id: cid}, exPerfil));
+    var gc = el('g', {'clip-path': 'url(#' + cid + ')'}, exPerfil);
+    el('line', {class: 'zero', x1: x0, x2: x1, y1: Y(0), y2: Y(0)}, exPerfil);
+    partes.forEach(function (p, s) {
+      var off = s * 100, d = '', a = '', ini = null;
+      p.curva.forEach(function (v, i) {
+        if (v === null) return; var px = X(off + i * B).toFixed(1), py = Y(v).toFixed(1);
+        d += (d ? 'L' : 'M') + px + ' ' + py; if (ini === null) ini = px; a += 'L' + px + ' ' + py;
+      });
+      el('path', {class: 'area', d: 'M' + ini + ' ' + Y(fundo) + a + 'L' + X(off + (p.n - 1) * B) + ' ' + Y(fundo) + 'Z'}, gc);
+      el('path', {class: 'curva' + (partes.length > 1 ? (s ? ' c2' : ' c1') : ''), d: d}, gc);
+      var meio = off + Math.floor(p.n / 2) * B;
+      el('line', {class: 'meio', x1: X(meio), x2: X(meio), y1: y0, y2: y1}, exPerfil);
+      if (s) el('line', {class: 'div', x1: X(off), x2: X(off), y1: y0 - 6, y2: y1}, exPerfil);
+      el('line', {class: 'nivel', x1: X(off), x2: X(off + p.n * B), y1: Y(p.msd), y2: Y(p.msd)}, exPerfil);
+      el('text', {class: 'nivel-t', x: X(off + p.n * B) - 4, y: Y(p.msd) - 6, 'text-anchor': 'end'}, exPerfil).textContent = 'MSD ' + f2(p.msd);
+      p.picos.forEach(function (pk, z) {
+        el('circle', {class: 'pico', cx: X(off + pk[0] * B), cy: Y(pk[1]), r: 4.5}, exPerfil);
+        el('text', {class: 'pico-t', x: X(off + pk[0] * B), y: Y(pk[1]) - 9, 'text-anchor': 'middle'}, exPerfil).textContent = 'Z' + (z + 1);
+      });
+    });
+  }
+  function exAtualiza() {
+    carrega(ex.id, function (arr) {
+      var info = IDX[ex.id], T = total(info);
+      desenhaMapa(info);
+      if (ex.modo === 'diam') {
+        var p = msdGrupos(arr, T, idxDiam(info, ex.k));
+        desenhaPerfil([p], info.nd * B);
+        exLeit.innerHTML = '<span class="msd"><b>' + f2(p.msd) + ' mm</b>MSD deste diâmetro</span><span><b>' + (ex.k * 2) + '°</b>direção</span><span><b>' + f2(info.mpd_d) + ' mm</b>MPD com os 10 diâmetros</span>';
+      } else {
+        var j = Math.round((ex.r - 32) / B), ps = [0, 1].map(function (s) { return msdGrupos(arr, T, idxCirc(info, j, ex.fi, s)); });
+        desenhaPerfil(ps, 200);
+        var sobra = 2 * Math.PI * ex.r - 200;
+        exLeit.innerHTML = '<span class="msd"><b>' + f2((ps[0].msd + ps[1].msd) / 2) + ' mm</b>média dos 2 trechos</span><span><b>' + String(ex.r).replace('.', ',') + ' mm</b>raio</span><span><b>' + ex.fi + '°</b>início do corte</span><span><b>' + Math.round(sobra) + ' mm</b>descartados</span>';
+      }
+      giroMarca();
+    });
+  }
+  [].forEach.call(document.querySelectorAll('#exAbas button'), function (b) {
+    b.addEventListener('click', function () {
+      ex.modo = b.dataset.m;
+      [].forEach.call(document.querySelectorAll('#exAbas button'), function (x) { x.classList.toggle('on', x === b); });
+      document.getElementById('exDica').textContent = ex.modo === 'diam' ? 'Arraste sobre o mapa para girar o diâmetro.' : 'Arraste: a distância ao centro muda o raio e o ângulo muda onde o corte começa.';
+      exAtualiza();
+    });
+  });
+  var arrastando = false, pend = false;
+  function pontoMapa(e) { var p = exMapa.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(exMapa.getScreenCTM().inverse()); return [q.x, -q.y]; }
+  function mover(e) {
+    var p = pontoMapa(e), ang = Math.atan2(p[1], p[0]), dist = Math.hypot(p[0], p[1]);
+    if (ex.modo === 'diam') { var g = (ang * 180 / Math.PI + 360) % 180; ex.k = Math.round(g / 2) % 90; }
+    else { ex.r = Math.min(47.5, Math.max(32, Math.round(dist / B) * B)); ex.fi = Math.round(((ang * 180 / Math.PI) + 360) % 360); }
+    if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; exAtualiza(); }); }
+  }
+  exMapa.addEventListener('pointerdown', function (e) { arrastando = true; exMapa.setPointerCapture(e.pointerId); mover(e); });
+  exMapa.addEventListener('pointermove', function (e) { if (arrastando) mover(e); });
+  exMapa.addEventListener('pointerup', function () { arrastando = false; });
+  exMapa.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0;
+    if (!d) return; e.preventDefault();
+    if (ex.modo === 'diam') ex.k = (ex.k + d + 90) % 90; else ex.fi = (ex.fi + 5 * d + 360) % 360;
+    exAtualiza();
+  });
+
+  // ---------- 5. onde o círculo começa ----------
+  var giroL = document.getElementById('giroLinha'), giroF = document.getElementById('giroFaixas'), gm = {};
+  function giroLinha(id) {
+    var info = IDX[id]; giroL.innerHTML = ''; document.getElementById('giroNome').textContent = 'amostra ' + id;
+    var L = 46, Bx = 250, W = 300, H = 230, ym = 2;
+    var X = function (g) { return L + g / 360 * W; }, Y = function (v) { return Bx - v / ym * H; };
+    var ge = el('g', {class: 'eixo'}, giroL);
+    [0, 90, 180, 270, 360].forEach(function (g) { el('line', {x1: X(g), x2: X(g), y1: Bx, y2: Bx - H}, ge); el('text', {x: X(g), y: Bx + 16, 'text-anchor': 'middle'}, ge).textContent = g + '°'; });
+    [0, .5, 1, 1.5, 2].forEach(function (v) { el('line', {x1: L, x2: L + W, y1: Y(v), y2: Y(v)}, ge); el('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end'}, ge).textContent = tk(v); });
+    el('text', {class: 'tit', x: L + W / 2, y: Bx + 36, 'text-anchor': 'middle'}, giroL).textContent = 'ponto de partida dos círculos';
+    el('text', {class: 'tit', x: -(Bx - H / 2), y: 12, transform: 'rotate(-90)', 'text-anchor': 'middle'}, giroL).textContent = 'MPD (mm)';
+    var dmin = Math.min.apply(null, info.curva_d), dmax = Math.max.apply(null, info.curva_d);
+    el('rect', {class: 'banda-d', x: L, width: W, y: Y(dmax), height: Math.max(2, Y(dmin) - Y(dmax))}, giroL);
+    el('text', {class: 'banda-d-t', x: L + W - 4, y: Y(dmax) - 5, 'text-anchor': 'end'}, giroL).textContent = 'diametral';
+    var c = info.curva_c.concat([info.curva_c[0]]);
+    el('path', {class: 'linha-c', d: c.map(function (v, i) { return (i ? 'L' : 'M') + X(i * 5).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('')}, giroL);
+    gm.linha = el('line', {class: 'marca-giro', y1: Bx, y2: Bx - H}, giroL);
+    gm.ponto = el('circle', {class: 'ponto-giro', r: 5}, giroL);
+    gm.X = X; gm.Y = Y; gm.c = c;
+    var cmin = Math.min.apply(null, info.curva_c), cmax = Math.max.apply(null, info.curva_c);
+    if (id === 'A4') { document.getElementById('nA4c').textContent = f2(cmin) + ' a ' + f2(cmax); document.getElementById('nA4d').textContent = 'só ' + f2(dmax - dmin); }
+  }
+  function giroMarca() {
+    if (!gm.X) return; var g = ex.modo === 'circ' ? ex.fi : 0, i = Math.round(g / 5) % 72;
+    gm.linha.setAttribute('x1', gm.X(g)); gm.linha.setAttribute('x2', gm.X(g));
+    gm.ponto.setAttribute('cx', gm.X(i * 5)); gm.ponto.setAttribute('cy', gm.Y(gm.c[i]));
+    gm.linha.style.display = gm.ponto.style.display = ex.modo === 'circ' ? '' : 'none';
+  }
+  function giroFaixas() {
+    var L = 34, W = 310, y0 = 10, lh = 25, xm = 2, X = function (v) { return L + v / xm * W; }, linhas = {};
+    var ge = el('g', {class: 'eixo'}, giroF);
+    [0, .5, 1, 1.5, 2].forEach(function (v) { el('line', {x1: X(v), x2: X(v), y1: y0, y2: y0 + lh * 10}, ge); el('text', {x: X(v), y: y0 + lh * 10 + 16, 'text-anchor': 'middle'}, ge).textContent = tk(v); });
+    el('text', {class: 'tit', x: L + W / 2, y: y0 + lh * 10 + 36, 'text-anchor': 'middle'}, giroF).textContent = 'MPD (mm) ao girar as trajetórias';
+    D.forEach(function (o, k) {
+      var info = IDX[o.id], y = y0 + k * lh, g = el('g', {class: 'lin', tabindex: 0, role: 'button', 'aria-label': 'Amostra ' + o.id}, giroF);
+      el('rect', {class: 'fundo', x: 0, y: y, width: L + W + 10, height: lh, rx: 4}, g);
+      el('text', {class: 'rot', x: 4, y: y + 16}, g).textContent = o.id;
+      var dmin = Math.min.apply(null, info.curva_d), dmax = Math.max.apply(null, info.curva_d), cmin = Math.min.apply(null, info.curva_c), cmax = Math.max.apply(null, info.curva_c);
+      el('line', {class: 'fd', x1: X(dmin), x2: X(dmax), y1: y + 8, y2: y + 8}, g);
+      el('line', {class: 'fc', x1: X(cmin), x2: X(cmax), y1: y + 17, y2: y + 17}, g);
+      el('line', {class: 'art', x1: X(o.c), x2: X(o.c), y1: y + 12, y2: y + 22}, g);
+      g.addEventListener('click', function () { escolhe(o.id); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(o.id); } });
+      linhas[o.id] = g;
+    });
+    ouvintes.push(function (id) { for (var k in linhas) linhas[k].classList.toggle('on', k === id); });
+  }
+  var giroPronto = false;
+  ouvintes.push(function (id) {
+    ex.id = id;
+    [].forEach.call(exAms.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.id === id); });
+    exAtualiza();
+    carrega(id, function () {
+      if (!giroPronto) { giroPronto = true; giroFaixas(); var o = {}; ouvintes[ouvintes.length - 1](id); }
+      giroLinha(id); giroMarca();
+    });
+  });
 
   escolhe('A4');
 })();
