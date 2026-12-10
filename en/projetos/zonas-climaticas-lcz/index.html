@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Fortaleza heats up most: local climate zones · Roberto</title>
+  <meta name="description" content="Ten stations, five months and the LCZ4r package: in Fortaleza, the heat island shows up by day and almost vanishes at night.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/zonas-climaticas-lcz/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/zonas-climaticas-lcz/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/zonas-climaticas-lcz/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Where Fortaleza heats up most: local climate zones">
+  <meta property="og:description" content="Ten stations, five months and the LCZ4r package: in Fortaleza, the heat island shows up by day and almost vanishes at night.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/zonas-climaticas-lcz/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/zonas-climaticas-lcz/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=6">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=1">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/zonas-climaticas-lcz/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Urban climate · LCZ4r</p>
+        <h1>Where Fortaleza heats up most</h1>
+        <p class="resumo">Larissa Ribas's study of heat in Fortaleza divided the city into local climate zones and used five months of air temperature measured at ten points. My part was the analysis in the LCZ4r package, which crosses the map with the measurements: the heat island shows up by day, exceeds 3 °C in the compact low-rise neighbourhoods and almost vanishes at night.</p>
+        <dl class="ficha">
+          <div><dt>Data</dt><dd>10 stations by Lima Júnior et al., every 10 minutes, Nov 2021 to Mar 2022</dd></div>
+          <div><dt>My part</dt><dd>Analysis in LCZ4r (R)</dd></div>
+          <div><dt>Location</dt><dd>Fortaleza, Ceará, Brazil</dd></div>
+          <div><dt>Lead researcher</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dr. Larissa Ribas</a></dd></div>
+          <div><dt>Advisor</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publication</dt><dd><a href="#publicacao">Building and Environment, 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-10">December 10, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="estreito" style="margin:0 auto">
+          <h2>The city in 17 types</h2>
+          <p>Local climate zones (LCZs) classify each patch of a city by its form: how tall and how far apart the buildings are, how much of the ground is paved and how much is green<sup class="ref"><a href="#ref-1">[1]</a></sup>. There are 10 built types and 7 land-cover types. Each type has typical ranges of physical parameters, so it warms and cools in its own way.</p>
+        </div>
+        <figure class="grafico largo">
+          <p class="grafico-titulo">Local climate zone types</p>
+          <div class="lz-tipos-grade">
+            <div>
+              <div class="lz-tipos" id="lczTipos"><span class="lz-carregando">Loading…</span></div>
+              <p class="lz-dica-tipos">Hover to see the parameters. Click to highlight the type on the map below. Grey labels: types that do not occur in Fortaleza.</p>
+            </div>
+            <div class="lz-info" id="lczInfo" aria-live="polite"></div>
+          </div>
+          <figcaption>Schematic drawings of each type. Parameter ranges from Stewart and Oke (2012)<sup class="ref"><a href="#ref-1">[1]</a></sup>, the same used by LCZ4r.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+
+      <h2>The map of Fortaleza</h2>
+      <p>In the study, the city was classified with the LCZ generator<sup class="ref"><a href="#ref-2">[2]</a></sup>: training areas for each type, drawn in Google Earth, feed a machine-learning model that uses satellite imagery to extend the classification to the whole area in 100 m cells. The result shows a city dominated by packed houses and low buildings: half of the territory is LCZ 3. High-rise zones (LCZ 1 and 4) cover only 2% and sit almost entirely along the waterfront.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Local climate zones of Fortaleza</p>
+        <div class="lz-mapa-grade">
+          <div class="lz-mapa">
+            <canvas id="mapaLcz" role="img" aria-label="Map of the local climate zones of Fortaleza, with the 10 measurement stations"></canvas>
+            <svg id="mapaLczEst" aria-hidden="true"></svg>
+            <span class="lz-norte">N</span>
+            <div class="lz-dica" id="mapaLczDica" hidden></div>
+          </div>
+          <div>
+            <p class="lz-curva-tit" style="margin-top:0">Area of each type (% of the city)</p>
+            <div class="lz-leg" id="mapaLeg"></div>
+          </div>
+        </div>
+        <figcaption>Filtered LCZ generator map, clipped to the city limits (about 320 km²). The dots are the 10 measurement stations. Click a type to highlight it.</figcaption>
+      </figure>
+
+      <h2>One day in 24 hours</h2>
+      <p>Temperatures come from 10 mini weather stations installed by Lima Júnior and colleagues<sup class="ref"><a href="#ref-3">[3]</a></sup>, which logged air temperature every 10 minutes from November 2021 to March 2022, covering the end of the dry season and the start of the rainy one. LCZ4r<sup class="ref"><a href="#ref-4">[4]</a></sup> interpolates these readings by kriging, using the LCZ type of each cell as auxiliary information, which makes it possible to estimate temperature where there is no station. Below are the 24 hourly maps of three days: 19 November 2021, the day chosen in the paper, and the typical day of each season.</p>
+
+      <figure class="grafico largo">
+        <div class="lz-dia-ctrl">
+          <div class="lz-abas" id="tempAbas" role="tablist">
+            <button class="on" role="tab" aria-selected="true">19 November 2021</button>
+            <button role="tab" aria-selected="false">Typical dry day (Nov–Jan)</button>
+            <button role="tab" aria-selected="false">Typical rainy day (Feb–Mar)</button>
+          </div>
+        </div>
+        <div class="lz-mapa-grade">
+          <div>
+            <div class="lz-mapa">
+              <canvas id="mapaTemp" role="img" aria-label="Interpolated air temperature map of Fortaleza at the chosen hour"></canvas>
+              <svg id="mapaTempEst" aria-hidden="true"></svg>
+              <span class="lz-norte">N</span>
+              <div class="lz-dica" id="mapaTempDica" hidden></div>
+            </div>
+            <div class="lz-hora">
+              <button class="lz-play" id="tempPlay" type="button" aria-label="Play"></button>
+              <input type="range" id="tempHora" min="0" max="23" step="1" value="12" aria-label="Hour of the day">
+            </div>
+          </div>
+          <div>
+            <p class="lz-relogio" id="tempHoraTxt">12:00</p>
+            <p class="lz-media">City mean: <b id="tempMedia">…</b></p>
+            <div class="lz-escala" id="tempEscala"></div>
+            <div class="lz-escala-num"><span>26.5 °C</span><span>30.5</span><span>34.5 °C</span></div>
+            <p class="lz-curva-tit">City mean through the day (chosen day in orange)</p>
+            <svg class="lz-curva" id="tempCurva" viewBox="0 0 300 120" role="img" aria-label="Mean city temperature at each hour on the three days"></svg>
+          </div>
+        </div>
+        <figcaption>LCZ4r kriging on 100 m cells. The numbers on the dots are the temperatures measured at each station (°C). The typical day is the mean of each hour over all days of the period. Kriging smooths out extremes, so a station may read higher than the map colour suggests. Hover over the map to read the estimated temperature.</figcaption>
+      </figure>
+
+      <p>On 19 November at noon, the hottest point of the city was more than 6 °C above the coolest; on the typical day the gap is close to 4 °C. Green areas such as Cocó Park stay cooler. At night, the whole city fits within about 1 °C.</p>
+
+      <h2>The heat island happens by day</h2>
+      <p>The urban heat island is measured by comparing the city with a less built-up reference<sup class="ref"><a href="#ref-5">[5]</a></sup>. I used the station in Cocó Park (LCZ A, dense trees) and subtracted its temperature from that of each of the other nine, hour by hour. In many temperate cities, the air heat island is strongest at night, when buildings and asphalt release the heat of the day. In Fortaleza, over the measured period, the opposite happened.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Temperature difference from Cocó Park, hour by hour</p>
+        <div class="lz-abas" id="ilhaAbas" role="tablist" style="margin:4px 0 12px">
+          <button data-p="todo" role="tab">Nov–Mar (whole period)</button>
+          <button data-p="seca" role="tab">Dry (Nov–Jan)</button>
+          <button data-p="chuvosa" role="tab">Rainy (Feb–Mar)</button>
+          <button data-p="d19" role="tab">19 Nov 2021</button>
+        </div>
+        <div class="lz-graf-caixa">
+          <svg class="lz-graf" id="ilhaGraf" viewBox="0 0 640 330" role="img" aria-label="Mean temperature difference between each station and Cocó Park at each hour of the day"></svg>
+          <div class="lz-graf-dica" id="ilhaDica" hidden></div>
+        </div>
+        <p class="lz-leg-linhas"><span class="s">chosen station</span><span class="m">mean of the 9 stations</span><span class="o">other stations</span></p>
+        <div class="lz-chips" id="ilhaEst"></div>
+        <figcaption>Mean, for each hour, over all days of the period. Values above zero: the station was warmer than Cocó. Grey bands mark the hours without sun.</figcaption>
+      </figure>
+
+      <div class="numeros">
+        <div><strong>+2.1 °C</strong><span>urban mean above Cocó at 1 pm (Nov–Mar)</span></div>
+        <div><strong>+3.4 °C</strong><span>largest mean difference, at Paupina, at noon</span></div>
+        <div><strong>0.0 °C</strong><span>mean difference before dawn (midnight to 5 am)</span></div>
+      </div>
+
+      <p>The difference starts growing right after sunrise, peaks in the early afternoon and nearly disappears before dawn. In the rainy season, with more clouds, the peak is lower. One possible explanation is the steady sea breeze in Fortaleza, which spreads the heat stored by the city at night. With a single reference station, however, part of the difference may come from Cocó itself, which is cooler by day because it is shaded by trees.</p>
+
+      <h2>Who heats up by day, who holds the heat at night</h2>
+      <p>LCZ4r also computes the anomaly of each station: how far it sits above or below the mean of the others, separating daylight and night-time hours. The paper did this for 19 November; here it is extended to the five months.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Temperature anomaly at each station</p>
+        <div class="lz-abas" id="anomAbas" role="tablist" style="margin:4px 0 8px">
+          <button data-p="todo" role="tab">Nov–Mar</button>
+          <button data-p="seca" role="tab">Dry</button>
+          <button data-p="chuvosa" role="tab">Rainy</button>
+          <button data-p="d19" role="tab">19 Nov 2021</button>
+        </div>
+        <div id="anomGraf"><span class="lz-carregando">Loading…</span></div>
+        <p class="an-leg"><span class="q">warmer than the mean of the others</span><span class="f">cooler</span></p>
+        <figcaption>LCZ4r function lcz_anomaly, with day and night defined by the sun times in Fortaleza. Stations are sorted by their daytime anomaly.</figcaption>
+      </figure>
+
+      <p>By day, the warmest stations are in LCZ 3 and 6, in the west and south (Paupina, Álvaro Weyne and Vila Velha). At night the order changes: Meireles, on the waterfront and surrounded by tall buildings (LCZ 4), becomes the warmest point, and Fátima, in an industrial area (LCZ 10), also sits above the mean. The more vertical and paved zones take longer to lose heat after sunset. Cocó is the coolest by day in every period.</p>
+
+      <h2>Two neighbourhoods, two forms</h2>
+      <p>For the follow-up study, on simulating reflective pavements, the research picked two areas with opposite forms: part of Álvaro Weyne, with packed low houses, and part of Meireles, with tall buildings. LCZ4r turns the map into physical parameters, and the comparison shows how the two differ.</p>
+
+      <div class="grafico largo" id="bairrosMapas" style="margin:40px 0">
+        <div class="bairros">
+          <div class="bairro">
+            <h3>Álvaro Weyne</h3>
+            <p class="tipo">Low-rise houses and buildings · <span id="area-lr"></span></p>
+            <svg id="bairro-lr" role="img" aria-label="Álvaro Weyne area on the local climate zone map"></svg>
+            <div class="bairro-comp" id="comp-lr"></div>
+            <p class="bairro-est">Nearest station: <span id="anom-alvaro"></span></p>
+          </div>
+          <div class="bairro">
+            <h3>Meireles</h3>
+            <p class="tipo">High-rise waterfront · <span id="area-hr"></span></p>
+            <svg id="bairro-hr" role="img" aria-label="Meireles area on the local climate zone map"></svg>
+            <div class="bairro-comp" id="comp-hr"></div>
+            <p class="bairro-est">Nearest station: <span id="anom-meireles"></span></p>
+          </div>
+        </div>
+        <div class="bp" id="bairrosPar"></div>
+        <p class="bp-leg"><i></i>Fortaleza mean</p>
+        <p class="bp-leg">Mean parameters of the cells in each area (function lcz_get_parameters). Station anomalies: Nov–Mar, by day and by night.</p>
+      </div>
+
+      <p>In Meireles, buildings are three times taller and streets deeper (higher H/W), but more open space is left between the towers. In Álvaro Weyne, the cover is more continuous and lower. Since the parameters come from the ranges of each type, they describe each neighbourhood on average rather than measuring each street. How these forms affect the comfort of people on the street is the topic of an upcoming project, with microclimate simulation in ENVI-met.</p>
+
+      <p class="limitacoes"><strong>Limitations:</strong> There are 10 stations for about 320 km², 6 of them in LCZ 3: the interpolated maps depend heavily on the LCZ type of each cell, and types without a station (such as compact high-rise) borrow values from the others. The physical parameters are the typical ranges of each type, not measurements. The rural reference is a park inside the city, and the period covers only five months.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publication</p>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/zonas-climaticas-lcz/img/capa.jpg')"></div><div class="txt"><span class="tp">Journal article</span><span class="vn">Building and Environment</span><span class="an">v. 305 · 2026</span></div></div>
+          <div>
+          <h3>Evaluating the microclimatic and thermal comfort impact of high-reflective pavements across different urban canyon settings in a tropical city</h3>
+        <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. <i>Building and Environment</i>, v. 305, 115255, 2026.</p>
+        <p><a href="https://doi.org/10.1016/j.buildenv.2026.115255" target="_blank" rel="noopener">Read in the journal (DOI 10.1016/j.buildenv.2026.115255)</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">STEWART, I. D.; OKE, T. R. Local climate zones for urban temperature studies. <i>Bulletin of the American Meteorological Society</i>, v. 93, n. 12, p. 1879–1900, 2012. <a href="https://doi.org/10.1175/BAMS-D-11-00019.1" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-2">DEMUZERE, M.; KITTNER, J.; BECHTEL, B. LCZ Generator: a web application to create Local Climate Zone maps. <i>Frontiers in Environmental Science</i>, v. 9, 637455, 2021. <a href="https://doi.org/10.3389/fenvs.2021.637455" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-3">LIMA JÚNIOR, A. F.; GOMES, F. I. B. P.; ZANELLA, M. E. O Índice de Calor (HI) na cidade de Fortaleza, Ceará <i>(The Heat Index in the city of Fortaleza, Ceará; in Portuguese)</i>. <i>Sociedade &amp; Natureza</i>, v. 37, 2025. <a href="https://doi.org/10.14393/SN-v37-2025-73091" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-4">ANJOS, M. et al. LCZ4r package R for local climate zones and urban heat islands. <i>Scientific Reports</i>, v. 15, 7710, 2025. <a href="https://doi.org/10.1038/s41598-025-92000-0" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-5">STEWART, I. D.; OKE, T. R.; KRAYENHOFF, E. S. Evaluation of the ‘local climate zone’ scheme using temperature observations and model simulations. <i>International Journal of Climatology</i>, v. 34, p. 1062–1080, 2014. <a href="https://doi.org/10.1002/joc.3746" target="_blank" rel="noopener">doi</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">jose.roberto.santos@det.ufc.br</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../projetos/zonas-climaticas-lcz/lcz.js?v=1"></script>
+</body>
+</html>
