@@ -4,20 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circular ou diametral? A direção dos perfis no MPD · Roberto</title>
-  <meta name="description" content="Em modelos 3D de corpos de prova, perfis em círculo e em linha reta dão o mesmo MPD? Depende de quão rugosa é a superfície.">
+  <meta name="description" content="Em modelos 3D de corpos de prova, perfis em círculo e em linha reta dão o mesmo MPD? Na média sim, mas não em toda superfície.">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/direcao-perfis-mpd/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/direcao-perfis-mpd/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/direcao-perfis-mpd/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Circular ou diametral? A direção dos perfis no MPD">
-  <meta property="og:description" content="Em modelos 3D de corpos de prova, perfis em círculo e em linha reta dão o mesmo MPD? Depende de quão rugosa é a superfície.">
+  <meta property="og:description" content="Em modelos 3D de corpos de prova, perfis em círculo e em linha reta dão o mesmo MPD? Na média sim, mas não em toda superfície.">
   <meta property="og:url" content="https://laibras.github.io/projetos/direcao-perfis-mpd/">
   <meta property="og:image" content="https://laibras.github.io/projetos/direcao-perfis-mpd/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=4">
-  <link rel="stylesheet" href="../../assets/css/perfis.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/perfis.css?v=6">
 </head>
 <body>
 
@@ -28,6 +31,7 @@
         <a href="../../index.html#projetos">Projetos</a>
         <a href="../../galeria/index.html">Galeria</a>
         <a href="../../index.html#sobre">Sobre</a>
+        <a class="idioma" href="../../en/projetos/direcao-perfis-mpd/index.html" hreflang="en" lang="en" title="Read in English">EN</a>
       </nav>
     </div>
   </header>
@@ -37,7 +41,7 @@
       <div class="container estreito">
         <p class="rotulo">Macrotextura · Modelos 3D</p>
         <h1>Circular ou diametral? A direção dos perfis no MPD</h1>
-        <p class="resumo">A norma do MPD aceita perfis em linha reta ou em círculo para medir a textura de um corpo de prova. Testei as duas escolhas em 10 modelos 3D feitos com celular: na média elas empatam, mas, quanto mais rugosa a superfície, mais os valores se afastam.</p>
+        <p class="resumo">A norma do MPD aceita perfis em linha reta ou em círculo para medir a textura de um corpo de prova. Testei as duas escolhas em 10 modelos 3D feitos com celular: na média elas empatam, mas em algumas superfícies os valores se afastam, e não necessariamente nas mais rugosas.</p>
         <dl class="ficha">
           <div><dt>Amostras</dt><dd>10 corpos de prova: 7 de concreto asfáltico e 3 de concreto poroso</dd></div>
           <div><dt>Ferramentas</dt><dd>Celular, 3DF Zephyr, Python</dd></div>
@@ -45,16 +49,13 @@
           <div><dt>Orientação</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Profa. Dra. Verônica Castelo Branco</a></dd></div>
           <div><dt>Publicação</dt><dd><a href="#publicacao">Rio de Transportes 2026</a></dd></div>
         </dl>
-        <p class="atualizado">Atualizado em <time datetime="2026-12-09">9 de dezembro de 2026</time></p>
+        <p class="atualizado">Atualizado em <time datetime="2026-12-10">10 de dezembro de 2026</time></p>
       </div>
     </section>
 
-    <div class="container">
-      <figure class="capa pf-foto-topo"><img src="img/fotos/amostras-juntas.jpg" alt="Os dez corpos de prova sobre o piso: três de concreto poroso, cinzas, atrás, e sete de concreto asfáltico, pretos, na frente">
-        <figcaption>Os 10 corpos de prova do estudo: 3 de concreto poroso (atrás) e 7 de concreto asfáltico.</figcaption></figure>
-    </div>
 
-    <article class="container estreito texto">
+    <section class="banda banda-textura">
+      <div class="container estreito texto">
 
       <h2>Dois caminhos pela mesma superfície</h2>
       <p>O MPD é calculado sobre perfis, linhas de altura extraídas da superfície (o <a href="../textura-fotogrametria/index.html">projeto da fotogrametria</a> explica o cálculo passo a passo). Com um modelo 3D, dá para traçar esses perfis em qualquer direção. Em corpos de prova cilíndricos, a ISO 13473-1<sup class="ref"><a href="#ref-1">[1]</a></sup> aceita dois desenhos: <b>diâmetros</b>, que cruzam o centro, ou <b>círculos</b> concêntricos, cortados em trechos de 100 mm. Os dois não passam pelos mesmos lugares.</p>
@@ -70,25 +71,33 @@
               <button data-m="ambos" class="on">As duas</button>
             </div>
             <p id="trTexto"></p>
-            <div class="pf-cob">
-              <div class="pf-cob-linha"><span>Área</span><div class="pf-cob-barra"><i class="m" style="width:45.4%" data-z="miolo">45%</i><i class="a" style="width:54.6%" data-z="anel">55%</i></div></div>
-              <div class="pf-cob-linha"><span>Diametral</span><div class="pf-cob-barra diam"><i class="m" style="width:67.4%" data-z="miolo">67%</i><i class="a" style="width:32.6%" data-z="anel">33%</i></div></div>
-              <div class="pf-cob-linha"><span>Circular</span><div class="pf-cob-barra circ"><i class="m" style="width:0%" data-z="miolo"></i><i class="a" style="width:100%" data-z="anel">100%</i></div></div>
-            </div>
+            <p class="pf-cob-tit">Quanto fica no miolo e quanto no anel externo</p>
             <p class="pf-cob-leg"><span class="m">miolo (raio &lt; 32 mm)</span><span class="a">anel externo</span></p>
+            <div class="pf-cob">
+              <div class="pf-cob-linha"><span>Área da amostra</span><div class="pf-cob-barra"><i class="m" style="width:45.4%" data-z="miolo">45%</i><i class="a" style="width:54.6%" data-z="anel">55%</i></div></div>
+              <div class="pf-cob-linha"><span>Perfis diametrais</span><div class="pf-cob-barra diam"><i class="m" style="width:67.4%" data-z="miolo">67%</i><i class="a" style="width:32.6%" data-z="anel">33%</i></div></div>
+              <div class="pf-cob-linha"><span>Perfis circulares</span><div class="pf-cob-barra circ"><i class="m" style="width:0%" data-z="miolo"></i><i class="a" style="width:100%" data-z="anel">100%</i></div></div>
+            </div>
           </div>
         </div>
-        <figcaption>Geometria usada no estudo, desenhada sobre a amostra A4: 10 diâmetros de cerca de 95 mm, espaçados de 18°, e 5 círculos com raio de 32 mm até a borda útil, cada um com dois trechos de 100 mm (o que sobra é descartado, em tracejado). A faixa branca é a borda removida (5% do raio). As barras mostram onde fica cada milímetro de perfil. Passe o mouse sobre elas.</figcaption>
+        <figcaption>Geometria usada no estudo, desenhada sobre a amostra A4: 10 diâmetros de cerca de 95 mm, espaçados de 18°, e 5 círculos com raio de 32 mm até a borda útil, cada um com dois trechos de 100 mm (o que sobra é descartado, em tracejado). A faixa branca é a borda removida (5% do raio). A primeira barra divide a área útil da amostra entre o miolo e o anel externo; as outras mostram onde cai o comprimento de perfil de cada trajetória. Passe o mouse sobre elas para ver a região no disco.</figcaption>
       </figure>
 
       <p>Os perfis diametrais gastam dois terços do comprimento no miolo da amostra, onde os circulares nunca passam. Se a textura do centro for diferente da textura da borda, as duas escolhas podem dar MPDs diferentes.</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
 
       <h2>Dez amostras em 3D</h2>
-      <p>Para testar, fotografei cada corpo de prova numa caixa de luz, com o celular girando ao redor (pelo menos 20 fotos por amostra)<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup>. O 3DF Zephyr transformou as fotos em nuvens de pontos e um código em Python nivelou a superfície, tirou a borda e calculou o MPD das duas formas, com 10 perfis em cada uma.</p>
-      <div class="dupla">
-        <figure><img src="img/fotos/lightbox-lado.jpg" alt="Caixa de luz branca com um corpo de prova asfáltico dentro e um celular num suporte"></figure>
-        <figure><img src="img/fotos/lightbox.jpg" alt="Celular fotografando o corpo de prova dentro da caixa de luz"></figure>
-      </div>
+      <p>Para testar, fotografei cada corpo de prova numa caixa de luz: o celular fica fixo, inclinado a 45°, e o corpo de prova gira na frente dele (pelo menos 20 fotos por amostra)<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup>. O 3DF Zephyr transformou as fotos em nuvens de pontos e um código em Python tirou a borda, removeu a inclinação de cada perfil e calculou o MPD das duas formas, com 10 perfis em cada uma.</p>
+      <figure class="pf-fotos">
+        <div class="pf-fotos-par">
+          <img src="img/fotos/amostras-juntas.jpg" style="flex:1.1429 1 0" alt="Os dez corpos de prova sobre o piso: três de concreto poroso, cinzas, atrás, e sete de concreto asfáltico, pretos, na frente" width="1200" height="1050">
+          <img src="img/fotos/lightbox-lado.jpg" style="flex:1.0714 1 0" alt="Caixa de luz branca com um corpo de prova asfáltico dentro e o celular fixo num suporte" width="900" height="840">
+        </div>
+        <figcaption>À esquerda, os 10 corpos de prova: 3 de concreto poroso (atrás) e 7 de concreto asfáltico. À direita, a caixa de luz com o celular fixo.</figcaption>
+      </figure>
 
       <h2>Amostra por amostra</h2>
 
@@ -114,7 +123,7 @@
       </figure>
 
       <h2>No conjunto, empate</h2>
-      <p>Somando as 10 amostras, a diferença média entre as trajetórias foi de apenas −0,05 mm, e o teste estatístico não encontrou diferença entre elas. Em 7 das 10 amostras, os dois valores ficaram a até 0,18 mm um do outro. As exceções foram três asfálticos: A4, A6 e A7.</p>
+      <p>Somando as 10 amostras, a diferença média entre as trajetórias foi de apenas −0,05 mm, e o teste estatístico não encontrou diferença entre elas. Em 7 das 10 amostras, os dois valores ficaram a até 0,18 mm um do outro. Uso esse valor como referência por ser a maior diferença entre os porosos, cuja textura é uniforme. As exceções foram três asfálticos: A4, A6 e A7.</p>
 
       <div class="numeros">
         <div><strong>−0,05 mm</strong><span>diferença média (circular − diametral)</span></div>
@@ -127,7 +136,7 @@
           <p class="grafico-titulo">Diametral × circular</p>
           <svg class="pf-disp" id="dispA" viewBox="0 0 360 330" role="img" aria-label="MPD diametral em função do MPD circular"></svg>
           <p class="pf-leg"><span class="l">valores iguais</span><span class="p">poroso</span><span class="a">asfáltico</span></p>
-          <figcaption>A faixa cinza marca diferenças de até 0,18 mm. Pontos acima da linha: o diâmetro deu MPD maior.</figcaption>
+          <figcaption>A faixa cinza marca diferenças de até 0,18 mm, a maior entre os porosos. Pontos acima da linha: o diâmetro deu MPD maior.</figcaption>
         </figure>
         <figure class="grafico">
           <p class="grafico-titulo">Rugosidade (Sq) × diferença</p>
@@ -138,8 +147,8 @@
         </figure>
       </div>
 
-      <h2>Quando a superfície é mais rugosa, os caminhos discordam</h2>
-      <p>O empate na média não vale para toda superfície. Para entender quando os caminhos discordam, olhei a textura da amostra inteira, e não só ao longo dos perfis. A ISO 25178-2<sup class="ref"><a href="#ref-2">[2]</a></sup> define parâmetros calculados sobre toda a área do modelo 3D. Usei três deles:</p>
+      <h2>Rugosa não quer dizer discordante</h2>
+      <p>Os caminhos discordaram em três asfálticos (A4, A6 e A7). Já o concreto poroso, com alguns dos maiores MPDs do estudo, teve diferenças pequenas (0,04 a 0,18 mm): a textura dele é aberta, mas se repete por toda a amostra, então diâmetros e círculos encontram a mesma superfície. Para entender a diferença, olhei a textura em área, pela ISO 25178-2<sup class="ref"><a href="#ref-2">[2]</a></sup>:</p>
 
       <div class="pf-params largo">
         <div class="pf-param">
@@ -162,17 +171,11 @@
           <h3>Sv</h3>
           <p>A profundidade do vale mais fundo. No concreto poroso, os vazios entre os agregados deixam esse valor alto.</p>
         </div>
-        <div class="pf-param">
-          <svg viewBox="-36 -36 72 72" class="cels" id="celulas" aria-hidden="true"></svg>
-          <h3>CVsub</h3>
-          <p>A amostra é dividida em 9 partes de mesma área. O CVsub mede o quanto a rugosidade muda de uma parte para outra.</p>
-        </div>
       </div>
 
-      <p>Só o Sq acompanhou a diferença entre as trajetórias: quanto mais rugosa a amostra, maior a diferença (correlação r = 0,88). A amostra A4 pesa muito no ajuste, mas, sem ela, a relação continua clara (r = 0,80). Marque a opção abaixo do gráfico para ver isso.</p>
-      <p>O CVsub, que parecia o candidato óbvio, não explicou a diferença. A A3 tem a textura mais desigual entre as partes e foi justamente uma das amostras em que as trajetórias mais concordaram (0,04 mm). Os porosos têm os vales mais fundos (Sv) e, mesmo assim, diferenças pequenas. Uma explicação provável é que o MPD olha os picos, enquanto o Sq soma picos e vales<sup class="ref"><a href="#ref-6">[6]</a></sup>: vales fundos inflam o Sq sem afastar as trajetórias. Juntos, Sq e Sv explicaram cerca de 93% da variação da diferença, um resultado exploratório, já que são só 10 amostras.</p>
+      <p>O Sq acompanhou a diferença entre as trajetórias (r = 0,88; sem a A4, r = 0,80). O poroso tem MPD alto, mas Sq médio: os vazios fundos não afastam as trajetórias, porque o MPD olha os picos<sup class="ref"><a href="#ref-6">[6]</a></sup>. Por isso, juntos, Sq e Sv explicaram cerca de 93% da diferença (exploratório, com 10 amostras).</p>
 
-      <blockquote>Para a maioria das superfícies, tanto faz a trajetória. Nas mais rugosas, ela passa a fazer diferença, e a textura medida em área ajuda a saber quando isso acontece.</blockquote>
+      <blockquote>Rugosidade alta, sozinha, não separa os caminhos: o poroso é rugoso e uniforme, e as trajetórias concordam. A diferença aparece nos asfálticos de textura grossa e irregular, como a A4.</blockquote>
 
       <h2>Além do artigo: trace o seu perfil</h2>
       <p>Depois do artigo, voltei às nuvens de pontos das 10 amostras e rodei de novo os scripts do estudo, que reproduzem as tabelas. Abaixo, cada amostra virou um mapa de alturas, e os perfis são calculados na hora, a partir dos pontos reais: gire o diâmetro ou mude o círculo e veja os dois picos que formam o MSD.</p>
@@ -193,7 +196,7 @@
             <div class="pf-ex-leitura" id="exLeitura"></div>
           </div>
         </div>
-        <figcaption>Mapa de alturas de cada nuvem de pontos depois do nivelamento (claro = alto, escuro = baixo). O perfil usa os pontos a até 0,05 mm da trajetória, agrupados a cada 0,5 mm. Em cada metade, o ponto mais alto é um pico, e o MSD é a média das duas alturas.</figcaption>
+        <figcaption>Mapa de alturas de cada nuvem de pontos, nivelado só para a visualização (claro = alto, escuro = baixo). O perfil usa os pontos a até 0,05 mm da trajetória, agrupados a cada 0,5 mm. Em cada metade, o ponto mais alto é um pico, e o MSD é a média das duas alturas.</figcaption>
       </figure>
 
       <h2>Onde o círculo começa</h2>
@@ -213,10 +216,11 @@
         </figure>
       </div>
 
-      <p>Nas amostras lisas, girar não muda quase nada. Nas rugosas, o MPD circular passeia: na A4, vai de <span class="num" id="nA4c"></span> mm só mudando onde os círculos começam, enquanto o diametral varia <span class="num" id="nA4d"></span> mm. Isso ajuda a explicar a discordância das amostras rugosas: os diâmetros passam todos pelo centro e cobrem a amostra de ponta a ponta, enquanto os círculos dependem de qual trecho fica de fora. No artigo, os círculos começaram em 0° (o traço preto no gráfico da direita).</p>
-      <p>Na prática, numa superfície rugosa, vale fixar e informar o ponto de partida dos círculos ou, melhor, usar a circunferência inteira, sem descartar o que sobra.</p>
+      <p class="pf-apos-giro">Nos asfálticos de textura fina e nos porosos, girar muda pouco. Nos asfálticos de textura grossa, o MPD circular passeia: na A4, vai de <span class="num" id="nA4c"></span> mm só mudando onde os círculos começam, enquanto o diametral varia <span class="num" id="nA4d"></span> mm. Isso ajuda a explicar a discordância dessas amostras: os diâmetros passam todos pelo centro e cobrem a amostra de ponta a ponta, enquanto os círculos dependem de qual trecho fica de fora. No artigo, os círculos começaram em 0° (o traço preto no gráfico da direita).</p>
+      <p>Na prática, vale fixar e informar o ponto de partida dos círculos.</p>
 
-      <p class="limitacoes"><strong>Limitações:</strong> foram 10 corpos de prova moldados em laboratório, sem medição em pista e sem comparação com outro equipamento. Os diâmetros, depois de removida a borda, ficaram com cerca de 95 mm, um pouco abaixo dos 100 mm que a norma recomenda. A seção "Além do artigo" é uma análise posterior, ainda não revisada por pares. O próximo passo é testar mais superfícies e olhar diretamente onde a textura do miolo e a do anel se separam.</p>
+      <p class="limitacoes"><strong>Limitações:</strong> foram 10 corpos de prova moldados em laboratório, sem medição em pista. Os diâmetros, depois de removida a borda, ficaram com cerca de 95 mm, um pouco abaixo dos 100 mm que a norma recomenda. O foco foi só a geometria da textura. A seção "Além do artigo" é uma análise posterior, ainda não revisada por pares.</p>
+      <p class="limitacoes"><strong>Trabalhos futuros:</strong> testar mais superfícies, associar a diferença entre as trajetórias ao tipo de mistura, aproveitar a circunferência inteira nos perfis circulares e olhar diretamente onde a textura do miolo e a do anel se separam.</p>
 
       <section class="publicacao" id="publicacao">
         <p class="rotulo">Publicação</p>
@@ -337,18 +341,6 @@
     new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { modo('ambos'); ob.disconnect(); } }, {threshold: .4}).observe(tr);
   }
 
-  // ---------- 9 subáreas (desenho do CVsub) ----------
-  (function () {
-    var s = document.getElementById('celulas'), R = 34, r1 = R / 3, r2 = Math.sqrt(5) / 3 * R;
-    var tons = ['#c9d3d9', '#9aa8b0', '#e4e9ec', '#b9c4ca', '#d7dee2', '#8fa3ae', '#e4e9ec', '#c9d3d9', '#a9b6bd'], n = 0;
-    el('circle', {class: 'cel', r: r1, fill: tons[n++]}, s);
-    [[r1, r2], [r2, R]].forEach(function (an) {
-      for (var q = 0; q < 4; q++) {
-        var a0 = q * Math.PI / 2 + Math.PI / 4, a1 = a0 + Math.PI / 2;
-        el('path', {class: 'cel', d: 'M' + pt(an[0], a0) + ' L' + pt(an[1], a0) + ' A' + an[1] + ' ' + an[1] + ' 0 0 1 ' + pt(an[1], a1) + ' L' + pt(an[0], a1) + ' A' + an[0] + ' ' + an[0] + ' 0 0 0 ' + pt(an[0], a0) + 'Z', fill: tons[n++]}, s);
-      }
-    });
-  })();
 
   // ---------- 2. amostra por amostra ----------
   var sel = document.getElementById('amSel'), atual = null, ouvintes = [];
@@ -385,8 +377,7 @@
     dl.lastChild.textContent = 'de diferença entre as trajetórias · ' + (p === 1 ? 'a maior das 10' : p === 10 ? 'a menor das 10' : p + 'ª maior das 10');
     document.getElementById('amArea').innerHTML =
       '<div><dt>Sq</dt><dd>' + f2(o.sq) + ' mm</dd><i style="width:' + (o.sq / MAX.sq * 100) + '%"></i></div>' +
-      '<div><dt>Sv</dt><dd>' + f2(o.sv) + ' mm</dd><i style="width:' + (o.sv / MAX.sv * 100) + '%"></i></div>' +
-      '<div><dt>CVsub</dt><dd>' + Math.round(o.cv) + '%</dd><i style="width:' + (o.cv / MAX.cv * 100) + '%"></i></div>';
+      '<div><dt>Sv</dt><dd>' + f2(o.sv) + ' mm</dd><i style="width:' + (o.sv / MAX.sv * 100) + '%"></i></div>';
     ouvintes.forEach(function (f) { f(id); });
   }
 

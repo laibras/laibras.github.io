@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circular or diametral? Profile direction and MPD · Roberto</title>
+  <meta name="description" content="In 3D models of specimens, do circular and straight-line profiles give the same MPD? On average yes, but not on every surface.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/direcao-perfis-mpd/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/direcao-perfis-mpd/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/direcao-perfis-mpd/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Circular or diametral? Profile direction and MPD">
+  <meta property="og:description" content="In 3D models of specimens, do circular and straight-line profiles give the same MPD? On average yes, but not on every surface.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/direcao-perfis-mpd/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/direcao-perfis-mpd/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=5">
+  <link rel="stylesheet" href="../../../assets/css/perfis.css?v=6">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/direcao-perfis-mpd/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Macrotexture · 3D models</p>
+        <h1>Circular or diametral? Profile direction and MPD</h1>
+        <p class="resumo">The MPD standard accepts straight-line or circular profiles to measure the texture of a specimen. I tested both choices on 10 3D models made with a smartphone: on average they tie, but on some surfaces the values drift apart, and not necessarily on the roughest ones.</p>
+        <dl class="ficha">
+          <div><dt>Samples</dt><dd>10 specimens: 7 asphalt concrete and 3 porous concrete</dd></div>
+          <div><dt>Tools</dt><dd>Smartphone, 3DF Zephyr, Python</dd></div>
+          <div><dt>Standards</dt><dd>ISO 13473-1 (MPD) and ISO 25178-2 (areal texture)</dd></div>
+          <div><dt>Advisor</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publication</dt><dd><a href="#publicacao">Rio de Transportes 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-10">December 10, 2026</time></p>
+      </div>
+    </section>
+
+
+    <section class="banda banda-textura">
+      <div class="container estreito texto">
+
+      <h2>Two paths across the same surface</h2>
+      <p>MPD is computed on profiles, lines of height extracted from the surface (the <a href="../textura-fotogrametria/index.html">photogrammetry project</a> explains the calculation step by step). With a 3D model, these profiles can be drawn in any direction. For cylindrical specimens, ISO 13473-1<sup class="ref"><a href="#ref-1">[1]</a></sup> accepts two layouts: <b>diameters</b>, which cross the center, or concentric <b>circles</b>, cut into 100 mm segments. The two do not pass through the same places.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Where each path goes</p>
+        <div class="pf-tr">
+          <svg class="pf-disco mostra-diam mostra-circ" id="trDisco" viewBox="-52 -52 104 104" role="img" aria-label="Sample A4 with the 10 diametral profiles and the 10 circular profiles"></svg>
+          <div>
+            <div class="pf-abas" role="tablist" id="trAbas">
+              <button data-m="diam">Diametral</button>
+              <button data-m="circ">Circular</button>
+              <button data-m="ambos" class="on">Both</button>
+            </div>
+            <p id="trTexto"></p>
+            <p class="pf-cob-tit">How much falls in the core and how much in the outer ring</p>
+            <p class="pf-cob-leg"><span class="m">core (radius &lt; 32 mm)</span><span class="a">outer ring</span></p>
+            <div class="pf-cob">
+              <div class="pf-cob-linha"><span>Sample area</span><div class="pf-cob-barra"><i class="m" style="width:45.4%" data-z="miolo">45%</i><i class="a" style="width:54.6%" data-z="anel">55%</i></div></div>
+              <div class="pf-cob-linha"><span>Diametral profiles</span><div class="pf-cob-barra diam"><i class="m" style="width:67.4%" data-z="miolo">67%</i><i class="a" style="width:32.6%" data-z="anel">33%</i></div></div>
+              <div class="pf-cob-linha"><span>Circular profiles</span><div class="pf-cob-barra circ"><i class="m" style="width:0%" data-z="miolo"></i><i class="a" style="width:100%" data-z="anel">100%</i></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Geometry used in the study, drawn over sample A4: 10 diameters of about 95 mm, 18° apart, and 5 circles with radii from 32 mm to the usable edge, each with two 100 mm segments (the remainder is discarded, dashed). The white band is the removed edge (5% of the radius). The first bar splits the usable area of the sample between the core and the outer ring; the others show where the profile length of each path falls. Hover over them to see the region on the disk.</figcaption>
+      </figure>
+
+      <p>Diametral profiles spend two thirds of their length in the core of the sample, where circular ones never go. If the texture at the center differs from the texture at the edge, the two choices can give different MPDs.</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+
+      <h2>Ten samples in 3D</h2>
+      <p>To test it, I photographed each specimen in a light box: the smartphone stays fixed, tilted at 45°, and the specimen rotates in front of it (at least 20 photos per sample)<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup>. 3DF Zephyr turned the photos into point clouds, and a Python script trimmed the edge, removed the slope of each profile and computed MPD both ways, with 10 profiles each.</p>
+      <figure class="pf-fotos">
+        <div class="pf-fotos-par">
+          <img src="../../../projetos/direcao-perfis-mpd/img/fotos/amostras-juntas.jpg" style="flex:1.1429 1 0" alt="The ten specimens on the floor: three gray porous concrete ones at the back and seven black asphalt concrete ones in front" width="1200" height="1050">
+          <img src="../../../projetos/direcao-perfis-mpd/img/fotos/lightbox-lado.jpg" style="flex:1.0714 1 0" alt="White light box with an asphalt specimen inside and the smartphone fixed on a stand" width="900" height="840">
+        </div>
+        <figcaption>Left, the 10 specimens: 3 porous concrete (back) and 7 asphalt concrete. Right, the light box with the fixed smartphone.</figcaption>
+      </figure>
+
+      <h2>Sample by sample</h2>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Diametral and circular MPD of each specimen</p>
+        <div class="pf-sel" id="amSel"></div>
+        <div class="pf-am">
+          <svg class="pf-disco mostra-diam mostra-circ" id="amDisco" viewBox="-52 -52 104 104" role="img" aria-label="Selected sample"></svg>
+          <div>
+            <h3 id="amNome"></h3>
+            <p class="tipo" id="amTipo"></p>
+            <div class="pf-barras">
+              <div class="pf-barra diam"><span>Diametral</span><div class="trilho"><b id="amBd"></b><i class="dp" id="amDd"></i></div><strong id="amVd"></strong></div>
+              <div class="pf-barra circ"><span>Circular</span><div class="trilho"><b id="amBc"></b><i class="dp" id="amDc"></i></div><strong id="amVc"></strong></div>
+              <div class="pf-escala"><i></i><div><span style="left:0">0</span><span style="left:20%">0.5</span><span style="left:40%">1.0</span><span style="left:60%">1.5</span><span style="left:80%">2.0</span><span style="left:100%">2.5 mm</span></div><i></i></div>
+            </div>
+            <div class="pf-delta" id="amDelta"><strong></strong><span></span></div>
+            <dl class="pf-area" id="amArea"></dl>
+            <p class="pf-nota">The black mark on each bar spans from one standard deviation below to one above the mean of the 10 profiles.</p>
+          </div>
+        </div>
+        <figcaption>Click the samples. Photos of the specimens; asphalt specimens provided by Instale Engenharia and porous ones from Lima (2026)<sup class="ref"><a href="#ref-5">[5]</a></sup>.</figcaption>
+      </figure>
+
+      <h2>Overall, a tie</h2>
+      <p>Across the 10 samples, the mean difference between the paths was only −0.05 mm, and the statistical test found no difference between them. In 7 of the 10 samples, the two values were within 0.18 mm of each other. I use that value as a reference because it is the largest difference among the porous samples, whose texture is uniform. The exceptions were three asphalt samples: A4, A6 and A7.</p>
+
+      <div class="numeros">
+        <div><strong>−0.05 mm</strong><span>mean difference (circular − diametral)</span></div>
+        <div><strong>7 of 10</strong><span>samples with a difference of up to 0.18 mm</span></div>
+        <div><strong>0.68 mm</strong><span>largest difference, in sample A4</span></div>
+      </div>
+
+      <div class="pf-dupla largo">
+        <figure class="grafico">
+          <p class="grafico-titulo">Diametral × circular</p>
+          <svg class="pf-disp" id="dispA" viewBox="0 0 360 330" role="img" aria-label="Diametral MPD versus circular MPD"></svg>
+          <p class="pf-leg"><span class="l">equal values</span><span class="p">porous</span><span class="a">asphalt</span></p>
+          <figcaption>The gray band marks differences of up to 0.18 mm, the largest among the porous samples. Points above the line: the diameters gave a higher MPD.</figcaption>
+        </figure>
+        <figure class="grafico">
+          <p class="grafico-titulo">Roughness (Sq) × difference</p>
+          <svg class="pf-disp" id="dispB" viewBox="0 0 360 330" role="img" aria-label="Absolute MPD difference versus Sq"></svg>
+          <label class="pf-chave"><input type="checkbox" id="semA4"> Redo without A4</label>
+          <p class="pf-leg"><span class="f">linear fit</span><span class="p">porous</span><span class="a">asphalt</span></p>
+          <figcaption>Point size is the depth of the deepest valley (Sv).</figcaption>
+        </figure>
+      </div>
+
+      <h2>Rough does not mean discordant</h2>
+      <p>The paths disagreed on three asphalt samples (A4, A6 and A7). Porous concrete, on the other hand, with some of the highest MPDs in the study, had small differences (0.04 to 0.18 mm): its texture is open, but it repeats across the whole sample, so diameters and circles meet the same surface. To understand the difference, I looked at areal texture, following ISO 25178-2<sup class="ref"><a href="#ref-2">[2]</a></sup>:</p>
+
+      <div class="pf-params largo">
+        <div class="pf-param">
+          <svg viewBox="0 0 200 70" aria-hidden="true">
+            <path class="solo" d="M0 70 L0 34 L14 26 L26 40 L38 22 L52 30 L62 46 L76 24 L90 28 L102 18 L116 36 L128 30 L140 44 L152 24 L166 32 L180 22 L200 30 L200 70 Z"/>
+            <path class="contorno" d="M0 34 L14 26 L26 40 L38 22 L52 30 L62 46 L76 24 L90 28 L102 18 L116 36 L128 30 L140 44 L152 24 L166 32 L180 22 L200 30"/>
+            <line class="media" x1="0" y1="31" x2="200" y2="31"/>
+            <line class="marca-l" x1="190" y1="22" x2="190" y2="40"/><text class="marca-t" x="176" y="56">± Sq</text>
+          </svg>
+          <h3>Sq</h3>
+          <p>How much the surface rises and falls around the mean. It is the overall roughness of the sample.</p>
+        </div>
+        <div class="pf-param">
+          <svg viewBox="0 0 200 70" aria-hidden="true">
+            <path class="solo" d="M0 70 L0 26 L20 22 L34 28 L48 20 L62 26 L74 24 L84 64 L96 26 L112 20 L128 28 L144 22 L160 26 L176 20 L200 24 L200 70 Z"/>
+            <path class="contorno" d="M0 26 L20 22 L34 28 L48 20 L62 26 L74 24 L84 64 L96 26 L112 20 L128 28 L144 22 L160 26 L176 20 L200 24"/>
+            <line class="media" x1="0" y1="26" x2="200" y2="26"/>
+            <line class="marca-l" x1="84" y1="26" x2="84" y2="64"/><text class="marca-t" x="92" y="56">Sv</text>
+          </svg>
+          <h3>Sv</h3>
+          <p>The depth of the deepest valley. In porous concrete, the voids between aggregates make this value high.</p>
+        </div>
+      </div>
+
+      <p>Sq tracked the difference between the paths (r = 0.88; without A4, r = 0.80). Porous concrete has a high MPD but a moderate Sq: deep voids do not pull the paths apart, because MPD looks at the peaks<sup class="ref"><a href="#ref-6">[6]</a></sup>. That is why, together, Sq and Sv explained about 93% of the difference (exploratory, with 10 samples).</p>
+
+      <blockquote>High roughness alone does not separate the paths: porous concrete is rough and uniform, and the paths agree. The difference shows up in asphalt samples with coarse, irregular texture, such as A4.</blockquote>
+
+      <h2>Beyond the paper: draw your own profile</h2>
+      <p>After the paper, I went back to the point clouds of the 10 samples and reran the study’s scripts, which reproduce its tables. Below, each sample became a height map, and the profiles are computed on the fly from the real points: rotate the diameter or change the circle and see the two peaks that make up the MSD.</p>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">Draw your own profile</p>
+        <div class="pf-ex-topo">
+          <div class="pf-abas" id="exAbas"><button data-m="diam" class="on">Diametral</button><button data-m="circ">Circular</button></div>
+          <div class="pf-ex-ams" id="exAms"></div>
+        </div>
+        <div class="pf-ex">
+          <div class="pf-ex-mapa">
+            <svg id="exMapa" viewBox="-56 -56 112 112" tabindex="0" role="img" aria-label="Height map of the sample. Drag or use the arrow keys to change the profile."></svg>
+            <p class="pf-dica" id="exDica">Drag on the map to rotate the diameter.</p>
+          </div>
+          <div class="pf-ex-perfil">
+            <svg id="exPerfil" viewBox="0 0 640 250" role="img" aria-label="Height profile along the path"></svg>
+            <div class="pf-ex-leitura" id="exLeitura"></div>
+          </div>
+        </div>
+        <figcaption>Height map of each point cloud, leveled for display only (light = high, dark = low). The profile uses the points within 0.05 mm of the path, binned every 0.5 mm. In each half, the highest point is a peak, and the MSD is the average of the two heights.</figcaption>
+      </figure>
+
+      <h2>Where the circle starts</h2>
+      <p>Playing with the explorer reveals something the paper did not measure. Each circle is cut into 100 mm segments, and the remainder is discarded: on the largest circle, almost a third of the circumference is left out. The point where the cut starts is a free choice, and it decides which part of the surface enters the calculation.</p>
+      <p>I rotated this starting point around the sample in 5-degree steps and recomputed the circular MPD at each step. I did the same with the diameters, rotating the set of 10 lines.</p>
+
+      <div class="pf-dupla largo">
+        <figure class="grafico">
+          <p class="grafico-titulo">Rotating the starting point: <span id="giroNome"></span></p>
+          <svg class="pf-disp pf-giro" id="giroLinha" viewBox="0 0 360 300" role="img" aria-label="Circular MPD as a function of the circles’ starting point"></svg>
+          <p class="pf-leg"><span class="bc">circular, by starting point</span><span class="bd">diametral range</span></p>
+        </figure>
+        <figure class="grafico">
+          <p class="grafico-titulo">The range of each sample</p>
+          <svg class="pf-disp pf-faixas" id="giroFaixas" viewBox="0 0 360 300" role="img" aria-label="MPD range of each sample when rotating the paths"></svg>
+          <p class="pf-leg"><span class="bd">diametral</span><span class="bc">circular</span><span class="ar">value in the paper</span></p>
+        </figure>
+      </div>
+
+      <p class="pf-apos-giro">For fine-textured asphalt samples and porous ones, rotating changes little. For coarse-textured asphalt samples, the circular MPD wanders: on A4, it goes from <span class="num" id="nA4c"></span> mm just by changing where the circles start, while the diametral one varies by <span class="num" id="nA4d"></span> mm. This helps explain the disagreement on these samples: the diameters all cross the center and cover the sample from end to end, while the circles depend on which stretch is left out. In the paper, the circles started at 0° (the black mark in the chart on the right).</p>
+      <p>In practice, the starting point of the circles should be fixed and reported.</p>
+
+      <p class="limitacoes"><strong>Limitations:</strong> there were 10 laboratory-molded specimens, with no field measurements. After the edge was removed, the diameters were about 95 mm, slightly below the 100 mm the standard recommends. The focus was only on texture geometry. The "Beyond the paper" section is a later analysis, not yet peer reviewed.</p>
+      <p class="limitacoes"><strong>Future work:</strong> test more surfaces, relate the difference between the paths to the mixture type, use the full circumference in circular profiles and look directly at where the texture of the core and that of the ring diverge.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publication</p>
+        <h3>Influência da trajetória de extração de perfis na caracterização da macrotextura em modelos 3D de pavimentos porosos e asfálticos</h3>
+        <p><i>Influence of the profile extraction path on macrotexture characterization in 3D models of porous and asphalt pavements</i> (in Portuguese)</p>
+        <p>Santos, J. R. P.; Ribas, L. V. S.; Castelo Branco, V. T. F. Presented at the 23rd Rio de Transportes, Rio de Janeiro, November 2026.</p>
+        <div class="pub-item" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--linha)">
+          <p>The photogrammetry technique used here comes from the <a href="../textura-fotogrametria/index.html">previous project</a>, presented at Rio de Transportes 2024.</p>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">ISO 13473-1:2019. <i>Characterization of pavement texture by use of surface profiles. Part 1: Determination of mean profile depth</i>.</li>
+          <li id="ref-2">ISO 25178-2:2021. <i>Geometrical product specifications (GPS). Surface texture: Areal. Part 2: Terms, definitions and surface texture parameters</i>.</li>
+          <li id="ref-3">MAIA, R. S.; HAJJ, R. M.; CUNTO, F. J. C.; CASTELO BRANCO, V. T. F. Safety-oriented urban pavement design and evaluation: integrating microscopic simulation and tyre-pavement friction. <i>International Journal of Pavement Engineering</i>, v. 25, n. 1, 2024. DOI: <a href="https://doi.org/10.1080/10298436.2024.2345138" target="_blank" rel="noopener">10.1080/10298436.2024.2345138</a>.</li>
+          <li id="ref-4">MEDEIROS JR., M.; BABADOPULOS, L.; MAIA, R.; CASTELO BRANCO, V. T. F. 3D pavement macrotexture parameters from close range photogrammetry. <i>International Journal of Pavement Engineering</i>, v. 24, n. 2, 2023. DOI: <a href="https://doi.org/10.1080/10298436.2021.2020784" target="_blank" rel="noopener">10.1080/10298436.2021.2020784</a>.</li>
+          <li id="ref-5">LIMA, K. <i>Funcionalização em revestimento de concreto poroso para mitigação da colmatação e promoção da drenagem urbana sustentável</i>. M.Sc. thesis (Transportation Engineering), Federal University of Ceará, 2026.</li>
+          <li id="ref-6">POURHASSAN, A.; GHENI, A. A.; ELGAWADY, M. A. Three-dimensional technique for accurate pavement macrotexture measurement using Surface Volume Parameters. <i>Construction and Building Materials</i>, v. 450, 138630, 2024. DOI: <a href="https://doi.org/10.1016/j.conbuildmat.2024.138630" target="_blank" rel="noopener">10.1016/j.conbuildmat.2024.138630</a>.</li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">jose.roberto.santos@det.ufc.br</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  // Tabelas 1 e 2 do artigo (Rio de Transportes 2026)
+  var D = [
+    {id:'P1',t:'p',d:1.09,c:1.05,sd:.20,sc:.12,sq:1.01,sv:15.88,cv:27.97},
+    {id:'P2',t:'p',d:1.11,c:1.20,sd:.19,sc:.25,sq:.89,sv:11.46,cv:16.37},
+    {id:'P3',t:'p',d:1.19,c:1.37,sd:.16,sc:.17,sq:.99,sv:9.73,cv:15.16},
+    {id:'A1',t:'a',d:.30,c:.35,sd:.09,sc:.14,sq:.28,sv:3.03,cv:43.29},
+    {id:'A2',t:'a',d:.31,c:.36,sd:.11,sc:.13,sq:.37,sv:3.33,cv:40.69},
+    {id:'A3',t:'a',d:.35,c:.31,sd:.13,sc:.11,sq:.50,sv:5.08,cv:70.69},
+    {id:'A4',t:'a',d:1.85,c:1.17,sd:.49,sc:.98,sq:1.87,sv:9.54,cv:62.24},
+    {id:'A5',t:'a',d:.74,c:.58,sd:.25,sc:.24,sq:.98,sv:7.15,cv:54.84},
+    {id:'A6',t:'a',d:1.10,c:1.43,sd:.35,sc:.70,sq:1.45,sv:8.67,cv:43.23},
+    {id:'A7',t:'a',d:.89,c:.65,sd:.27,sc:.35,sq:1.04,sv:6.46,cv:45.05}
+  ];
+  D.forEach(function (o) { o.dif = Math.round(Math.abs(o.d - o.c) * 100) / 100; });
+  var rank = D.slice().sort(function (a, b) { return b.dif - a.dif; }).map(function (o) { return o.id; });
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, at, pai) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (pai) pai.appendChild(e); return e; }
+  function f2(v) { return v.toFixed(2); }
+  function tk(v) { return v === 0 ? '0' : String(+v.toFixed(2)); }
+
+  // ---------- geometria das trajetórias (mm) ----------
+  var RU = 47.5, R0 = 32, RAIOS = [0, 1, 2, 3, 4].map(function (i) { return R0 + i * (RU - R0) / 4; });
+  function pt(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+  function arco(r, a0, a1) { return 'M' + pt(r, a0) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + pt(r, a1); }
+  var uid = 0;
+  function disco(svg, id) {
+    svg.innerHTML = '';
+    var c = 'cl' + (uid++);
+    var defs = el('defs', {}, svg); el('circle', {r: 50}, el('clipPath', {id: c}, defs));
+    var img = el('image', {x: -50, y: -50, width: 100, height: 100, 'clip-path': 'url(#' + c + ')', preserveAspectRatio: 'xMidYMid slice'}, svg);
+    img.setAttribute('href', '../../../projetos/direcao-perfis-mpd/img/amostras/' + id + '.webp');
+    el('circle', {r: 50, fill: 'rgba(20,26,30,.18)'}, svg);
+    el('circle', {class: 'miolo', r: R0}, svg);
+    el('circle', {class: 'anel', r: (R0 + RU) / 2}, svg);
+    el('circle', {class: 'borda', r: 48.75}, svg);
+    var gd = el('g', {}, svg), gc = el('g', {}, svg);
+    for (var k = 0; k < 10; k++) {
+      var a = k * Math.PI / 10, d = 'M' + pt(RU, a + Math.PI) + ' L' + pt(RU, a);
+      el('path', {class: 'tr diam halo', d: d, pathLength: 1}, gd);
+      el('path', {class: 'tr diam', d: d, pathLength: 1, style: 'transition-delay:' + (k * 45) + 'ms'}, gd);
+    }
+    RAIOS.forEach(function (r, i) {
+      var a0 = -Math.PI / 2 + i * .35, th = 100 / r, g = .7 / r;
+      [0, 1].forEach(function (s) {
+        var d = arco(r, a0 + s * th + g, a0 + (s + 1) * th - g);
+        el('path', {class: 'tr circ halo', d: d, pathLength: 1}, gc);
+        el('path', {class: 'tr circ', d: d, pathLength: 1, style: 'transition-delay:' + ((i * 2 + s) * 45) + 'ms'}, gc);
+      });
+      if (2 * Math.PI - 2 * th > .05) el('path', {class: 'resto', d: arco(r, a0 + 2 * th + g, a0 + 2 * Math.PI - g)}, gc);
+    });
+    return svg;
+  }
+
+  // ---------- 1. onde cada trajetória passa ----------
+  var tr = disco(document.getElementById('trDisco'), 'A4');
+  var TXT = {
+    diam: '<b>Diametral:</b> 10 straight lines through the center, 950 mm of profile in total. They all cross in the middle, so the center is measured 10 times and the edge only in passing.',
+    circ: '<b>Circular:</b> 5 circles between 32 mm and the usable edge, each with two 100 mm segments, 1,000 mm of profile in total. The core, 45% of the area, is left out.',
+    ambos: 'The <b style="color:var(--diam)">diameters</b> and the <b style="color:var(--circ)">circles</b> measure almost the same profile length, but in different regions of the sample.'
+  };
+  var trTexto = document.getElementById('trTexto');
+  function modo(m) {
+    tr.classList.toggle('mostra-diam', m !== 'circ');
+    tr.classList.toggle('mostra-circ', m !== 'diam');
+    trTexto.innerHTML = TXT[m];
+    [].forEach.call(document.querySelectorAll('#trAbas button'), function (b) { b.classList.toggle('on', b.dataset.m === m); });
+  }
+  [].forEach.call(document.querySelectorAll('#trAbas button'), function (b) { b.addEventListener('click', function () { modo(b.dataset.m); }); });
+  modo('ambos');
+  [].forEach.call(document.querySelectorAll('.pf-cob-barra i'), function (i) {
+    i.addEventListener('mouseenter', function () { tr.classList.add('ver-' + i.dataset.z); });
+    i.addEventListener('mouseleave', function () { tr.classList.remove('ver-miolo', 'ver-anel'); });
+  });
+  // desenha as trajetórias quando a figura entra na tela
+  if ('IntersectionObserver' in window) {
+    tr.classList.remove('mostra-diam', 'mostra-circ');
+    new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { modo('ambos'); ob.disconnect(); } }, {threshold: .4}).observe(tr);
+  }
+
+
+  // ---------- 2. amostra por amostra ----------
+  var sel = document.getElementById('amSel'), atual = null, ouvintes = [];
+  [['p', 'Porous concrete'], ['a', 'Asphalt concrete']].forEach(function (g) {
+    var div = document.createElement('div'); div.className = 'pf-sel-grupo';
+    div.innerHTML = '<p>' + g[1] + '</p><div></div>';
+    D.filter(function (o) { return o.t === g[0]; }).forEach(function (o) {
+      var b = document.createElement('button'); b.className = 'pf-mini'; b.dataset.id = o.id;
+      b.innerHTML = '<img src="../../../projetos/direcao-perfis-mpd/img/amostras/' + o.id + '.webp" alt=""><span>' + o.id + '</span>';
+      b.addEventListener('click', function () { escolhe(o.id); });
+      div.lastChild.appendChild(b);
+    });
+    sel.appendChild(div);
+  });
+  var amDisco = document.getElementById('amDisco');
+  var MAX = {sq: 1.87, sv: 15.88, cv: 70.69};
+  function barra(b, dp, v, s) {
+    document.getElementById(b).style.width = (v / 2.5 * 100) + '%';
+    var e = document.getElementById(dp); e.style.left = (Math.max(0, v - s) / 2.5 * 100) + '%'; e.style.width = ((Math.min(2.5, v + s) - Math.max(0, v - s)) / 2.5 * 100) + '%';
+  }
+  function escolhe(id) {
+    if (id === atual) return; atual = id;
+    var o = D.filter(function (x) { return x.id === id; })[0];
+    [].forEach.call(sel.querySelectorAll('.pf-mini'), function (b) { b.classList.toggle('on', b.dataset.id === id); b.setAttribute('aria-pressed', b.dataset.id === id); });
+    disco(amDisco, id);
+    document.getElementById('amNome').textContent = 'Sample ' + id;
+    document.getElementById('amTipo').textContent = o.t === 'p' ? 'Porous Portland cement concrete' : 'Dense-graded asphalt concrete';
+    barra('amBd', 'amDd', o.d, o.sd); barra('amBc', 'amDc', o.c, o.sc);
+    document.getElementById('amVd').textContent = f2(o.d) + ' mm';
+    document.getElementById('amVc').textContent = f2(o.c) + ' mm';
+    var p = rank.indexOf(id) + 1, dl = document.getElementById('amDelta');
+    dl.className = 'pf-delta' + (o.dif > .18 ? ' alta' : '');
+    dl.firstChild.textContent = f2(o.dif) + ' mm';
+    dl.lastChild.textContent = 'difference between the paths · ' + (p === 1 ? 'the largest of 10' : p === 10 ? 'the smallest of 10' : (p === 2 ? '2nd' : p === 3 ? '3rd' : p + 'th') + ' largest of 10');
+    document.getElementById('amArea').innerHTML =
+      '<div><dt>Sq</dt><dd>' + f2(o.sq) + ' mm</dd><i style="width:' + (o.sq / MAX.sq * 100) + '%"></i></div>' +
+      '<div><dt>Sv</dt><dd>' + f2(o.sv) + ' mm</dd><i style="width:' + (o.sv / MAX.sv * 100) + '%"></i></div>';
+    ouvintes.forEach(function (f) { f(id); });
+  }
+
+  // ---------- 3. dispersões ----------
+  function disp(svg, cfg) {
+    var L = 46, B = 290, W = 300, H = 270;
+    var X = function (v) { return L + v / cfg.xm * W; }, Y = function (v) { return B - v / cfg.ym * H; };
+    var g = el('g', {class: 'eixo'}, svg);
+    cfg.xt.forEach(function (t) { el('line', {x1: X(t), x2: X(t), y1: B, y2: B - H}, g); el('text', {x: X(t), y: B + 16, 'text-anchor': 'middle'}, g).textContent = tk(t); });
+    cfg.yt.forEach(function (t) { el('line', {x1: L, x2: L + W, y1: Y(t), y2: Y(t)}, g); el('text', {x: L - 6, y: Y(t) + 4, 'text-anchor': 'end'}, g).textContent = tk(t); });
+    el('text', {class: 'tit', x: L + W / 2, y: B + 36, 'text-anchor': 'middle'}, svg).textContent = cfg.xl;
+    el('text', {class: 'tit', x: -(B - H / 2), y: 12, transform: 'rotate(-90)', 'text-anchor': 'middle'}, svg).textContent = cfg.yl;
+    if (cfg.antes) cfg.antes(svg, X, Y);
+    var pts = {};
+    D.forEach(function (o) {
+      var gp = el('g', {class: 'pt ' + o.t, tabindex: 0, role: 'button', 'aria-label': 'Sample ' + o.id}, svg);
+      var x = X(cfg.x(o)), y = Y(cfg.y(o)), off = (cfg.rot[o.id] || [8, 4]);
+      el('circle', {cx: x, cy: y, r: cfg.r ? cfg.r(o) : 6}, gp);
+      el('text', {x: x + off[0], y: y + off[1], 'text-anchor': off[0] < 0 ? 'end' : 'start'}, gp).textContent = o.id;
+      gp.addEventListener('click', function () { escolhe(o.id); });
+      gp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(o.id); } });
+      pts[o.id] = gp;
+    });
+    ouvintes.push(function (id) { for (var k in pts) pts[k].classList.toggle('on', k === id); });
+    return {X: X, Y: Y, pts: pts};
+  }
+
+  disp(document.getElementById('dispA'), {
+    xm: 2, ym: 2, xt: [0, .5, 1, 1.5, 2], yt: [0, .5, 1, 1.5, 2],
+    xl: 'MPD circular (mm)', yl: 'MPD diametral (mm)',
+    x: function (o) { return o.c; }, y: function (o) { return o.d; },
+    antes: function (svg, X, Y) {
+      var t = .18;
+      el('path', {class: 'faixa', d: 'M' + X(0) + ' ' + Y(t) + ' L' + X(0) + ' ' + Y(0) + ' L' + X(t) + ' ' + Y(0) + ' L' + X(2) + ' ' + Y(2 - t) + ' L' + X(2) + ' ' + Y(2) + ' L' + X(2 - t) + ' ' + Y(2) + 'Z'}, svg);
+      el('line', {class: 'ref', x1: X(0), y1: Y(0), x2: X(2), y2: Y(2)}, svg);
+    },
+    rot: {A1: [-8, 10], A2: [8, 12], A3: [-8, -4], P1: [-9, -4], P2: [-2, -10], P3: [-4, -10], A6: [8, 12], A5: [-9, 4], A7: [-9, -4], A4: [9, 4]}
+  });
+
+  var FIT = {todos: [.3632, -.1547, '0.88'], sem: [.2215, -.0537, '0.80']};
+  var b = disp(document.getElementById('dispB'), {
+    xm: 2, ym: .8, xt: [0, .5, 1, 1.5, 2], yt: [0, .2, .4, .6, .8],
+    xl: 'Sq (mm)', yl: '|ΔMPD| (mm)',
+    x: function (o) { return o.sq; }, y: function (o) { return o.dif; },
+    r: function (o) { return 3 + o.sv * .45; },
+    antes: function (svg, X, Y) {
+      var ln = el('line', {class: 'ajuste', id: 'ajuste'}, svg);
+      el('text', {class: 'rot-r', id: 'rotR', x: X(.12), y: Y(.72)}, svg);
+    },
+    rot: {A1: [-6, -10], A2: [2, -10], A3: [8, -8], P1: [10, 4], P2: [-9, 4], P3: [-10, -6], A5: [10, 8], A7: [-10, -8], A6: [12, 4], A4: [-12, 4]}
+  });
+  function ajuste(sem) {
+    var f = sem ? FIT.sem : FIT.todos, x0 = Math.max(.15, -f[1] / f[0]), ln = document.getElementById('ajuste');
+    ln.setAttribute('x1', b.X(x0)); ln.setAttribute('y1', b.Y(f[0] * x0 + f[1]));
+    ln.setAttribute('x2', b.X(2)); ln.setAttribute('y2', b.Y(f[0] * 2 + f[1]));
+    document.getElementById('rotR').textContent = 'r = ' + f[2] + (sem ? ' (n = 9)' : ' (n = 10)');
+    b.pts.A4.classList.toggle('fora', sem);
+  }
+  var chave = document.getElementById('semA4');
+  chave.addEventListener('change', function () { ajuste(chave.checked); });
+  ajuste(false);
+
+  // ---------- 4. além do artigo: explorador de perfis (dados das nuvens de pontos) ----------
+  var B = .5, SEG = 200, IDX = null, BIN = {}, ex = {id: 'A4', modo: 'diam', k: 18, r: 40, fi: 0};
+  var exMapa = document.getElementById('exMapa'), exPerfil = document.getElementById('exPerfil'), exLeit = document.getElementById('exLeitura');
+  var exAms = document.getElementById('exAms');
+  D.forEach(function (o) {
+    var b = document.createElement('button'); b.textContent = o.id; b.dataset.id = o.id;
+    b.addEventListener('click', function () { escolhe(o.id); }); exAms.appendChild(b);
+  });
+  function carrega(id, cb) {
+    var vaiIdx = IDX ? Promise.resolve(IDX) : fetch('../../../projetos/direcao-perfis-mpd/dados/perfis/indice.json').then(function (r) { return r.json(); }).then(function (j) { IDX = j; return j; });
+    vaiIdx.then(function () {
+      if (BIN[id]) return BIN[id];
+      return fetch('../../../projetos/direcao-perfis-mpd/dados/perfis/' + id + '.json').then(function (r) { return r.json(); }).then(function (j) { var t = atob(j.b64), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); BIN[id] = new Int16Array(u.buffer); return BIN[id]; });
+    }).then(cb).catch(function () {
+      exLeit.innerHTML = '<span>Could not load the data. Open the page through a server (in VS Code, Live Server).</span>';
+    });
+  }
+  function total(info) { return 90 * info.nd + info.nb.reduce(function (a, b) { return a + b; }, 0); }
+  // MSD a partir dos grupos de 0,5 mm: tendência linear ponderada pelo nº de pontos, centrada na média dos pontos
+  function msdGrupos(arr, T, idxs) {
+    var W = 0, Sx = 0, Sy = 0, Sxx = 0, Sxy = 0, n = idxs.length;
+    for (var i = 0; i < n; i++) { var g = idxs[i], w = arr[2 * T + g]; if (!w) continue; var x = i * B, y = arr[T + g] / 100; W += w; Sx += w * x; Sy += w * y; Sxx += w * x * x; Sxy += w * x * y; }
+    var a = (W * Sxy - Sx * Sy) / (W * Sxx - Sx * Sx), b0 = (Sy - a * Sx) / W, c = 0;
+    for (i = 0; i < n; i++) { g = idxs[i]; w = arr[2 * T + g]; if (w) c += w * (arr[T + g] / 100 - (a * i * B + b0)); }
+    c /= W;
+    var curva = [], picos = [[-1, -1e9], [-1, -1e9]], h = Math.floor(n / 2);
+    for (i = 0; i < n; i++) {
+      g = idxs[i]; w = arr[2 * T + g];
+      if (!w) { curva.push(null); continue; }
+      var t = a * i * B + b0 + c; curva.push(arr[T + g] / 100 - t);
+      var v = arr[g] / 100 - t, p = i < h ? 0 : 1;
+      if (v > picos[p][1]) picos[p] = [i, v];
+    }
+    return {curva: curva, picos: picos, msd: (picos[0][1] + picos[1][1]) / 2, n: n};
+  }
+  function idxDiam(info, k) { var o = k * info.nd, r = []; for (var i = 0; i < info.nd; i++) r.push(o + i); return r; }
+  function idxCirc(info, j, fi, s) {
+    var o = 90 * info.nd, nb = info.nb[j], r = [], i0 = Math.round(fi * Math.PI / 180 * (32 + j * B) / B);
+    for (var q = 0; q < j; q++) o += info.nb[q];
+    for (var i = 0; i < SEG; i++) r.push(o + ((i0 + s * SEG + i) % nb));
+    return r;
+  }
+  function sv(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (-r * Math.sin(a)).toFixed(2); }
+  function arcoSv(r, a0, a1) { return 'M' + sv(r, a0) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 0 ' + sv(r, a1); }
+  function desenhaMapa(info) {
+    exMapa.innerHTML = '';
+    var im = el('image', {x: -56, y: -56, width: 112, height: 112}, exMapa); im.setAttribute('href', '../../../projetos/direcao-perfis-mpd/dados/mapas/' + ex.id + '.jpg');
+    el('circle', {class: 're', r: Math.min(info.Re, 55)}, exMapa);
+    var g = el('g', {}, exMapa);
+    if (ex.modo === 'diam') {
+      var a = ex.k * 2 * Math.PI / 180, d = 'M' + sv(info.Re, a + Math.PI) + ' L' + sv(info.Re, a);
+      el('path', {class: 'linha halo', d: d}, g); el('path', {class: 'linha diam', d: d}, g);
+      el('circle', {class: 'alca', r: 1.8, cx: (info.Re * Math.cos(a)).toFixed(2), cy: (-info.Re * Math.sin(a)).toFixed(2)}, g);
+    } else {
+      var r = 32 + ex.r * 0, rr = ex.r, a0 = ex.fi * Math.PI / 180, th = 100 / rr;
+      [['c1', 0], ['c2', 1]].forEach(function (c) {
+        var dd = arcoSv(rr, a0 + c[1] * th, a0 + (c[1] + 1) * th);
+        el('path', {class: 'linha halo', d: dd}, g); el('path', {class: 'linha ' + c[0], d: dd}, g);
+      });
+      if (2 * Math.PI - 2 * th > .03) el('path', {class: 'linha resto', d: arcoSv(rr, a0 + 2 * th, a0 + 2 * Math.PI)}, g);
+      el('circle', {class: 'alca', r: 1.8, cx: (rr * Math.cos(a0)).toFixed(2), cy: (-rr * Math.sin(a0)).toFixed(2)}, g);
+    }
+  }
+  function desenhaPerfil(partes, L) {
+    exPerfil.innerHTML = '';
+    var x0 = 40, x1 = 630, y0 = 18, y1 = 214, top = .5, fundo = 0;
+    partes.forEach(function (p) { top = Math.max(top, p.picos[0][1], p.picos[1][1]); p.curva.forEach(function (v) { if (v !== null) fundo = Math.min(fundo, v); }); });
+    top *= 1.25; fundo = Math.max(fundo, -top * 2.2);
+    var X = function (mm) { return x0 + mm / L * (x1 - x0); }, Y = function (v) { return y0 + (top - v) / (top - fundo) * (y1 - y0); };
+    var ge = el('g', {class: 'eixo'}, exPerfil), passo = L > 150 ? 20 : 10;
+    for (var m = 0; m <= L + .01; m += passo) { el('line', {x1: X(m), x2: X(m), y1: y0, y2: y1}, ge); el('text', {x: X(m), y: y1 + 16, 'text-anchor': 'middle'}, ge).textContent = m; }
+    el('text', {x: x1, y: y1 + 32, 'text-anchor': 'end'}, ge).textContent = 'distance along the profile (mm)';
+    [top / 1.25, 0, fundo].forEach(function (v) { el('text', {x: x0 - 6, y: Y(v) + 4, 'text-anchor': 'end'}, ge).textContent = f2(v).replace('-', '−'); });
+    var cid = 'cp' + (uid++); el('rect', {x: x0, y: y0, width: x1 - x0, height: y1 - y0}, el('clipPath', {id: cid}, exPerfil));
+    var gc = el('g', {'clip-path': 'url(#' + cid + ')'}, exPerfil);
+    el('line', {class: 'zero', x1: x0, x2: x1, y1: Y(0), y2: Y(0)}, exPerfil);
+    partes.forEach(function (p, s) {
+      var off = s * 100, d = '', a = '', ini = null;
+      p.curva.forEach(function (v, i) {
+        if (v === null) return; var px = X(off + i * B).toFixed(1), py = Y(v).toFixed(1);
+        d += (d ? 'L' : 'M') + px + ' ' + py; if (ini === null) ini = px; a += 'L' + px + ' ' + py;
+      });
+      el('path', {class: 'area', d: 'M' + ini + ' ' + Y(fundo) + a + 'L' + X(off + (p.n - 1) * B) + ' ' + Y(fundo) + 'Z'}, gc);
+      el('path', {class: 'curva' + (partes.length > 1 ? (s ? ' c2' : ' c1') : ''), d: d}, gc);
+      var meio = off + Math.floor(p.n / 2) * B;
+      el('line', {class: 'meio', x1: X(meio), x2: X(meio), y1: y0, y2: y1}, exPerfil);
+      if (s) el('line', {class: 'div', x1: X(off), x2: X(off), y1: y0 - 6, y2: y1}, exPerfil);
+      el('line', {class: 'nivel', x1: X(off), x2: X(off + p.n * B), y1: Y(p.msd), y2: Y(p.msd)}, exPerfil);
+      el('text', {class: 'nivel-t', x: X(off + p.n * B) - 4, y: Y(p.msd) - 6, 'text-anchor': 'end'}, exPerfil).textContent = 'MSD ' + f2(p.msd);
+      p.picos.forEach(function (pk, z) {
+        el('circle', {class: 'pico', cx: X(off + pk[0] * B), cy: Y(pk[1]), r: 4.5}, exPerfil);
+        el('text', {class: 'pico-t', x: X(off + pk[0] * B), y: Y(pk[1]) - 9, 'text-anchor': 'middle'}, exPerfil).textContent = 'Z' + (z + 1);
+      });
+    });
+  }
+  function exAtualiza() {
+    carrega(ex.id, function (arr) {
+      var info = IDX[ex.id], T = total(info);
+      desenhaMapa(info);
+      if (ex.modo === 'diam') {
+        var p = msdGrupos(arr, T, idxDiam(info, ex.k));
+        desenhaPerfil([p], info.nd * B);
+        exLeit.innerHTML = '<span class="msd"><b>' + f2(p.msd) + ' mm</b>MSD of this diameter</span><span><b>' + (ex.k * 2) + '°</b>direction</span><span><b>' + f2(info.mpd_d) + ' mm</b>MPD with the 10 diameters</span>';
+      } else {
+        var j = Math.round((ex.r - 32) / B), ps = [0, 1].map(function (s) { return msdGrupos(arr, T, idxCirc(info, j, ex.fi, s)); });
+        desenhaPerfil(ps, 200);
+        var sobra = 2 * Math.PI * ex.r - 200;
+        exLeit.innerHTML = '<span class="msd"><b>' + f2((ps[0].msd + ps[1].msd) / 2) + ' mm</b>mean of the 2 segments</span><span><b>' + String(ex.r) + ' mm</b>radius</span><span><b>' + ex.fi + '°</b>cut start</span><span><b>' + Math.round(sobra) + ' mm</b>discarded</span>';
+      }
+      giroMarca();
+    });
+  }
+  [].forEach.call(document.querySelectorAll('#exAbas button'), function (b) {
+    b.addEventListener('click', function () {
+      ex.modo = b.dataset.m;
+      [].forEach.call(document.querySelectorAll('#exAbas button'), function (x) { x.classList.toggle('on', x === b); });
+      document.getElementById('exDica').textContent = ex.modo === 'diam' ? 'Drag on the map to rotate the diameter.' : 'Drag: the distance from the center changes the radius, and the angle changes where the cut starts.';
+      exAtualiza();
+    });
+  });
+  var arrastando = false, pend = false;
+  function pontoMapa(e) { var p = exMapa.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(exMapa.getScreenCTM().inverse()); return [q.x, -q.y]; }
+  function mover(e) {
+    var p = pontoMapa(e), ang = Math.atan2(p[1], p[0]), dist = Math.hypot(p[0], p[1]);
+    if (ex.modo === 'diam') { var g = (ang * 180 / Math.PI + 360) % 180; ex.k = Math.round(g / 2) % 90; }
+    else { ex.r = Math.min(47.5, Math.max(32, Math.round(dist / B) * B)); ex.fi = Math.round(((ang * 180 / Math.PI) + 360) % 360); }
+    if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; exAtualiza(); }); }
+  }
+  exMapa.addEventListener('pointerdown', function (e) { arrastando = true; exMapa.setPointerCapture(e.pointerId); mover(e); });
+  exMapa.addEventListener('pointermove', function (e) { if (arrastando) mover(e); });
+  exMapa.addEventListener('pointerup', function () { arrastando = false; });
+  exMapa.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0;
+    if (!d) return; e.preventDefault();
+    if (ex.modo === 'diam') ex.k = (ex.k + d + 90) % 90; else ex.fi = (ex.fi + 5 * d + 360) % 360;
+    exAtualiza();
+  });
+
+  // ---------- 5. onde o círculo começa ----------
+  var giroL = document.getElementById('giroLinha'), giroF = document.getElementById('giroFaixas'), gm = {};
+  function giroLinha(id) {
+    var info = IDX[id]; giroL.innerHTML = ''; document.getElementById('giroNome').textContent = 'sample ' + id;
+    var L = 46, Bx = 250, W = 300, H = 230, ym = 2;
+    var X = function (g) { return L + g / 360 * W; }, Y = function (v) { return Bx - v / ym * H; };
+    var ge = el('g', {class: 'eixo'}, giroL);
+    [0, 90, 180, 270, 360].forEach(function (g) { el('line', {x1: X(g), x2: X(g), y1: Bx, y2: Bx - H}, ge); el('text', {x: X(g), y: Bx + 16, 'text-anchor': 'middle'}, ge).textContent = g + '°'; });
+    [0, .5, 1, 1.5, 2].forEach(function (v) { el('line', {x1: L, x2: L + W, y1: Y(v), y2: Y(v)}, ge); el('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end'}, ge).textContent = tk(v); });
+    el('text', {class: 'tit', x: L + W / 2, y: Bx + 36, 'text-anchor': 'middle'}, giroL).textContent = 'starting point of the circles';
+    el('text', {class: 'tit', x: -(Bx - H / 2), y: 12, transform: 'rotate(-90)', 'text-anchor': 'middle'}, giroL).textContent = 'MPD (mm)';
+    var dmin = Math.min.apply(null, info.curva_d), dmax = Math.max.apply(null, info.curva_d);
+    el('rect', {class: 'banda-d', x: L, width: W, y: Y(dmax), height: Math.max(2, Y(dmin) - Y(dmax))}, giroL);
+    el('text', {class: 'banda-d-t', x: L + W - 4, y: Y(dmax) - 5, 'text-anchor': 'end'}, giroL).textContent = 'diametral';
+    var c = info.curva_c.concat([info.curva_c[0]]);
+    el('path', {class: 'linha-c', d: c.map(function (v, i) { return (i ? 'L' : 'M') + X(i * 5).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('')}, giroL);
+    gm.linha = el('line', {class: 'marca-giro', y1: Bx, y2: Bx - H}, giroL);
+    gm.ponto = el('circle', {class: 'ponto-giro', r: 5}, giroL);
+    gm.X = X; gm.Y = Y; gm.c = c;
+    var cmin = Math.min.apply(null, info.curva_c), cmax = Math.max.apply(null, info.curva_c);
+    if (id === 'A4') { document.getElementById('nA4c').textContent = f2(cmin) + ' to ' + f2(cmax); document.getElementById('nA4d').textContent = 'only ' + f2(dmax - dmin); }
+  }
+  function giroMarca() {
+    if (!gm.X) return; var g = ex.modo === 'circ' ? ex.fi : 0, i = Math.round(g / 5) % 72;
+    gm.linha.setAttribute('x1', gm.X(g)); gm.linha.setAttribute('x2', gm.X(g));
+    gm.ponto.setAttribute('cx', gm.X(i * 5)); gm.ponto.setAttribute('cy', gm.Y(gm.c[i]));
+    gm.linha.style.display = gm.ponto.style.display = ex.modo === 'circ' ? '' : 'none';
+  }
+  function giroFaixas() {
+    var L = 34, W = 310, y0 = 10, lh = 25, xm = 2, X = function (v) { return L + v / xm * W; }, linhas = {};
+    var ge = el('g', {class: 'eixo'}, giroF);
+    [0, .5, 1, 1.5, 2].forEach(function (v) { el('line', {x1: X(v), x2: X(v), y1: y0, y2: y0 + lh * 10}, ge); el('text', {x: X(v), y: y0 + lh * 10 + 16, 'text-anchor': 'middle'}, ge).textContent = tk(v); });
+    el('text', {class: 'tit', x: L + W / 2, y: y0 + lh * 10 + 36, 'text-anchor': 'middle'}, giroF).textContent = 'MPD (mm) when rotating the paths';
+    D.forEach(function (o, k) {
+      var info = IDX[o.id], y = y0 + k * lh, g = el('g', {class: 'lin', tabindex: 0, role: 'button', 'aria-label': 'Sample ' + o.id}, giroF);
+      el('rect', {class: 'fundo', x: 0, y: y, width: L + W + 10, height: lh, rx: 4}, g);
+      el('text', {class: 'rot', x: 4, y: y + 16}, g).textContent = o.id;
+      var dmin = Math.min.apply(null, info.curva_d), dmax = Math.max.apply(null, info.curva_d), cmin = Math.min.apply(null, info.curva_c), cmax = Math.max.apply(null, info.curva_c);
+      el('line', {class: 'fd', x1: X(dmin), x2: X(dmax), y1: y + 8, y2: y + 8}, g);
+      el('line', {class: 'fc', x1: X(cmin), x2: X(cmax), y1: y + 17, y2: y + 17}, g);
+      el('line', {class: 'art', x1: X(o.c), x2: X(o.c), y1: y + 12, y2: y + 22}, g);
+      g.addEventListener('click', function () { escolhe(o.id); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(o.id); } });
+      linhas[o.id] = g;
+    });
+    ouvintes.push(function (id) { for (var k in linhas) linhas[k].classList.toggle('on', k === id); });
+  }
+  var giroPronto = false;
+  ouvintes.push(function (id) {
+    ex.id = id;
+    [].forEach.call(exAms.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.id === id); });
+    exAtualiza();
+    carrega(id, function () {
+      if (!giroPronto) { giroPronto = true; giroFaixas(); var o = {}; ouvintes[ouvintes.length - 1](id); }
+      giroLinha(id); giroMarca();
+    });
+  });
+
+  escolhe('A4');
+})();
+</script>
+</body>
+</html>

@@ -461,3 +461,19 @@ model-viewer { display: block; }
 #m3d { width: 100%; height: clamp(320px, 55vw, 520px); background: radial-gradient(circle at 50% 40%, #ffffff 0%, var(--figura-fundo) 70%); border-radius: 8px; --poster-color: transparent; }
 .m3d-escala { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--suave); margin: 10px 0 0; max-width: 320px; }
 .m3d-escala i { flex: 1; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #1d2326, #5a6a73 45%, #c9d3d9 75%, #f26b1d); }
+
+/* ---------- Seletor de idioma (PT/EN) no menu ---------- */
+.nav a.idioma {
+  margin-left: 20px; padding: 2px 9px; border: 1px solid var(--linha); border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: .04em;
+}
+.nav a.idioma:hover { border-color: var(--suave); }
+/* celular: menu numa linha só (antes quebrava em duas) */
+@media (max-width: 560px) {
+  .topo .container { padding: 0 16px; }
+  .marca { font-size: 18px; }
+  .nav { display: flex; align-items: center; white-space: nowrap; }
+  .nav a { margin-left: 11px; font-size: 13px; }
+  .nav a.idioma { margin-left: 10px; padding: 1px 7px; font-size: 12px; }
+}
+@media (max-width: 390px) { .nav a[href$="#contato"] { display: none; } }  /* telas estreitas: o contato está logo abaixo do Sobre */
