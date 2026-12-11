@@ -275,6 +275,28 @@ blockquote {
 .passos-dica { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
 @media (max-width: 860px) { .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .card h3 { font-size: 18px; } .verso p { font-size: 13px; } .verso h3 { font-size: 16px; } .frente, .verso { padding: 14px; } }
+/* celular: lista de 1 coluna, sem giro, cada passo com sua cor (cinza, laranja, grafite, azul) */
+@media (max-width: 560px) {
+  .passos { grid-template-columns: 1fr; margin-top: 28px; }
+  .card { aspect-ratio: auto; perspective: none; cursor: default; }
+  .card .card-giro, .card.virado .card-giro, .card:hover .card-giro, .card:focus-visible .card-giro {
+    transform: none; transition: none; transform-style: flat; height: auto;
+    display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 18px 18px 20px;
+  }
+  .card .frente, .card .verso { position: static; transform: none; padding: 0; background: none; color: inherit;
+    backface-visibility: visible; -webkit-backface-visibility: visible; justify-content: flex-start; }
+  .card .frente h3 { display: none; }
+  .card .frente svg { width: 40px; margin-top: 2px; }
+  .card .verso .passo-n { color: inherit; opacity: .8; margin-bottom: 2px; font-size: 13px; }
+  .card .verso h3 { font-size: 18px; margin-bottom: 6px; }
+  .card .verso p { font-size: 15px; line-height: 1.5; }
+  .c1 .card-giro { background: #c9d3d9; color: #1d2326; }
+  .c2 .card-giro { background: var(--destaque); color: #fff; }
+  .c3 .card-giro { background: var(--faixa); color: #fff; }
+  .c4 .card-giro { background: var(--destaque-2); color: #fff; }
+  .card:focus-visible { box-shadow: none; }
+  .passos-dica { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .card-giro { transition: none; }
 }

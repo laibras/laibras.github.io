@@ -179,3 +179,20 @@
 .ts-uvl i.h48 { background: #9c7f22; }
 .ts-uvl b { color: var(--texto); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
 @media (max-width: 760px) { .ts-dupla { grid-template-columns: 1fr; } .ts-grade { gap: 12px; } }
+
+/* ---------- O que os artigos encontraram ---------- */
+.achados { background: var(--faixa-fundo); color: var(--faixa-texto); border-radius: 10px; padding: 28px 30px 22px; margin: 0 0 56px; }
+.achados .rotulo { color: var(--faixa-rotulo); margin-bottom: 18px; }
+.ach-grade { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 22px 28px; }
+.ach-grade > div { border-left: 3px solid var(--faixa-rotulo); padding: 2px 0 2px 16px; }
+.ach-grade strong { display: block; font-family: var(--fonte-titulo); font-size: 34px; font-weight: 600; line-height: 1.1; color: #fff; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.ach-grade .ach-principal strong { font-size: 46px; color: var(--faixa-rotulo); }
+.ach-grade span { display: block; font-size: 14px; line-height: 1.45; color: var(--faixa-suave); }
+.ach-grade span b { color: var(--faixa-texto); font-weight: 600; }
+.ach-grade a, .ach-cred a, .achados .ref a { color: var(--faixa-rotulo); }
+.ach-cred { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; color: var(--faixa-suave); }
+@media (max-width: 760px) {
+  .achados { padding: 22px 20px 18px; }
+  .ach-grade { grid-template-columns: 1fr; gap: 18px; }
+  .ach-grade .ach-principal strong { font-size: 40px; }
+}

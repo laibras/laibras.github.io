@@ -4,6 +4,12 @@
 .lz-abas { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--figura-fundo); border-radius: 99px; padding: 4px; }
 .lz-abas button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--suave); padding: 6px 14px; border-radius: 99px; cursor: pointer; }
 .lz-abas button.on { background: var(--faixa); color: #fff; }
+/* celular: sem o fundo contínuo; cada opção vira uma pílula própria (quebra limpa em várias linhas) */
+@media (max-width: 560px) {
+  .lz-abas { display: flex; background: none; padding: 0; gap: 6px; border-radius: 0; }
+  .lz-abas button { background: var(--figura-fundo); padding: 7px 13px; font-size: 13.5px; }
+  .lz-abas button.on { background: var(--faixa); color: #fff; }
+}
 .lz-abas button:focus-visible, .lz-chips button:focus-visible, .lz-tipo:focus-visible, .lz-leg button:focus-visible { outline: 2px solid var(--destaque-2); outline-offset: 2px; }
 .lz-carregando { font-size: 14px; color: var(--suave); }
 
