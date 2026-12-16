@@ -1,0 +1,99 @@
+/* Projeto 7: pavimento refletivo (ENVI-met). Usa também os controles de lcz.css (lz-abas, lz-hora, lz-play, lz-escala). */
+.pv-abas-linha { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0 0 16px; }
+
+/* ---------- Albedo ---------- */
+.pv-alb-grade { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.pv-alb-cena { width: 100%; height: auto; display: block; }
+.pv-alb-num { display: grid; gap: 14px; }
+.pv-alb-num div { border-left: 3px solid var(--destaque-2); padding: 2px 0 2px 14px; }
+.pv-alb-num div.alerta { border-color: var(--destaque); }
+.pv-alb-num strong { display: block; font-family: var(--fonte-titulo); font-size: 34px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pv-alb-num span { font-size: 14px; color: var(--suave); }
+.pv-ref { display: inline-block; vertical-align: middle; margin-left: 10px; font: 600 12px var(--fonte-texto); font-style: normal; color: var(--suave); background: var(--figura-fundo); border-radius: 99px; padding: 3px 10px; letter-spacing: .02em; }
+.pv-raio { transition: stroke-width .4s, opacity .4s; }
+.pv-pav { transition: fill .4s; }
+@media (max-width: 720px) { .pv-alb-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Modelo 3D ---------- */
+.pv-iso { background: linear-gradient(180deg, #eef2f4 0%, #f7f8f8 100%); border-radius: 6px; }
+.pv-iso canvas { width: 100%; height: auto; display: block; }
+.pv-iso-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: center; margin-top: 12px; }
+.pv-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--suave); margin: 0 !important; }
+.pv-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.pv-leg .pr::before { background: #c98a5e; }
+.pv-leg .pa::before { background: #4b5459; }
+.pv-leg .pa.claro::before { background: #f6f4ee; box-shadow: inset 0 0 0 1px #b9b09c; }
+.pv-leg .ar::before { background: #6f9a62; border-radius: 50%; }
+.pv-leg .so::before { background: #b9b09c; }
+.pv-iso-num { display: flex; gap: 18px; margin: 0; font-size: 13px; }
+.pv-iso-num div { display: flex; flex-direction: column; }
+.pv-iso-num dt { color: var(--suave); }
+.pv-iso-num dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Mapas de energia ---------- */
+.pv-mapas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 170px; gap: 18px; align-items: start; }
+.pv-mapa { position: relative; }
+.pv-mapa > p { font-size: 14px; font-weight: 600; margin: 0 0 6px !important; }
+.pv-mapa canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; border-radius: 4px; }
+.pv-mapa-lado .lz-relogio { margin-top: 22px; }
+.pv-escala-tit { font-size: 12px; color: var(--suave); margin: 6px 0 0 !important; }
+.pv-pred { font-size: 12px; color: var(--suave); margin: 10px 0 0 !important; }
+.pv-pred i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #36424a; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 760px) {
+  .pv-mapas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pv-mapa-lado { grid-column: 1 / -1; }
+  .pv-mapa-lado .lz-relogio { margin-top: 0; font-size: 34px; }
+}
+
+/* ---------- Curva ---------- */
+.pv-curva .area-a { fill: rgba(242,107,29,.14); }
+.pv-curva .area-m { fill: rgba(54,66,74,.10); }
+.pv-curva .ln-a { fill: none; stroke: var(--destaque); stroke-width: 2.5; stroke-linejoin: round; }
+.pv-curva .ln-m { fill: none; stroke: var(--faixa); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 6 4; }
+.pv-curva .rot { font-size: 12px; font-weight: 600; }
+.pv-curva .cur { stroke: var(--texto); stroke-dasharray: 2 3; }
+.pv-leg-linhas { display: flex; gap: 18px; font-size: 13px; color: var(--suave); margin: 8px 0 0 !important; }
+.pv-leg-linhas span::before { content: ""; display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; margin-right: 6px; vertical-align: 3px; }
+.pv-leg-linhas .a::before { border-color: var(--destaque); }
+.pv-leg-linhas .m::before { border-color: var(--faixa); border-top-style: dashed; }
+
+/* ---------- Pendências e publicações ---------- */
+.pv-pendente { border: 1.5px dashed #b9c4ca; border-radius: 6px; padding: 28px 22px; text-align: center; color: var(--suave); font-size: 15px; margin: 28px 0; }
+.pv-pubs { display: grid; gap: 22px; }
+.pv-pub { border-top: 1px solid var(--linha); padding-top: 16px; }
+.pv-pub:first-child { border-top: 0; padding-top: 0; }
+.pv-pub h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
+.pv-pub p { margin: 0 0 4px !important; font-size: 15px; }
+
+/* ---------- Temperaturas ---------- */
+.pv-tp-grade { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pv-tp-grade .lz-relogio { margin-top: 22px; }
+.pv-tp-curva .ln-a { fill: none; stroke: var(--destaque); stroke-width: 2.2; }
+.pv-tp-curva .ln-m { fill: none; stroke: var(--faixa); stroke-width: 2.2; stroke-dasharray: 5 3; }
+.pv-tp-curva .cur { stroke: var(--texto); stroke-dasharray: 2 3; }
+.pv-leg-tp .a::before { border-color: var(--destaque); border-top-style: solid; }
+.pv-leg-tp .m::before { border-color: var(--faixa); border-top-style: dashed; }
+@media (max-width: 760px) { .pv-tp-grade { grid-template-columns: minmax(0, 1fr); } .pv-tp-grade .lz-relogio { margin-top: 0; font-size: 34px; } }
+
+/* ---------- Lâmpadas (escala da energia) ---------- */
+.pv-lamp { margin-top: 16px; border-top: 1px solid var(--linha); padding-top: 12px; }
+.pv-lamp p { font-size: 12px; color: var(--suave); margin: 0 0 6px !important; line-height: 1.4; }
+.pv-lamp p b { color: var(--texto); font-size: 15px; }
+.pv-lamp-ic { display: flex; flex-wrap: wrap; gap: 2px; }
+.pv-lamp-ic svg { width: 13px; height: 17px; }
+
+/* ---------- Seção em destaque (a pergunta) ---------- */
+.pv-destaque { background: var(--faixa-fundo); color: var(--faixa-texto); margin: 56px 0; }
+.pv-destaque .rotulo { color: var(--faixa-rotulo); }
+.pv-destaque h2 { color: #fff; margin-top: 4px; }
+.pv-destaque p { color: var(--faixa-texto); }
+.pv-destaque-num { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
+.pv-destaque-num div { border-left: 3px solid var(--faixa-rotulo); padding: 4px 0 4px 16px; }
+.pv-destaque-num strong { display: block; font-family: var(--fonte-titulo); font-size: 36px; font-weight: 600; line-height: 1.1; color: #fff; }
+.pv-destaque-num span { font-size: 14px; color: var(--faixa-suave); }
+
+/* ---------- Citação (lâmpadas) ---------- */
+.pv-citacao { position: relative; border-left-color: var(--destaque); padding-left: 28px; }
+.pv-citacao::before { content: "“"; position: absolute; left: 22px; top: -34px; font: 700 72px/1 var(--fonte-titulo); color: var(--destaque); opacity: .35; }
+.pv-citacao cite { display: block; margin-top: 12px; font: 400 14px var(--fonte-texto); font-style: normal; color: var(--suave); }
+.pv-citacao cite::before { content: "— "; }

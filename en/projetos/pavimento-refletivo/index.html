@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much a reflective pavement cools the street · Roberto</title>
+  <meta name="description" content="Two Fortaleza neighbourhoods simulated in ENVI-met: street energy and temperature with ordinary asphalt and with a reflective pavement.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/pavimento-refletivo/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/pavimento-refletivo/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/pavimento-refletivo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How much a reflective pavement cools the street">
+  <meta property="og:description" content="Two Fortaleza neighbourhoods simulated in ENVI-met: street energy and temperature with ordinary asphalt and with a reflective pavement.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/pavimento-refletivo/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/pavimento-refletivo/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/pavimento.css?v=6">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/pavimento-refletivo/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Urban climate · ENVI-met</p>
+        <h1>How much a reflective pavement cools the street</h1>
+        <p class="resumo">What if the streets of Fortaleza reflected half of the solar radiation instead of absorbing almost all of it? Larissa Ribas’s research tested this idea in simulation, in two neighbourhoods with opposite forms. We built the neighbourhood models, ran the simulations in ENVI-met and analysed the results in Python. With the reflective pavement, the street receives less energy and heats up less. What remains to be seen is whether this is also good for the people walking on it.</p>
+        <dl class="ficha">
+          <div><dt>My part</dt><dd>Neighbourhood models (QGIS and ENVI-met), simulations and analysis in Python</dd></div>
+          <div><dt>Tools</dt><dd>QGIS, ENVI-met 5, Python</dd></div>
+          <div><dt>Location</dt><dd>Álvaro Weyne and Meireles, Fortaleza, Brazil</dd></div>
+          <div><dt>Lead researcher</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dr. Larissa Ribas</a></dd></div>
+          <div><dt>Supervision</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Dr. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publications</dt><dd><a href="#publicacao">ANPET 2025, RILEM 2026 and Building and Environment 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-15">December 15, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="estreito" style="margin:0 auto">
+          <h2 id="albedo">How much of the sun goes back</h2>
+          <p>Albedo is the fraction of solar radiation that a surface reflects. New asphalt, almost black, reflects about 10% and absorbs the rest, which becomes heat in the pavement and then in the air. Light or thermochromic coatings, like the one in <a href="../colorimetria-termocromica/index.html">project 2</a>, can bring this value close to 0.5<sup class="ref"><a href="#ref-3">[3]</a></sup>. Pick an albedo to see what the Álvaro Weyne simulation showed at noon.</p>
+        </div>
+        <figure class="grafico largo">
+          <div class="pv-abas-linha">
+            <div class="lz-abas" id="albAbas" role="tablist" aria-label="Pavement albedo">
+              <button data-i="0" role="tab">0.1 · ordinary asphalt</button>
+              <button data-i="1" role="tab">0.3</button>
+              <button data-i="2" role="tab">0.4</button>
+              <button data-i="3" role="tab">0.5</button>
+            </div>
+          </div>
+          <div class="pv-alb-grade">
+            <svg id="albCena" class="pv-alb-cena" viewBox="0 0 480 280" role="img" aria-label="Street cross-section: sunlight reaches the pavement and part of it goes back up, depending on the albedo"></svg>
+            <div class="pv-alb-num">
+              <div><strong id="albTs">0.0 °C</strong><span>in pavement surface temperature</span></div>
+              <div><strong id="albTa">0.0 °C</strong><span>in air temperature at 1.4 m</span></div>
+              <div class="alerta"><strong id="albSw">+0 W/m²</strong><span>of radiation reflected upwards, above the pavement</span></div>
+            </div>
+          </div>
+          <figcaption>Largest differences relative to ordinary asphalt at 12 p.m. on November 19, 2021, in Álvaro Weyne<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>. For 0.3 and 0.4, temperatures were derived from the differences the paper reports relative to the 0.5 scenario.</figcaption>
+        </figure>
+        <div class="estreito" style="margin:0 auto">
+          <p>The higher the pavement albedo, the cooler its surface: up to 9.6 °C less with albedo 0.5. This helps the structure itself, because hot asphalt softens and ages faster. The air cools less, by up to 1.7 °C. But the reflected radiation does not vanish: above the street it rises by 150 to 405 W/m², depending on the albedo.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+
+      <h2 id="bairros">Two neighbourhoods in the computer</h2>
+      <p>ENVI-met simulates the microclimate of a piece of a city in three dimensions: wind, sun, shade, humidity and heat exchange between the ground, the walls, the trees and the air<sup class="ref"><a href="#ref-1">[1]</a></sup>. To do so, each neighbourhood has to become a grid. We built both models from an aerial photogrammetric survey, with buildings, trees and pavements drawn in QGIS and converted to ENVI-met in 3 × 3 m cells. They are the same two areas as in <a href="../zonas-climaticas-lcz/index.html">project 5</a>: part of Álvaro Weyne, with low attached houses, and part of Meireles, with towers on the seafront.</p>
+
+      <figure class="grafico largo">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="isoBairro" role="tablist" aria-label="Neighbourhood">
+            <button data-b="alvaro" role="tab">Álvaro Weyne</button>
+            <button data-b="meireles" role="tab">Meireles</button>
+          </div>
+          <div class="lz-abas" id="isoPav" role="tablist" aria-label="Pavement">
+            <button data-p="0" role="tab">Ordinary asphalt</button>
+            <button data-p="1" role="tab">Reflective pavement</button>
+          </div>
+        </div>
+        <div class="pv-iso"><canvas id="isoCanvas" role="img" aria-label="3D model of the chosen neighbourhood, as built in ENVI-met"></canvas></div>
+        <div class="pv-iso-rodape">
+          <p class="pv-leg"><span class="pr">buildings</span><span class="pa">streets (pavement swapped in the simulation)</span><span class="ar">trees</span><span class="so">other surfaces and soil</span></p>
+          <dl class="pv-iso-num" id="isoNum"></dl>
+        </div>
+        <figcaption>The models as they enter ENVI-met: 129 × 127 cells of 3 m (about 390 × 380 m), with the height of each building. Building colour follows height. The model grid is rotated relative to north to follow the streets.</figcaption>
+      </figure>
+
+      <p>We simulated 18 hours of November 19, 2021, one of the hottest days in the series measured in Fortaleza, starting at 4 a.m. The two versions of each neighbourhood differ only in the street pavement: ordinary asphalt, or a reflective pavement with albedo 0.5. Buildings, trees and weather are the same, so any difference comes from the pavement.</p>
+
+      <h2 id="energia">Where the energy goes</h2>
+      <p>The radiation absorbed by the ground has to go somewhere. Part of it heats the air just above (sensible heat), part goes into the pavement and the soil, and a small part evaporates water. The sum is the surface net radiation, Q*<sup class="ref"><a href="#ref-2">[2]</a></sup>. For each cell and each hour, we added the sensible heat and ground heat flux computed by ENVI-met (the latent flux was zero in the simulations) and compared the two pavements.</p>
+
+      <figure class="grafico largo">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="enModo" role="tablist" aria-label="What to show">
+            <button data-m="ctl" role="tab">Ordinary asphalt</button>
+            <button data-m="ref" role="tab">Reflective pavement</button>
+            <button data-m="dq" role="tab">Difference</button>
+          </div>
+        </div>
+        <div class="pv-mapas">
+          <div class="pv-mapa"><p>Álvaro Weyne</p><canvas id="enMapaA" width="129" height="127" role="img" aria-label="Map of the energy balance in Álvaro Weyne at the chosen hour"></canvas><div class="lz-dica" id="enDicaA" hidden></div></div>
+          <div class="pv-mapa"><p>Meireles</p><canvas id="enMapaM" width="129" height="127" role="img" aria-label="Map of the energy balance in Meireles at the chosen hour"></canvas><div class="lz-dica" id="enDicaM" hidden></div></div>
+          <div class="pv-mapa-lado">
+            <p class="lz-relogio" id="enHoraTxt">11:00</p>
+            <div class="lz-escala" id="enEscala"></div>
+            <div class="lz-escala-num" id="enEscalaNum"></div>
+            <p class="pv-escala-tit" id="enEscalaTit"></p>
+            <p class="pv-pred"><i></i>buildings</p>
+            <div class="pv-lamp" id="enLamp" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="lz-hora">
+          <button class="lz-play" id="enPlay" type="button" aria-label="Play"></button>
+          <input type="range" id="enHora" min="0" max="17" step="1" value="6" aria-label="Hour of the day">
+        </div>
+        <figcaption>Sensible heat + ground heat flux of each 3 m cell, from 5 a.m. to 10 p.m. Hover over the map to read the value.</figcaption>
+      </figure>
+
+      <p>In difference mode, the streets show up drawn in blue: that is where, and only where, the energy drops. At 11 a.m., over the pavement, the balance falls by 340 W/m² on average in both neighbourhoods, with spots close to 380 W/m². Outside the streets the difference is small and even slightly positive, a first sign that part of the reflected radiation is ending up on walls and sidewalks.</p>
+
+      <blockquote class="pv-citacao">At 11 a.m., each square metre of street with reflective pavement receives about 340 W less. It is like switching off 34 10 W LED bulbs lit above it.<cite>Comparison used by Larissa Ribas when presenting the research</cite></blockquote>
+
+      <figure class="grafico largo">
+        <p class="grafico-titulo">How much the reflective pavement takes from the energy balance, hour by hour</p>
+        <div class="lz-graf-caixa">
+          <svg class="lz-graf pv-curva" id="enCurva" viewBox="0 0 640 300" role="img" aria-label="Mean reduction of the energy balance at each hour, in both neighbourhoods"></svg>
+        </div>
+        <p class="lz-leg-linhas pv-leg-linhas"><span class="a">Álvaro Weyne</span><span class="m">Meireles</span></p>
+        <figcaption>Mean of all cells in each area (streets, yards and sidewalks together; buildings excluded). The area under each curve is the daily sum.</figcaption>
+      </figure>
+
+      <div class="numeros">
+        <div><strong>−128</strong><span>W/m², the largest mean reduction, in Álvaro Weyne at 11 a.m. (Meireles: −121)</span></div>
+        <div><strong>823</strong><span>W/m² summed over the day in Álvaro Weyne: like a 10 W LED bulb lit for 82 hours on each m²</span></div>
+        <div><strong>760</strong><span>in Meireles, 8% less despite more paved streets</span></div>
+      </div>
+
+      <p>The effect follows the sun: it starts at 6 a.m., peaks at 11 a.m. and disappears by 5 p.m. At night the difference is slightly positive, probably because the reflective pavement stored less heat during the day and has less to give back at night. Meireles even has more paved street (26% of the area, against 22% in Álvaro Weyne), but gains less. The most likely explanation is the towers, which shade a good part of the streets: where the sun does not reach, there is nothing to reflect.</p>
+
+      <h2 id="temperatura">Cooler surface and air</h2>
+      <p>With less energy coming in, the pavement heats up less, and so does the air just above it. The maps below are the ENVI-met outputs for Álvaro Weyne, hour by hour: surface temperature and air temperature 1.4 m above the ground.</p>
+
+      <figure class="grafico largo">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="tpVar" role="tablist" aria-label="Variable">
+            <button data-v="ts" role="tab">Surface</button>
+            <button data-v="tar" role="tab">Air at 1.4 m</button>
+          </div>
+          <div class="lz-abas" id="tpModo" role="tablist" aria-label="What to show">
+            <button data-m="asf" role="tab">Ordinary asphalt</button>
+            <button data-m="ref" role="tab">Reflective pavement</button>
+            <button data-m="dif" role="tab">Difference</button>
+          </div>
+        </div>
+        <div class="pv-tp-grade">
+          <div class="pv-mapa"><p>Álvaro Weyne</p><canvas id="tpMapa" width="129" height="127" role="img" aria-label="Temperature map of Álvaro Weyne at the chosen hour"></canvas><div class="lz-dica" id="tpDica" hidden></div></div>
+          <div>
+            <p class="lz-relogio" id="tpHoraTxt">12:00</p>
+            <div class="lz-escala" id="tpEscala"></div>
+            <div class="lz-escala-num" id="tpEscalaNum"></div>
+            <p class="pv-escala-tit" id="tpEscalaTit"></p>
+            <p class="pv-pred"><i></i>buildings</p>
+            <p class="lz-curva-tit" id="tpCurvaTit"></p>
+            <svg class="lz-curva pv-tp-curva" id="tpCurva" viewBox="0 0 300 130" role="img" aria-label="Mean temperature over the day in both scenarios"></svg>
+            <p class="pv-leg-linhas pv-leg-tp"><span class="m">ordinary asphalt</span><span class="a">reflective</span></p>
+          </div>
+        </div>
+        <div class="lz-hora">
+          <button class="lz-play" id="tpPlay" type="button" aria-label="Play"></button>
+          <input type="range" id="tpHora" min="0" max="17" step="1" value="7" aria-label="Hour of the day">
+        </div>
+        <figcaption>ENVI-met outputs, 3 m cells, from 5 a.m. to 10 p.m. on 19/11/2021. Air: potential temperature in the 1.4 m layer. Hover over the map to read the value.</figcaption>
+      </figure>
+
+      <div class="numeros">
+        <div><strong>−7 °C</strong><span>in the mean street surface temperature at noon (from 50 to 43 °C)</span></div>
+        <div><strong>−9.6 °C</strong><span>largest surface drop, at one street spot at noon</span></div>
+        <div><strong>−0.6 °C</strong><span>in air at 1.4 m, neighbourhood mean at noon (up to −1.7 °C at the spots with the largest drop)</span></div>
+      </div>
+
+      <p>The surface responds strongly and quickly: at noon, the street mean drops by 7 °C. A less hot asphalt softens less and ages more slowly, which matters to whoever maintains the infrastructure. The air cools much less, because the wind mixes the air above the streets with the rest of the neighbourhood. The difference appears with the sun, peaks between 11 a.m. and 1 p.m. and becomes small at night.</p>
+
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">The question that remains</p>
+        <h2 id="pergunta">Is what is good for the infrastructure good for its users?</h2>
+        <p>For the pavement, the answer seems clear: less energy absorbed, a cooler surface, less heat going into the air. But the reflected radiation goes up and meets walls, windows and people. Above the streets, reflected radiation rose by up to 405 W/m² with albedo 0.5. On a narrow street in Álvaro Weyne, without trees, someone walking at noon gets the sun from above and now also from below.</p>
+        <p>That is the subject of the next project: the thermal comfort of people on the street, measured by mean radiant temperature and the UTCI index.</p>
+        <div class="pv-destaque-num">
+          <div><strong>−9.6 °C</strong><span>at the pavement surface</span></div>
+          <div><strong>+405 W/m²</strong><span>of reflected radiation, rising from the street towards passers-by</span></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <p class="limitacoes"><strong>Limitations:</strong> It is a single simulated day, with clear skies, in the dry season. The reflective pavement was represented only by its albedo, constant throughout the day, while a real thermochromic coating changes colour with temperature and wears over time. The swap was applied to all streets at once, which gives the maximum possible effect. The models were calibrated with the field measurements of Lima Júnior and colleagues, the same as in project 5.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publications</p>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/pavimento-refletivo/img/capa.jpg')"></div><div class="txt"><span class="tp">Paper</span><span class="vn">Building and Environment</span><span class="an">v. 305 · 2026</span></div></div>
+          <div>
+            <h3>Evaluating the microclimatic and thermal comfort impact of high-reflective pavements across different urban canyon settings in a tropical city</h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. <i>Building and Environment</i>, v. 305, 115255, 2026.</p>
+            <p><a href="https://doi.org/10.1016/j.buildenv.2026.115255" target="_blank" rel="noopener">Read in the journal (DOI 10.1016/j.buildenv.2026.115255)</a></p>
+          </div>
+        </div>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/pavimento-refletivo/img/capa.jpg')"></div><div class="txt"><span class="tp">Chapter</span><span class="vn">RILEM Bookseries</span><span class="an">ISBM · 2026</span></div></div>
+          <div>
+            <h3>Evaluating the cooling performance of high-albedo reflective pavements to mitigate urban heat islands in a tropical city</h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. In: Pasetto, M. et al. (ed.). <i>ISBM 2026</i>. RILEM Bookseries, v. 75, p. 584–589. Springer, 2026.</p>
+            <p><a href="https://doi.org/10.1007/978-3-032-30655-5_86" target="_blank" rel="noopener">Read in the book (DOI 10.1007/978-3-032-30655-5_86)</a></p>
+          </div>
+        </div>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/pavimento-refletivo/img/capa.jpg')"></div><div class="txt"><span class="tp">Conference</span><span class="vn">ANPET</span><span class="an">2025</span></div></div>
+          <div>
+            <h3>Pavimentos termocromáticos como estratégia para mitigação de calor urbano: avaliação do balanço de energia superficial <i>(Thermochromic pavements as an urban heat mitigation strategy: assessment of the surface energy balance, in Portuguese)</i></h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. Congresso de Pesquisa e Ensino em Transportes (ANPET), 2025.</p>
+          </div>
+        </div>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/pavimento-refletivo/img/capa.jpg')"></div><div class="txt"><span class="tp">Chapter</span><span class="vn longo">Cátedra OEI Elena Piscopia</span><span class="an">2026</span></div></div>
+          <div>
+            <h3>Avaliação do impacto de pavimentos refletivos na mitigação dos efeitos de ilhas de calor urbanas e no conforto térmico em diferentes zonas climáticas locais de uma cidade de clima tropical <i>(Assessing the impact of reflective pavements on urban heat island mitigation and thermal comfort in different local climate zones of a tropical city, in Portuguese)</i></h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. Chapter in <i>Cátedra OEI Elena Piscopia</i>, 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">BRUSE, M.; FLEER, H. Simulating surface–plant–air interactions inside urban environments with a three dimensional numerical model. <i>Environmental Modelling &amp; Software</i>, v. 13, n. 3–4, p. 373–384, 1998. <a href="https://doi.org/10.1016/S1364-8152(98)00042-5" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-2">OKE, T. R.; MILLS, G.; CHRISTEN, A.; VOOGT, J. A. <i>Urban Climates</i>. Cambridge: Cambridge University Press, 2017. <a href="https://doi.org/10.1017/9781139016476" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-3">RIBAS, L. V. S. et al. Assessment of optical-thermal balance and environmental degradation of a thermochromic-coated asphalt mixture for urban heat mitigation. <i>Road Materials and Pavement Design</i>, v. 26, sup. 1, p. 537–552, 2025. <a href="https://doi.org/10.1080/14680629.2025.2482846" target="_blank" rel="noopener">doi</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../projetos/pavimento-refletivo/pavimento.js?v=5"></script>
+</body>
+</html>
