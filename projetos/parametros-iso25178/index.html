@@ -556,7 +556,12 @@
       }
       el('path', { d: dl, fill: 'none', stroke: '#1d262c', 'stroke-width': 1.5 }, svg);
       [s, -s].forEach(function (v) { el('line', { x1: ml, x2: Wd - mr, y1: Y(v), y2: Y(v), stroke: '#1d262c', 'stroke-dasharray': '5 4', 'stroke-width': 1.2 }, svg); });
-      texto(svg, Wd - mr - 2, Y(s) - 4, (est.p === 'Sa' ? '±Sa' : '±Sq'), { 'text-anchor': 'end', fill: '#1d262c', 'font-weight': 600 });
+      texto(svg, Wd - mr - 2, Y(s) - 4, (est.p === 'Sa' ? '±Sa' : '±Sq') + ' (área)', { 'text-anchor': 'end', fill: '#1d262c', 'font-weight': 600 });
+      // Ra e Rq do próprio perfil (em relação à linha média dele), para comparar com a área
+      var mr0 = 0; for (j = 0; j < N; j++) mr0 += row[j]; mr0 /= N;
+      var ra = 0, rq = 0; for (j = 0; j < N; j++) { ra += Math.abs(row[j] - mr0); rq += (row[j] - mr0) * (row[j] - mr0); } ra /= N; rq = Math.sqrt(rq / N);
+      var tp = est.p === 'Sa' ? 'Ra desta linha = ' + fmt(ra, 2) + ' mm · Sa da área = ' + fmt(P.Sa, 2) + ' mm' : 'Rq desta linha = ' + fmt(rq, 2) + ' mm · Sq da área = ' + fmt(P.Sq, 2) + ' mm';
+      texto(svg, ml + 4, mt + 12, tp, { fill: '#1d262c' });
     }
     var inp = document.createElement('input'); inp.type = 'range'; inp.min = 0; inp.max = N - 1; inp.value = est.linha;
     inp.setAttribute('aria-label', 'Posição do perfil');
@@ -565,7 +570,7 @@
     var nt = document.createElement('p'); nt.className = 'nota';
     nt.textContent = est.p === 'Sdr'
       ? 'Um perfil da superfície (linha preta no 3D). Na vista, laranja marca onde a inclinação é maior. O Sdr faz a mesma conta com a área inteira.'
-      : 'Um perfil da superfície (linha preta no 3D); mova o controle para trocar. As faixas coloridas são as alturas que entram na média: acima do plano médio em laranja, abaixo em azul.';
+      : 'Uma fatia da superfície (linha preta no 3D); mova o controle para trocar. Laranja acima do plano médio, azul abaixo. O ' + est.p + ' tracejado é da área inteira; esta linha é só uma das ' + N + ' que entram na conta. O ' + (est.p === 'Sa' ? 'Ra' : 'Rq') + ', calculado só nela, muda de uma linha para outra.';
     mini.appendChild(nt);
   }
 

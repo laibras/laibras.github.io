@@ -97,3 +97,4 @@
 .pv-citacao::before { content: "“"; position: absolute; left: 22px; top: -34px; font: 700 72px/1 var(--fonte-titulo); color: var(--destaque); opacity: .35; }
 .pv-citacao cite { display: block; margin-top: 12px; font: 400 14px var(--fonte-texto); font-style: normal; color: var(--suave); }
 .pv-citacao cite::before { content: "— "; }
+.pv-destaque a { color: var(--faixa-rotulo); }

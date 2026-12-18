@@ -1,0 +1,59 @@
+/* Projeto 8: conforto térmico de quem anda na rua. Usa também lcz.css (abas, hora, escala) e pavimento.css (mapas, curvas). */
+/* ---------- Corte da rua ---------- */
+.cc-grade { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.cc-cena { width: 100%; height: auto; display: block; }
+.cc-cena .cc-raio { transition: stroke-width .35s, opacity .35s; }
+.cc-cena .cc-pav { transition: fill .35s; }
+.cc-cena circle { transition: cx .5s, cy .5s, opacity .35s; }
+.cc-cena .cc-tit { font: 600 15px var(--fonte-texto); fill: #1d2326; }
+.cc-cena .cc-rot { font: 600 13px var(--fonte-texto); }
+.cc-num { display: grid; gap: 14px; }
+.cc-num > div { border-left: 3px solid var(--destaque-2); padding: 2px 0 2px 14px; }
+.cc-num > div.alerta { border-color: var(--destaque); }
+.cc-num strong { display: block; font-family: var(--fonte-titulo); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cc-num span { font-size: 14px; color: var(--suave); }
+.cc-dif { display: block; font: 600 13px var(--fonte-texto); font-style: normal; color: var(--suave); margin-top: 2px; }
+.cc-cat { display: inline-block; font: 600 12px var(--fonte-texto); color: #1d2326; border-radius: 99px; padding: 3px 10px; margin-top: 6px; }
+.cc-hora-txt { font-family: var(--fonte-titulo); font-weight: 600; font-size: 20px; min-width: 64px; }
+.cc-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+.cc-controles .lz-hora { flex: 1 1 260px; margin: 0; }
+@media (max-width: 720px) { .cc-grade { grid-template-columns: minmax(0, 1fr); } .cc-num strong { font-size: 26px; } }
+@media (max-width: 560px) { .cc-cena .cc-rot { font-size: 17px; } }
+
+/* ---------- Criança (BioMet) ---------- */
+.cc-pessoa { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: center; background: var(--figura-fundo); border-radius: 6px; padding: 18px 22px; margin: 24px 0; }
+.cc-pessoa svg { width: 96px; height: auto; display: block; }
+.cc-pessoa dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 18px; margin: 0; font-size: 14px; }
+.cc-pessoa dt { color: var(--suave); font-size: 13px; }
+.cc-pessoa dd { margin: 0; font-weight: 600; }
+@media (max-width: 520px) { .cc-pessoa { grid-template-columns: 1fr; } .cc-pessoa svg { width: 64px; } }
+
+/* ---------- Mapas ---------- */
+.cc-resumo { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 13px; }
+.cc-resumo div { display: flex; flex-direction: column; }
+.cc-resumo dt { color: var(--suave); }
+.cc-resumo dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Régua do UTCI ---------- */
+.rg-curva { width: 100%; height: auto; display: block; }
+.rg-curva .ax { font-size: 12px; fill: var(--suave); }
+.rg-curva .ax-tick { stroke: var(--suave); }
+.rg-curva .rg-faixa { font-size: 12px; font-weight: 600; fill: #4a4f52; }
+.rg-curva .ln-a { fill: none; stroke: var(--destaque); stroke-width: 2.5; stroke-linejoin: round; }
+.rg-curva .ln-m { fill: none; stroke: var(--faixa); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 6 4; }
+.rg-resumo { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; }
+.rg-resumo div { border-left: 4px solid; padding: 0 0 0 10px; }
+.rg-resumo strong { display: block; font-family: var(--fonte-titulo); font-size: 22px; font-weight: 600; }
+.rg-resumo span { font-size: 13px; color: var(--suave); }
+
+/* ---------- Mapas dos dois bairros ---------- */
+.cc-mapa-res { font-size: 13px; color: var(--suave); margin: 8px 0 2px !important; font-variant-numeric: tabular-nums; }
+.cc-mapa-res b { color: var(--texto); }
+.cc-mini { width: 100%; height: auto; display: block; }
+.cc-leg-col { flex-direction: column; gap: 4px; }
+
+/* ---------- Mapas dos dois bairros ---------- */
+.cc-mapa-res { font-size: 13px; color: var(--suave); margin: 8px 0 2px !important; font-variant-numeric: tabular-nums; }
+.cc-mapa-res b { color: var(--texto); }
+.cc-mini { width: 100%; height: auto; display: block; }
+.cc-leg-col { flex-direction: column; gap: 4px; }

@@ -12,6 +12,7 @@ Site: https://laibras.github.io (também em inglês: https://laibras.github.io/e
 - [Circular ou diametral? A direção dos perfis no MPD](https://laibras.github.io/projetos/direcao-perfis-mpd/)
 - [Onde Fortaleza esquenta mais](https://laibras.github.io/projetos/zonas-climaticas-lcz/)
 - [Quanto um pavimento refletivo esfria a rua](https://laibras.github.io/projetos/pavimento-refletivo/)
+- [Conforto térmico de quem anda na rua](https://laibras.github.io/projetos/conforto-termico-pedestre/)
 
 Pesquisas feitas no laboratório TRAMA (Transportes e Meio Ambiente), UFC.
 

@@ -556,7 +556,12 @@
       }
       el('path', { d: dl, fill: 'none', stroke: '#1d262c', 'stroke-width': 1.5 }, svg);
       [s, -s].forEach(function (v) { el('line', { x1: ml, x2: Wd - mr, y1: Y(v), y2: Y(v), stroke: '#1d262c', 'stroke-dasharray': '5 4', 'stroke-width': 1.2 }, svg); });
-      texto(svg, Wd - mr - 2, Y(s) - 4, (est.p === 'Sa' ? '±Sa' : '±Sq'), { 'text-anchor': 'end', fill: '#1d262c', 'font-weight': 600 });
+      texto(svg, Wd - mr - 2, Y(s) - 4, (est.p === 'Sa' ? '±Sa' : '±Sq') + ' (area)', { 'text-anchor': 'end', fill: '#1d262c', 'font-weight': 600 });
+      // Ra e Rq do próprio perfil (em relação à linha média dele), para comparar com a área
+      var mr0 = 0; for (j = 0; j < N; j++) mr0 += row[j]; mr0 /= N;
+      var ra = 0, rq = 0; for (j = 0; j < N; j++) { ra += Math.abs(row[j] - mr0); rq += (row[j] - mr0) * (row[j] - mr0); } ra /= N; rq = Math.sqrt(rq / N);
+      var tp = est.p === 'Sa' ? 'Ra of this line = ' + fmt(ra, 2) + ' mm · Sa of the area = ' + fmt(P.Sa, 2) + ' mm' : 'Rq of this line = ' + fmt(rq, 2) + ' mm · Sq of the area = ' + fmt(P.Sq, 2) + ' mm';
+      texto(svg, ml + 4, mt + 12, tp, { fill: '#1d262c' });
     }
     var inp = document.createElement('input'); inp.type = 'range'; inp.min = 0; inp.max = N - 1; inp.value = est.linha;
     inp.setAttribute('aria-label', 'Profile position');
@@ -565,7 +570,7 @@
     var nt = document.createElement('p'); nt.className = 'nota';
     nt.textContent = est.p === 'Sdr'
       ? 'A profile of the surface (black line in 3D). In the view, orange marks where the slope is steepest. Sdr does the same sum over the whole area.'
-      : 'A profile of the surface (black line in 3D); move the slider to change it. The coloured bands are the heights that go into the mean: above the mean plane in orange, below in blue.';
+      : 'A slice of the surface (black line in 3D); move the slider to change it. Orange above the mean plane, blue below. The dashed ' + est.p + ' is for the whole area; this line is just one of the ' + N + ' that go into the calculation. ' + (est.p === 'Sa' ? 'Ra' : 'Rq') + ', computed on this line alone, changes from one line to the next.';
     mini.appendChild(nt);
   }
 

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermal comfort for people on the street · Roberto</title>
+  <meta name="description" content="A reflective pavement cools the street, but what about the people walking on it? Mean radiant temperature and UTCI simulated in ENVI-met in Fortaleza, Brazil.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/conforto-termico-pedestre/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/conforto-termico-pedestre/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/conforto-termico-pedestre/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thermal comfort for people on the street">
+  <meta property="og:description" content="A reflective pavement cools the street, but what about the people walking on it? Mean radiant temperature and UTCI simulated in ENVI-met in Fortaleza, Brazil.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/conforto-termico-pedestre/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/conforto-termico-pedestre/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/pavimento.css?v=7">
+  <link rel="stylesheet" href="../../../assets/css/conforto.css?v=2">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/conforto-termico-pedestre/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Urban climate · ENVI-met</p>
+        <h1>Thermal comfort for people on the street</h1>
+        <p class="resumo">In the <a href="../pavimento-refletivo/index.html">previous project</a>, the reflective pavement cooled the street: its surface got up to 9.6 °C cooler. Here the question switches sides: what about the people walking on it? We used the same ENVI-met simulations, now with the BIO-met module, to calculate the heat people in the street feel 1.4 m above the ground. At noon, the street gets cooler and the pedestrian gets hotter.</p>
+        <dl class="ficha">
+          <div><dt>My part</dt><dd>Neighbourhood models (QGIS and ENVI-met), simulations and analysis in Python</dd></div>
+          <div><dt>Tools</dt><dd>QGIS, ENVI-met 5.7 (BIO-met), Python</dd></div>
+          <div><dt>Location</dt><dd>Álvaro Weyne and Meireles, Fortaleza, Brazil</dd></div>
+          <div><dt>Lead researcher</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dr. Larissa Ribas</a></dd></div>
+          <div><dt>Supervision</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Dr. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publications</dt><dd><a href="#publicacao">RILEM 2026 and Building and Environment 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-18">December 18, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="estreito" style="margin:0 auto">
+          <h2 id="sol-de-baixo">The sun from above and the sun from below</h2>
+          <p>People in the street receive radiation from every side: from the sun, the sky, the walls and the ground. The ground sends two things upwards: the solar radiation it reflects and the heat it emits because it is hot. Dark asphalt reflects little but gets very hot. The reflective pavement heats up less but sends back much more sunlight. Switch the pavement and move through the hours to see which effect wins.</p>
+        </div>
+        <figure class="grafico largo">
+          <div class="pv-abas-linha">
+            <div class="lz-abas" id="ccBairro" role="tablist" aria-label="Neighbourhood">
+              <button data-b="alvaro" role="tab">Álvaro Weyne</button>
+              <button data-b="meireles" role="tab">Meireles</button>
+            </div>
+            <div class="lz-abas" id="ccPav" role="tablist" aria-label="Pavement">
+              <button data-m="asf" role="tab">Ordinary asphalt (albedo 0.1)</button>
+              <button data-m="ref" role="tab">Reflective pavement (0.5)</button>
+            </div>
+          </div>
+          <div class="cc-grade">
+            <svg id="ccCena" class="cc-cena" viewBox="0 0 480 300" role="img" aria-label="Cross-section of a street in the chosen neighbourhood: the sun reaches the person from above, and the reflected radiation and heat emitted by the pavement reach it from below"></svg>
+            <div class="cc-num">
+              <div class="alerta"><strong id="ccSobe">0 W/m²</strong><span>rising from the pavement (reflected radiation + emitted heat)</span></div>
+              <div><strong id="ccTmrt">0 °C</strong><span>mean radiant temperature over the streets</span></div>
+              <div><strong id="ccUtci">0 °C</strong><span>UTCI, the heat the body feels</span><br><span class="cc-cat" id="ccUtciCat"></span></div>
+            </div>
+          </div>
+          <div class="cc-controles">
+            <span class="cc-hora-txt" id="ccHoraTxt">12:00</span>
+            <div class="lz-hora">
+              <button class="lz-play" id="ccPlay" type="button" aria-label="Animate"></button>
+              <input type="range" id="ccHora" min="0" max="17" step="1" value="7" aria-label="Hour of the day">
+            </div>
+          </div>
+          <figcaption>Means over the streets of the chosen neighbourhood on 19 November 2021, from 5 am to 10 pm. Reflected radiation, mean radiant temperature and UTCI at 1.4 m are ENVI-met and BIO-met outputs. Emitted heat was calculated from the surface temperature (Stefan-Boltzmann law, emissivity 0.9).</figcaption>
+        </figure>
+        <div class="estreito" style="margin:0 auto">
+          <p>At noon, the reflective pavement emits about 47 W/m² less heat, because it is cooler, but reflects 385 W/m² more solar radiation. On balance, 338 W/m² more rise from the street towards passers-by in Álvaro Weyne, and 333 W/m² more in Meireles. At night, with no sun to reflect, only the emitted heat remains, and the slightly cooler reflective pavement comes out marginally ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+
+      <h2 id="medidas">Two measures of the heat we feel</h2>
+      <p>A thermometer measures the air, but the body feels more than that. The <strong>mean radiant temperature</strong> (Tmrt) sums up all the radiation reaching a person, from above, below and the sides, in a single temperature. In the sun, it easily goes above 60 °C, even with the air at 37 °C.</p>
+      <p>The <strong>UTCI</strong> (Universal Thermal Climate Index) combines air temperature, Tmrt, wind and humidity and answers: at what temperature, in a reference environment, would the body react in the same way<sup class="ref"><a href="#ref-1">[1]</a></sup>? It is an equivalent temperature, divided into heat stress categories. ENVI-met's BIO-met module calculates both indices for every cell of the model<sup class="ref"><a href="#ref-3">[3]</a></sup>.</p>
+
+      <div class="cc-pessoa">
+        <svg viewBox="0 0 60 100" aria-hidden="true"><circle cx="30" cy="14" r="10" fill="#36424a"/><path d="M18 28h24l4 34h-7l-2 36h-8l-1-22-1 22h-8l-2-36h-7z" fill="#36424a"/></svg>
+        <div>
+          <p style="margin:0 0 10px"><strong>Who it applies to:</strong> UTCI does not change with age, weight or clothing. It always refers to the same reference person, so the figures on this page apply equally to an adult or a child on the same sidewalk.</p>
+          <dl>
+            <div><dt>Reference person</dt><dd>walking at 1.1 m/s</dd></div>
+            <div><dt>Metabolic rate</dt><dd>135 W/m²</dd></div>
+            <div><dt>Height of the indices</dt><dd>1.4 m above ground</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h2 id="mapas">Hour by hour in both neighbourhoods</h2>
+      <p>The maps below show Tmrt and UTCI 1.4 m above the ground in each 3 m cell, with ordinary asphalt and with the reflective pavement. In difference mode, the streets light up in orange: exactly where the surface got cooler in the previous project.</p>
+
+      <figure class="grafico largo">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="mpVar" role="tablist" aria-label="Index">
+            <button data-v="tmrt" role="tab">Mean radiant temperature</button>
+            <button data-v="utci" role="tab">UTCI</button>
+          </div>
+          <div class="lz-abas" id="mpModo" role="tablist" aria-label="What to show">
+            <button data-m="asf" role="tab">Ordinary asphalt</button>
+            <button data-m="ref" role="tab">Reflective pavement</button>
+            <button data-m="dif" role="tab">Difference</button>
+          </div>
+        </div>
+        <div class="pv-mapas">
+          <div class="pv-mapa"><p>Álvaro Weyne</p><canvas id="mpMapaA" width="129" height="127" role="img" aria-label="Map of the chosen index in Álvaro Weyne at the chosen hour"></canvas><div class="lz-dica" id="mpDicaA" hidden></div>
+            <p class="cc-mapa-res" id="mpResA"></p><svg class="lz-curva pv-tp-curva cc-mini" id="mpCurvaA" viewBox="0 0 300 110" role="img" aria-label="Mean over the streets of Álvaro Weyne through the day in both scenarios"></svg></div>
+          <div class="pv-mapa"><p>Meireles</p><canvas id="mpMapaM" width="129" height="127" role="img" aria-label="Map of the chosen index in Meireles at the chosen hour"></canvas><div class="lz-dica" id="mpDicaM" hidden></div>
+            <p class="cc-mapa-res" id="mpResM"></p><svg class="lz-curva pv-tp-curva cc-mini" id="mpCurvaM" viewBox="0 0 300 110" role="img" aria-label="Mean over the streets of Meireles through the day in both scenarios"></svg></div>
+          <div class="pv-mapa-lado">
+            <p class="lz-relogio" id="mpHoraTxt">12:00</p>
+            <div class="lz-escala" id="mpEscala"></div>
+            <div class="lz-escala-num" id="mpEscalaNum"></div>
+            <p class="pv-escala-tit" id="mpEscalaTit"></p>
+            <p class="pv-pred"><i></i>buildings</p>
+            <p class="pv-escala-tit">Curves: mean over the streets through the day (°C)</p>
+            <p class="pv-leg-linhas pv-leg-tp cc-leg-col"><span class="m">ordinary asphalt</span><span class="a">reflective</span></p>
+          </div>
+        </div>
+        <div class="lz-hora">
+          <button class="lz-play" id="mpPlay" type="button" aria-label="Animate"></button>
+          <input type="range" id="mpHora" min="0" max="17" step="1" value="7" aria-label="Hour of the day">
+        </div>
+        <figcaption>BIO-met outputs (ENVI-met 5.7, Winter24), 3 m cells, from 5 am to 10 pm on 19 November 2021. Hover over the map to read the value.</figcaption>
+      </figure>
+
+      <div class="numeros">
+        <div><strong>+13 °C</strong><span>of mean radiant temperature over the pavement at noon, in both neighbourhoods</span></div>
+        <div><strong>+2.6 °C</strong><span>of UTCI at the points with the largest increase, at noon</span></div>
+        <div><strong>−0.8 °C</strong><span>in the air over the streets at the same hour: the air cools while the pedestrian heats up</span></div>
+      </div>
+
+      <p>The increase follows the sun: it starts at 7 am, peaks around noon and drops below 3 °C by 4 pm. UTCI rises much less than Tmrt because the slightly cooler air offsets part of the extra radiation. At night, the sign flips: the reflective pavement stored less heat, and UTCI is up to 0.17 °C lower. It is a small gain compared with the daytime loss<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>.</p>
+
+      <h2 id="regua">Which scale to use?</h2>
+      <p>The UTCI categories were defined and validated in temperate climates, where there is cold, heat and everything in between. Fortaleza is hot all year round, and the people who live there get used to it. In her doctoral thesis, Petalas measured the climate and interviewed people in open spaces in Fortaleza, in the shade, and defined a local comfort range: UTCI between 27.4 and 31.1 °C. Above 35.5 °C, more than half of the people already report heat discomfort<sup class="ref"><a href="#ref-2">[2]</a></sup>. Compare the two scales on the same simulated day.</p>
+
+      <figure class="grafico largo">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="rgBairro" role="tablist" aria-label="Neighbourhood">
+            <button data-b="alvaro" role="tab">Álvaro Weyne</button>
+            <button data-b="meireles" role="tab">Meireles</button>
+          </div>
+          <div class="lz-abas" id="rgEscala" role="tablist" aria-label="Scale">
+            <button data-e="global" role="tab">Original UTCI scale</button>
+            <button data-e="local" role="tab">Fortaleza ranges</button>
+          </div>
+        </div>
+        <div class="lz-graf-caixa">
+          <svg class="rg-curva" id="rgCurva" viewBox="0 0 640 290" role="img" aria-label="Mean UTCI of the chosen neighbourhood through the day over the heat stress bands of the chosen scale"></svg>
+        </div>
+        <p class="pv-leg-linhas pv-leg-tp"><span class="m">ordinary asphalt</span><span class="a">reflective</span></p>
+        <div class="rg-resumo" id="rgResumo" aria-live="polite"></div>
+        <figcaption>Mean UTCI over the chosen neighbourhood (streets, yards and sidewalks; buildings excluded). Hour counts refer to the ordinary asphalt scenario, from 5 am to 10 pm.</figcaption>
+      </figure>
+
+      <p>On the original scale, every hour from 7 am to 4 pm falls between strong and very strong heat stress. On the local scale, the late afternoon and the night go back to the comfort range, which matches the experience of people who live in the city better. Hours of strong sun stay above 35.5 °C, uncomfortable for most people, with either pavement. Even so, categories call for caution in a model: a small absolute error changes the category of an hour. That is why the papers rely on the differences between the two pavements, which carry the same errors in both scenarios, so they cancel out.</p>
+
+      <h2 id="forma-da-rua">Street shape matters</h2>
+      <p>The two neighbourhoods feel the reflective pavement differently. In Álvaro Weyne, houses are low (up to 13 m) and streets are narrow and shallow: almost the whole street network is in the sun all day, and the reflected radiation hits the walls and bounces back. With ordinary asphalt, mean UTCI over the streets reaches 44 °C at noon. In Meireles, towers over 80 m tall cast long shadows in the afternoon, and the nearby sea helps ventilation: at noon, the streets stay at 39 °C, and at 4 pm the gap between the neighbourhoods is still 4 °C<sup class="ref"><a href="#publicacao">B&amp;E 2026</a></sup>. The increase caused by the reflective pavement, however, is almost the same in both: about +1.8 to +1.9 °C of UTCI over the streets at noon. The neighbourhood changes the starting point, not the effect of the pavement.</p>
+      <p>Street direction also counts. In Meireles, the deepest east–west streets stay close to their daily mean between 10 am and 3 pm, while north–south streets go more than 10 °C above it. You can see both neighbourhoods in 3D in the <a href="../pavimento-refletivo/index.html#bairros">previous project</a>.</p>
+
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">The answer</p>
+        <h2 id="resposta">Is what is good for the infrastructure good for its users?</h2>
+        <p>Not necessarily. The reflective pavement makes the surface much cooler and reduces the energy the street absorbs, which helps the pavement itself and the air. But in hours of strong sun, people in the street receive the radiation the pavement sent back. For people walking, the day gets hotter, not cooler.</p>
+        <p>This does not rule out the solution, but it changes where to use it: on shaded streets, like the deepest ones in Meireles, or in areas with few pedestrians. Where many people walk in the sun, lower albedos and, above all, trees and shade alongside the pavement are the better choice.</p>
+        <div class="pv-destaque-num">
+          <div><strong>−9.6 °C</strong><span>on the pavement surface</span></div>
+          <div><strong>+13 °C</strong><span>in the mean radiant temperature of passers-by</span></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <p class="limitacoes"><strong>Limitations:</strong> It is a single simulated day, with clear skies and fixed wind throughout the simulation, and wind weighs on UTCI. Air temperature and humidity were calibrated with field measurements, but Tmrt was not, because there were no radiation measurements; so absolute values are less reliable than the differences between scenarios. UTCI describes a reference person, and actual sensation varies from person to person.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publications</p>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/conforto-termico-pedestre/img/capa.jpg')"></div><div class="txt"><span class="tp">Chapter</span><span class="vn">RILEM Bookseries</span><span class="an">ISBM · 2026</span></div></div>
+          <div>
+            <h3>The effect of high-albedo pavements on pedestrian thermal comfort: a simulation study in a tropical urban environment</h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. In: Pasetto, M. et al. (eds.). <i>ISBM 2026</i>. RILEM Bookseries, v. 75, pp. 590–595. Springer, 2026.</p>
+            <p><a href="https://doi.org/10.1007/978-3-032-30655-5_87" target="_blank" rel="noopener">Read in the book (DOI 10.1007/978-3-032-30655-5_87)</a></p>
+          </div>
+        </div>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/conforto-termico-pedestre/img/capa.jpg')"></div><div class="txt"><span class="tp">Article</span><span class="vn">Building and Environment</span><span class="an">v. 305 · 2026</span></div></div>
+          <div>
+            <h3>Evaluating the microclimatic and thermal comfort impact of high-reflective pavements across different urban canyon settings in a tropical city</h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. <i>Building and Environment</i>, v. 305, 115255, 2026.</p>
+            <p><a href="https://doi.org/10.1016/j.buildenv.2026.115255" target="_blank" rel="noopener">Read in the journal (DOI 10.1016/j.buildenv.2026.115255)</a></p>
+          </div>
+        </div>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/conforto-termico-pedestre/img/capa.jpg')"></div><div class="txt"><span class="tp">Chapter</span><span class="vn longo">Cátedra OEI Elena Piscopia</span><span class="an">2026</span></div></div>
+          <div>
+            <h3>Avaliação do impacto de pavimentos refletivos na mitigação dos efeitos de ilhas de calor urbanas e no conforto térmico em diferentes zonas climáticas locais de uma cidade de clima tropical</h3>
+            <p><i>(Assessment of the impact of reflective pavements on mitigating urban heat island effects and on thermal comfort in different local climate zones of a tropical city; in Portuguese.)</i> Ribas, L. V. S.; Santos, J. R. P.; Castelo Branco, V. T. F. Chapter in <i>Cátedra OEI Elena Piscopia</i>, 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">BLAZEJCZYK, K.; EPSTEIN, Y.; JENDRITZKY, G.; STAIGER, H.; TINZ, B. Comparison of UTCI to selected thermal indices. <i>International Journal of Biometeorology</i>, v. 56, n. 3, pp. 515–535, 2012. <a href="https://doi.org/10.1007/s00484-011-0453-2" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-2">PETALAS, K. V. <i>Estudo da sensação térmica e definição de limites de conforto para espaços abertos na cidade de Fortaleza, CE</i> <i>(Study of thermal sensation and definition of comfort limits for open spaces in Fortaleza; in Portuguese)</i>. Doctoral thesis (Civil Engineering), Federal University of Ceará, Fortaleza, 2015. <a href="https://repositorio.ufc.br/handle/riufc/11385" target="_blank" rel="noopener">repository</a></li>
+          <li id="ref-3">BRUSE, M.; FLEER, H. Simulating surface–plant–air interactions inside urban environments with a three dimensional numerical model. <i>Environmental Modelling &amp; Software</i>, v. 13, n. 3–4, pp. 373–384, 1998. <a href="https://doi.org/10.1016/S1364-8152(98)00042-5" target="_blank" rel="noopener">doi</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../projetos/conforto-termico-pedestre/conforto.js?v=3"></script>
+</body>
+</html>
