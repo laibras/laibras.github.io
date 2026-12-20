@@ -1,6 +1,6 @@
 /* Projeto 5: zonas climáticas locais (LCZ4r) em Fortaleza.
    Um só script para as páginas PT e EN (o idioma vem de <html lang>).
-   Dados: dados-lcz.json e quadros.png, gerados por _scripts/lcz4r_pagina.R */
+   Dados: dados-lcz.json e quadros.webp, gerados por _scripts/lcz4r_pagina.R */
 (function () {
   'use strict';
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
@@ -532,7 +532,7 @@
   /* ---------- Carga ---------- */
   var pd = fetch(BASE + 'dados-lcz.json').then(function (r) { return r.json(); });
   var pq = new Promise(function (ok, erro) {
-    var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'quadros.png';
+    var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'quadros.webp';
   });
   pd.then(function (dados) {
     var grade = decodGrade(dados.grade);

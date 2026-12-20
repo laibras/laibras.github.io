@@ -1,5 +1,5 @@
 /* Projeto 8: conforto térmico de quem anda na rua (ENVI-met + BioMet, Álvaro Weyne).
-   Dados: dados-conforto.json (médias horárias) + conforto.png (mapas de Tmrt e UTCI hora a hora). Gerados por _scripts/conforto_dados.py. */
+   Dados: dados-conforto.json (médias horárias) + conforto.webp (mapas de Tmrt e UTCI hora a hora). Gerados por _scripts/conforto_dados.py. */
 (function () {
   'use strict';
   var EN = document.documentElement.lang === 'en';
@@ -62,7 +62,7 @@
   }
   Promise.all([
     fetch(BASE + 'dados-conforto.json').then(function (r) { return r.json(); }),
-    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'conforto.png'; })
+    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'conforto.webp'; })
   ]).then(function (r) {
     D = r[0]; atlas = leAtlas(r[1]);
     iniciaCorte(); iniciaMapas(); iniciaRegua();

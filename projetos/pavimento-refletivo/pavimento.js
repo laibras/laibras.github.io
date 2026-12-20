@@ -1,4 +1,4 @@
-/* Projeto 7: pavimento refletivo (ENVI-met). Dados: dados-envimet.json (modelos e médias) + energia.png (mapas hora a hora). */
+/* Projeto 7: pavimento refletivo (ENVI-met). Dados: dados-envimet.json (modelos e médias) + energia.webp (mapas hora a hora). */
 (function () {
   'use strict';
   var EN = document.documentElement.lang === 'en';
@@ -95,8 +95,8 @@
   function b64(s) { var t = atob(s), a = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; }
   Promise.all([
     fetch(BASE + 'dados-envimet.json').then(function (r) { return r.json(); }),
-    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'energia.png'; }),
-    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'temperatura.png'; })
+    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'energia.webp'; }),
+    new Promise(function (ok, erro) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = erro; im.src = BASE + 'temperatura.webp'; })
   ]).then(function (r) {
     atlasT = leAtlas(r[2]);
     D = r[0];

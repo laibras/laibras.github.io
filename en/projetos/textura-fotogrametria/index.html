@@ -186,8 +186,8 @@
 <figure class="grafico largo m3d">
         <p class="grafico-titulo">Explore the 3D model</p>
         <div class="aims-abas m3d-abas" role="tablist">
-          <button role="tab" aria-selected="true" data-src="../../../projetos/textura-fotogrametria/modelos/cpr.gltf.json">Porous concrete</button>
-          <button role="tab" aria-selected="false" data-src="../../../projetos/textura-fotogrametria/modelos/sma.gltf.json">SMA mixture</button>
+          <button role="tab" aria-selected="true" data-src="../../../projetos/textura-fotogrametria/modelos/cpr.glb">Porous concrete</button>
+          <button role="tab" aria-selected="false" data-src="../../../projetos/textura-fotogrametria/modelos/sma.glb">SMA mixture</button>
         </div>
         <model-viewer id="m3d" alt="3D model of the specimen surface, colored by height" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" camera-orbit="20deg 55deg 135%" field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
         <div class="m3d-escala"><span>valleys</span><i></i><span>peaks</span></div>
@@ -477,27 +477,7 @@
   {
     // ---------- visualizador 3D: troca de amostra ----------
     const mv=document.getElementById('m3d'), abas=[...document.querySelectorAll('.m3d-abas button')];
-    // o modelo tem os dados embutidos em data: URI, que a prévia bloqueia;
-    // por isso montamos um .glb em memória e passamos um blob: ao visualizador
-    const cache={};
-    const montar=async url=>{
-      if(cache[url]) return cache[url];
-      const g=await (await fetch(url)).json();
-      // junta todos os buffers num só (alinhado a 4 bytes) e corrige as referências
-      const partes=g.buffers.map(b=>Uint8Array.from(atob(b.uri.split(',')[1]),c=>c.charCodeAt(0)));
-      const ini=[];let tot=0;partes.forEach(q=>{ini.push(tot);tot+=q.length+(4-q.length%4)%4});
-      const bin=new Uint8Array(tot);partes.forEach((q,i)=>bin.set(q,ini[i]));
-      g.bufferViews.forEach(v=>{v.byteOffset=(v.byteOffset||0)+ini[v.buffer];v.buffer=0});
-      g.buffers=[{byteLength:tot}];
-      let js=new TextEncoder().encode(JSON.stringify(g));
-      const pad=n=>(4-n%4)%4, jl=js.length+pad(js.length), bl=bin.length+pad(bin.length);
-      const glb=new Uint8Array(12+8+jl+8+bl), v=new DataView(glb.buffer);
-      v.setUint32(0,0x46546C67,true);v.setUint32(4,2,true);v.setUint32(8,glb.length,true);
-      v.setUint32(12,jl,true);v.setUint32(16,0x4E4F534A,true);glb.fill(0x20,20,20+jl);glb.set(js,20);
-      const o=20+jl;v.setUint32(o,bl,true);v.setUint32(o+4,0x004E4942,true);glb.set(bin,o+8);
-      return cache[url]=URL.createObjectURL(new Blob([glb],{type:'model/gltf-binary'}));
-    };
-    const carregar=url=>montar(url).then(u=>mv.src=u).catch(e=>console.error('modelo 3D',e));
+    const carregar=url=>{mv.src=url};
     abas.forEach(a=>a.onclick=()=>{abas.forEach(b=>b.setAttribute('aria-selected',b===a));carregar(a.dataset.src)});
     carregar(abas[0].dataset.src);
   }
