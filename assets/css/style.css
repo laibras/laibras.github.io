@@ -119,6 +119,7 @@ a:hover { color: var(--destaque); }
   font-size: 12px; padding: 3px 9px; border-radius: 99px;
   border: 1px solid var(--linha); color: var(--suave);
 }
+.etiquetas span.guia { background: var(--destaque); border-color: var(--destaque); color: #fff; font-weight: 600; }   /* etiqueta "Guia"/"Guide" dos projetos-guia (ISO 25178, Tmrt) */
 .cartao.em-breve { opacity: .55; pointer-events: none; }
 
 /* ---------- Sobre ---------- */

@@ -43,7 +43,7 @@
       <div class="container estreito">
         <p class="rotulo">Clima urbano · ENVI-met</p>
         <h1>Conforto térmico de quem anda na rua</h1>
-        <p class="resumo">No <a href="../pavimento-refletivo/index.html">projeto anterior</a>, o pavimento refletivo esfriou a rua: a superfície ficou até 9,6 °C mais fria. Aqui a pergunta muda de lado: e quem anda nela? Usamos as mesmas simulações do ENVI-met, agora com o módulo BIO-met, para calcular o calor que quem anda na rua sente a 1,4 m do chão. Ao meio-dia, a rua fica mais fria e o pedestre, mais quente.</p>
+        <p class="resumo">No <a href="../pavimento-refletivo/index.html">projeto anterior</a>, o pavimento refletivo esfriou a rua: a superfície ficou até 9,6 °C mais fria. Aqui a pergunta muda de lado: e quem anda nela? Usamos as mesmas simulações do ENVI-met, agora com o módulo BIO-met, para calcular o calor que quem anda na rua sente a 1,4 m do chão. Ao meio-dia, a rua fica mais fria e quem está sobre o pavimento, ao sol, sente mais calor. A poucos metros dali, o efeito já é outro.</p>
         <dl class="ficha">
           <div><dt>Minha parte</dt><dd>Modelos dos bairros (QGIS e ENVI-met), simulações e análise em Python</dd></div>
           <div><dt>Ferramentas</dt><dd>QGIS, ENVI-met 5.7 (BIO-met), Python</dd></div>
@@ -52,7 +52,7 @@
           <div><dt>Orientação</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Profa. Dra. Verônica Castelo Branco</a></dd></div>
           <div><dt>Publicações</dt><dd><a href="#publicacao">RILEM 2026 e Building and Environment 2026</a></dd></div>
         </dl>
-        <p class="atualizado">Atualizado em <time datetime="2026-12-18">18 de dezembro de 2026</time></p>
+        <p class="atualizado">Atualizado em <time datetime="2026-12-21">21 de dezembro de 2026</time></p>
       </div>
     </section>
 
@@ -154,10 +154,12 @@
       <div class="numeros">
         <div><strong>+13 °C</strong><span>de temperatura radiante média sobre o pavimento ao meio-dia, nos dois bairros</span></div>
         <div><strong>+2,6 °C</strong><span>de UTCI nos pontos de maior aumento, ao meio-dia</span></div>
-        <div><strong>−0,8 °C</strong><span>no ar sobre as ruas, na mesma hora: o ar esfria enquanto o pedestre esquenta</span></div>
+        <div><strong>−0,8 °C</strong><span>no ar sobre as ruas, na mesma hora: o ar esfria enquanto quem está sobre o pavimento recebe mais radiação</span></div>
       </div>
 
-      <p>O aumento segue o sol: começa às 7h, chega ao máximo perto do meio-dia e cai para menos de 3 °C às 16h. O UTCI sobe bem menos que a Tmrt porque o ar, um pouco mais fresco, compensa parte da radiação extra. À noite, o sinal se inverte: o pavimento refletivo guardou menos calor, e o UTCI fica até 0,17 °C mais baixo. É um ganho pequeno perto da perda do dia<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>.</p>
+      <p>O aumento segue o sol: começa às 7h, chega ao máximo perto do meio-dia e cai para menos de 3 °C às 16h. O UTCI sobe bem menos que a Tmrt porque o ar, um pouco mais fresco, compensa parte da radiação extra. À noite, o sinal se inverte: o pavimento refletivo guardou menos calor, e o UTCI fica até 0,17 °C mais baixo. É um ganho pequeno perto do aumento do dia<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>.</p>
+
+      <p>O aumento também fica concentrado sobre o próprio pavimento. Na calçada, junto à rua, ele cai para 0,3 a 0,5 °C de UTCI ao meio-dia. A partir de uns 5 metros da borda, a radiação refletida quase não chega, o ar mais fresco chega, e o UTCI fica um pouco menor do que com asfalto comum. O <a href="../fisica-tmrt/index.html">guia da Tmrt</a> explica a física por trás disso, passo a passo.</p>
 
       <h2 id="regua">Qual régua usar?</h2>
       <p>As faixas do UTCI foram definidas e validadas em climas temperados, onde há frio, calor e tudo no meio. Em Fortaleza faz calor o ano inteiro, e quem mora aqui se acostuma. Na sua tese, Petalas mediu o clima e entrevistou pessoas em espaços abertos de Fortaleza, à sombra, e definiu uma faixa de conforto local: UTCI entre 27,4 e 31,1 °C. Acima de 35,5 °C, mais da metade das pessoas já se declara em desconforto pelo calor<sup class="ref"><a href="#ref-2">[2]</a></sup>. Compare as duas réguas no mesmo dia simulado.</p>
@@ -193,11 +195,11 @@
       <div class="container estreito texto">
         <p class="rotulo">A resposta</p>
         <h2 id="resposta">O que é bom para a infraestrutura é bom para quem usa?</h2>
-        <p>Não necessariamente. O pavimento refletivo deixa a superfície bem mais fria e diminui a energia que a rua absorve, o que ajuda o próprio pavimento e o ar. Mas, nas horas de sol forte, quem anda na rua recebe a radiação que o pavimento devolveu. Para quem caminha, o dia passa a ser mais quente, não mais fresco.</p>
-        <p>Isso não descarta a solução, mas muda onde usá-la: em ruas com sombra, como as mais fundas do Meireles, ou em áreas com pouco pedestre. Onde muita gente caminha ao sol, valem albedos mais baixos e, principalmente, árvores e sombra junto com o pavimento.</p>
+        <p>Pode ser, dependendo de onde é aplicado. O pavimento refletivo deixa a superfície bem mais fria e diminui a energia que a rua absorve, o que ajuda o próprio pavimento e o ar. Nas horas de sol forte, quem está sobre ele recebe parte da radiação refletida e sente mais calor. A poucos metros, na sombra ou à noite, esse efeito encolhe ou se inverte.</p>
+        <p>O conforto, então, não anula a solução: ajuda a escolher o lugar. Ela tende a funcionar bem em pistas com a calçada afastada, em ruas com sombra, como as mais fundas do Meireles, e em áreas com pouco pedestre. Onde muita gente caminha ao sol sobre o pavimento, valem albedos mais baixos e, principalmente, árvores e sombra junto com ele.</p>
         <div class="pv-destaque-num">
           <div><strong>−9,6 °C</strong><span>na superfície do pavimento</span></div>
-          <div><strong>+13 °C</strong><span>na temperatura radiante média de quem passa</span></div>
+          <div><strong>+13 °C</strong><span>na temperatura radiante média de quem está sobre ele, ao meio-dia</span></div>
         </div>
       </div>
     </section>

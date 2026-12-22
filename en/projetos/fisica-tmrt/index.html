@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The air cools, the ground cools, and people on the street feel hotter? · Roberto</title>
+  <meta name="description" content="The physics of mean radiant temperature (Tmrt), with the maths laid open: why a cooler pavement can make pedestrians hotter, and why that depends on where it is applied.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/fisica-tmrt/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/fisica-tmrt/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/fisica-tmrt/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The air cools, the ground cools, and people on the street feel hotter?">
+  <meta property="og:description" content="The physics of mean radiant temperature (Tmrt), with the maths laid open: why a cooler pavement can make pedestrians hotter, and why that depends on where it is applied.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/fisica-tmrt/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/fisica-tmrt/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/pavimento.css?v=7">
+  <link rel="stylesheet" href="../../../assets/css/tmrt.css?v=1">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/fisica-tmrt/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Guide · Mean radiant temperature</p>
+        <h1>The air cools, the ground cools, and people on the street feel hotter?</h1>
+        <p class="resumo">It sounds like a contradiction, but it is physics. Replacing asphalt with a reflective pavement lowers the temperature of the ground and of the air. Even so, people walking on it in strong sun receive more heat. The explanation lies in the mean radiant temperature, or Tmrt. And how big the effect is depends on where the person is, on shade and on the shape of the street.</p>
+        <dl class="ficha">
+          <div><dt>Data</dt><dd>Simulations from the <a href="../conforto-termico-pedestre/index.html">thermal comfort project</a></dd></div>
+          <div><dt>Tools</dt><dd>ENVI-met 5.7 (BIO-met), Python, JavaScript</dd></div>
+          <div><dt>Lead researcher</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dr. Larissa Ribas</a></dd></div>
+          <div><dt>Supervision</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Dr. Verônica Castelo Branco</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-21">December 21, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="tm-cx">
+          <h2 id="tres-temperaturas">Three temperatures, on the same street</h2>
+          <p>It is noon in Álvaro Weyne, a neighbourhood of Fortaleza, Brazil. Let us start with the most demanding case: someone standing on the pavement at an hour of strong sun. In the simulations, we replaced ordinary asphalt (which reflects 10% of the sun) with a reflective pavement (50%) and compared three temperatures on the same streets. Two go down. The third goes up by more than the others fell.</p>
+        </div>
+        <figure class="grafico largo">
+          <div class="tm-ter" id="tmTer"></div>
+          <p class="tm-chave"><span><i></i>ordinary asphalt</span><span class="r"><i></i>reflective pavement</span><span>scale from 30 to 80 °C</span></p>
+          <figcaption>Averages over all the streets of the neighbourhood at 12:00 on 19 November 2021<sup class="ref"><a href="#ref-5">[5]</a></sup>. The <a href="../conforto-termico-pedestre/index.html">project</a> shows +13 °C of Tmrt because that number is for the points with the largest increase.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="dois-caminhos">Heat reaches the body by two paths</h2>
+      <p>The first is the <strong>air</strong>, which touches the skin and exchanges heat with it. That is what a thermometer in the shade measures. The second is <strong>radiation</strong>, which crosses the air regardless of its temperature. It is what you feel when you step out of the shade: the air is the same, the heat is not.</p>
+      <p><strong>Tmrt</strong> sums up this second path in one number. Picture the person inside a room with all its walls at the same temperature. Tmrt is the temperature those walls would need for the body to absorb the same radiation it absorbs on the street. That is why it can go above 60 °C with the air at 37 °C: it is not the temperature of any object on the street, it is the sum of everything that radiates to the person.</p>
+
+      <h2 id="conta">The open calculation: five kinds of radiation</h2>
+      <p>Five components reach someone on the street. Three come from the sun: direct, scattered by the sky, and reflected by the ground and walls. Two are emitted heat: from the ground, and from the sky and façades. Change the hour and tap each component to see its role.</p>
+
+      <figure class="grafico largo" id="figConta">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="tmBairro" role="group" aria-label="Neighbourhood"><button type="button" data-b="alvaro">Álvaro Weyne</button><button type="button" data-b="meireles">Meireles</button></div>
+          <div class="lz-abas" id="tmPav" role="group" aria-label="Pavement in the drawing"><button type="button" data-m="asf">Drawing: asphalt</button><button type="button" data-m="ref">Drawing: reflective</button></div>
+        </div>
+        <div class="tm-grade">
+          <div>
+            <svg class="tm-cena" id="tmCena" viewBox="0 0 360 320" role="img" aria-label="Person on the street receiving the five components of radiation; the thickness of each arrow follows the weight of the component"></svg>
+            <div class="lz-hora"><button class="lz-play" id="tmPlay" type="button" aria-label="Animate the hours"></button><input type="range" id="tmHora" min="0" max="17" step="1" value="7" aria-label="Hour of the day"><b id="tmHoraTxt" style="min-width:52px;font-variant-numeric:tabular-nums"></b></div>
+          </div>
+          <div>
+            <div class="tm-pilha"><div class="cab"><span>Ordinary asphalt</span><span><small>Tmrt</small> <b id="tmTa"></b></span></div><div class="tm-barra" id="tmBa"></div></div>
+            <div class="tm-pilha"><div class="cab"><span>Reflective pavement</span><span><small>Tmrt</small> <b id="tmTr"></b></span></div><div class="tm-barra" id="tmBr"></div></div>
+            <table class="tm-lin" id="tmLin"></table>
+            <p class="tm-exp" id="tmExp" aria-live="polite"></p>
+          </div>
+        </div>
+        <figcaption>Values in W/m², already including the weight of each component in the equation below. Fluxes averaged over the streets, from the ENVI-met outputs; Tmrt is calculated here on the page. It stays within 1.6 °C of the BIO-met average at every hour, in both neighbourhoods. <span id="tmBio"></span></figcaption>
+      </figure>
+
+      <p>At noon, with the reflective pavement, the reflected sun weighs almost twice as much as the direct sun. It seems odd, but the sun is nearly overhead and hits little more than the head and shoulders. The ground lights up the whole body, from below and from the sides.</p>
+
+      <h2 id="equacao">The equation, piece by piece</h2>
+      <p>The bars above are the terms of this equation, the same basis used in weather forecasting models<sup class="ref"><a href="#ref-1">[1]</a></sup> and in ENVI-met<sup class="ref"><a href="#ref-4">[4]</a></sup>. The colours match the figure.</p>
+      <div class="tm-eq" role="img" aria-label="Tmrt is the fourth root of one over sigma times the sum of: half the radiation from the sky, half the radiation from the ground, and 0.70 over 0.97 times the sum of fp times the direct, half the diffuse and half the reflected; minus 273.15">
+        <span class="nq">T<sub>mrt</sub> = [ <sup>1</sup>/<sub>σ</sub> ( <span class="t" style="border-color:var(--t-ceu)">½ L<sub>sky</sub></span> + <span class="t" style="border-color:var(--t-chao)">½ L<sub>ground</sub></span></span>
+        <span class="nq">+ <sup>0.70</sup>/<sub>0.97</sub> ( <span class="t" style="border-color:var(--t-dir)">f<sub>p</sub> I</span> + <span class="t" style="border-color:var(--t-dif)">½ D</span> + <span class="t" style="border-color:var(--t-ref)">½ R</span> ) ) ]<sup>¼</sup></span> <span class="nq">− 273.15</span>
+      </div>
+      <div class="tm-ideias">
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><path d="M85 46a45 45 0 0 1 90 0z" fill="#a3b4be"/><path d="M85 46a45 45 0 0 0 90 0z" fill="#36424a"/><g fill="#fff"><circle cx="130" cy="26" r="6"/><path d="M122 35h16l2 19h-4l-2 20h-8l-2-20h-4z"/></g><text x="190" y="32" font-size="14" fill="#5c6468">½ sky</text><text x="190" y="70" font-size="14" fill="#5c6468">½ ground</text></svg>
+          <h3>½: half of it is ground</h3><p>In an open place, half of what surrounds the person is above the horizon and half is below. The ground takes up 50% of the body's field of view. That is why changing it changes the result so much.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><g stroke="#eab02c" stroke-width="3"><path d="M58 4v14M70 4v14M82 4v14"/><path d="M168 38l22 8M165 50l22 8M162 62l22 8"/></g><g fill="#36424a"><circle cx="70" cy="30" r="7"/><path d="M61 40h18l2 22h-4l-2 26H65l-2-26h-4z"/><circle cx="205" cy="30" r="7"/><path d="M196 40h18l2 22h-4l-2 26h-10l-2-26h-4z"/></g><text x="92" y="24" font-size="14" fill="#5c6468">12:00: 0.13</text><text x="104" y="86" font-size="14" fill="#5c6468">7:00: 0.28</text></svg>
+          <h3>f<sub>p</sub>: the body as seen by the sun</h3><p>It is the fraction of the body that direct sun reaches. At 7:00 it comes from the side and covers 0.28. At noon it comes from above and covers only 0.13. The sun gets stronger, but the target gets smaller.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><rect x="20" y="16" width="200" height="22" rx="3" fill="#eef0ec"/><rect x="20" y="16" width="140" height="22" rx="3" fill="#eab02c"/><rect x="20" y="54" width="200" height="22" rx="3" fill="#eef0ec"/><rect x="20" y="54" width="194" height="22" rx="3" fill="#36424a"/><text x="28" y="32" font-size="13" fill="#1d2326">sun: 70%</text><text x="28" y="70" font-size="13" fill="#fff">heat: 97%</text></svg>
+          <h3>0.70 and 0.97: what the person absorbs</h3><p>Skin and clothing absorb about 70% of solar radiation and 97% of the heat emitted by the surroundings. One W/m² of sun weighs a little less, but there are many more of them.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><path d="M20 82H240M20 82V8" stroke="#c9d0d4" fill="none"/><path id="curvaT4" fill="none" stroke="#36424a" stroke-width="3"/><text x="150" y="78" font-size="12" fill="#5c6468">0 °C → 80 °C</text><text x="28" y="20" font-size="12" fill="#5c6468">emitted heat</text></svg>
+          <h3>σ and ¼: from radiation to temperature</h3><p>Every body emits according to the fourth power of its absolute temperature (in kelvin). Near 50 °C, cooling the ground by 1 °C removes only about 7 W/m² of what it emits. Reflected sun is counted in the hundreds.</p>
+        </div>
+      </div>
+
+      <h2 id="para-onde-foi">Where the energy went</h2>
+      <p>At noon, the reflective pavement stopped absorbing 385 W/m² of sun. That is the strength of the solution: less energy to heat the air, the soil and the pavement itself. The sun it did not absorb goes back up. Part of it heads for the sky, part hits the façades, and part meets anyone in the way.</p>
+      <figure class="grafico largo">
+        <div class="tm-cam" id="tmCam"></div>
+        <figcaption>Difference between the two pavements (reflective minus asphalt), averaged over the streets of Álvaro Weyne at 12:00. ENVI-met outputs. The three parts add up to 372; the other 13 W/m² do not appear in these three fluxes.</figcaption>
+      </figure>
+      <p>This is where the contradiction dissolves. Most of the gain goes to the <strong>air</strong> and the <strong>soil</strong>: that is why the street cools. Tmrt does not see that part. It sees the 47 W/m² less of radiated heat and the fraction of the 385 that reaches the person. That fraction is large for someone standing on the pavement and drops quickly for someone beside it.</p>
+
+      <h2 id="empate">How much would the ground have to cool to break even?</h2>
+      <p>You can test it. Change the reflection (the albedo) and the ground temperature, and see which of the two effects wins for someone standing on the pavement in the sun, always compared with ordinary asphalt.</p>
+      <figure class="grafico largo">
+        <div class="tm-bts" id="tmBts"><button type="button" data-k="sim">What the simulation found</button><button type="button" data-k="emp">Find the break-even</button><button type="button" data-k="asf">Back to asphalt</button></div>
+        <div class="tm-sl">
+          <label>Pavement albedo<b id="tmAlbT"></b><input type="range" id="tmAlb" min="0.1" max="0.5" step="0.01"></label>
+          <label>Ground temperature<b id="tmTsT"></b><input type="range" id="tmTs" min="0" max="60" step="0.1"></label>
+        </div>
+        <div class="tm-duelo">
+          <div><p><span>Extra reflected sun on the body</span><b id="tmD1t"></b></p><div class="f"><i id="tmD1" style="background:var(--t-ref)"></i></div></div>
+          <div><p><span id="tmD2n"></span><b id="tmD2t"></b></p><div class="f"><i id="tmD2"></i></div></div>
+        </div>
+        <p class="tm-ver" id="tmVer" aria-live="polite"></p>
+        <figcaption>Álvaro Weyne, 12:00, with the sun and sky of the simulation. Between albedos 0.1 and 0.5, the two simulated, reflected radiation was interpolated linearly. Pavement emissivity: 0.9. This simplified calculation gives a slightly larger increase than BIO-met (+10.7 °C); with the BIO-met value, the break-even would be near 7 °C.</figcaption>
+      </figure>
+      <p>To break even through temperature alone, with albedo 0.5, the ground would have to be <strong>near 2 °C, at noon, in Fortaleza</strong>. Each extra 0.1 of albedo calls for ground at least 10 °C cooler to compensate. In the simulation, it cooled by less than 2 °C for each 0.1. In other words, for someone standing on the pavement, the answer is not to cool the ground further. It is to change the geometry: move the person away or take away the sun.</p>
+
+      <h2 id="ar">And the cooler air, does it not help?</h2>
+      <p>It does, but only a little. With the wind in the simulation, air that is 0.8 °C cooler takes about 15 W/m² off the body. The extra radiation brings more than 90.</p>
+      <figure class="grafico">
+        <div class="tm-duelo" style="margin-top:0">
+          <div><p><span>Extra radiation absorbed</span><b>+94 W/m²</b></p><div class="f"><i style="width:94%;background:var(--t-ref)"></i></div></div>
+          <div><p><span>Relief from cooler air</span><b>−15 W/m²</b></p><div class="f"><i style="width:15%;background:var(--t-frio)"></i></div></div>
+        </div>
+        <figcaption>Order of magnitude, per m² of body surface. Radiation: from the BIO-met Tmrt. Air: convection coefficient from ISO 7730<sup class="ref"><a href="#ref-2">[2]</a></sup>, 12.1·√v, with v = 2.1 m/s, a wind above the range the standard was designed for.</figcaption>
+      </figure>
+      <p>UTCI, the index that combines air, radiation, wind and humidity, does the full balance and confirms it: it rises by 1.9 °C. Much less than the 10.7 °C of Tmrt, because the body also loses heat to the wind and through sweat. But it rises.</p>
+
+      <h2 id="onde">It depends on where the person is</h2>
+      <p>The reflected sun does not all go to the person. It spreads in every direction, and what counts is how much of the ground they see is reflective pavement. In the middle of the street, almost all of it. On the sidewalk, only a slice. Move the person away from the roadway and follow UTCI, which adds up the radiation and the cooler air.</p>
+      <figure class="grafico largo" id="figOnde">
+        <div class="pv-abas-linha"><div class="lz-abas" id="onB" role="group" aria-label="Neighbourhood"><button type="button" data-b="alvaro">Álvaro Weyne</button><button type="button" data-b="meireles">Meireles</button></div>
+          <div class="lz-abas" id="onH" role="group" aria-label="Hour"><button type="button" data-h="7">12:00</button><button type="button" data-h="4">9:00</button><button type="button" data-h="10">15:00</button></div></div>
+        <svg id="onCena" viewBox="0 0 480 120" role="img" aria-label="Cross-section of the street: the orange area is the part of the reflective pavement the person sees" style="width:100%;height:auto;display:block"></svg>
+        <label class="on-sl"><span>Where the person is: <b id="onNome"></b></span><input type="range" id="onP" min="0" max="5" step="1" value="0"></label>
+        <div class="on-num"><div><strong id="onV"></strong><span>of the ground they see is reflective pavement</span></div><div><strong id="onT"></strong><span>of Tmrt, compared with ordinary asphalt</span></div><div><strong id="onU"></strong><span>of UTCI, the heat the body feels</span></div></div>
+        <div class="on-bars" id="onBars"></div>
+        <figcaption>Tmrt and UTCI: averages from the simulations, by distance to the reflective pavement, in 3 m cells. Distances are approximate. The fraction of the ground is pure geometry, for a straight street 12 m wide and eyes at 1.4 m. Off the street, the ground is the same in both scenarios.</figcaption>
+      </figure>
+      <p>At noon, someone standing on the pavement gets 1.6 to 2 °C more UTCI. In the first strip beyond it, the increase already drops to 0.3 to 0.5 °C. <strong>From about 5 metres beyond the edge, the sign flips:</strong> very little reflected radiation arrives, the cooler air does, and the person feels slightly less heat. <span id="onArea"></span> It is a small relief, tenths of a degree, but it covers a large area of the neighbourhood.</p>
+
+      <h2 id="sombra">Take away the sun and the effect shrinks</h2>
+      <p>If the explanation is right, without sun to reflect the problem should ease. That is what happens where the ground is in the shade.</p>
+      <figure class="grafico largo">
+        <div class="pv-abas-linha"><div class="lz-abas" id="tmSB" role="group" aria-label="Neighbourhood"><button type="button" data-b="meireles">Meireles</button><button type="button" data-b="alvaro">Álvaro Weyne</button></div></div>
+        <div class="tm-ss" id="tmSS"></div>
+        <figcaption>Street averages at 12:00. "Shade" means the 3 m cells where the ground is shaded: <span id="tmSN"></span></figcaption>
+      </figure>
+      <p>In the shade, in Meireles, the reflective pavement adds only 0.2 °C of UTCI. In Álvaro Weyne, the noon shadows are narrow, the sun still reaches the body and the light ground nearby, and the increase is larger: 0.9 °C. Building height and street direction also count, because they decide where there is sun to reflect. In both neighbourhoods, ordinary asphalt in the shade is more comfortable than any pavement in the sun.</p>
+      <p>At night, the sign flips. Without sun, only emitted heat is left, and the cooler ground wins: at 20:00, in Álvaro Weyne, Tmrt is 0.2 °C lower. The physics is the same; what changed is the dominant component.</p>
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">The answer</p>
+        <h2 id="resposta">So, do people feel hotter?</h2>
+        <p>It depends on where. Someone standing on the pavement, in strong sun, does. A few metres away, in the shade or at night, the effect shrinks or reverses, and the cooler air starts to count in its favour.</p>
+        <p>This does not make reflective pavement a bad solution. It delivers what it promises: it cools the surface and the air. What Tmrt adds is a criterion for choosing the place.</p>
+        <div class="on-lug">
+          <div><h3>Where it tends to work well</h3><ul><li>roadways with the sidewalk set back</li><li>streets with trees or building shade in the hours of strong sun</li><li>large areas with few people on foot</li></ul></div>
+          <div><h3>Where it calls for care</h3><ul><li>pedestrian streets and squares without shade</li><li>crossings and bus stops in the sun</li><li>places where people stand on the pavement at noon</li></ul></div>
+        </div>
+        <p style="margin-top:22px">In the latter, an intermediate albedo and shade help bring the two benefits together. The useful question is not only "how much did the street cool?", but "who is on it, where and at what time?".</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="campo">Has anyone measured this on a real street?</h2>
+      <p>Yes. In Los Angeles, in July 2019, Middel and colleagues measured radiation from six directions over streets with a reflective coating<sup class="ref"><a href="#ref-3">[3]</a></sup>. The same three temperatures moved the same way.</p>
+      <div class="numeros">
+        <div><strong>−6 °C</strong><span>on the surface, at most, at midday</span></div>
+        <div><strong>−0.5 °C</strong><span>in the air, at most, in the afternoon</span></div>
+        <div><strong>+4 °C</strong><span>in mean radiant temperature, at midday</span></div>
+      </div>
+      <p>The increase was smaller than ours, and albedo helps explain it: the coatings there had 0.18 and 0.25, against 0.5 in the simulations. On the sidewalk, 1 m from the street, the extra reflected sun in the early evening was between 20 and 30 W/m², against up to 168 W/m² over the pavement at midday. The authors conclude that the effect of these coatings depends heavily on context: climate, building shape, visible sky and sidewalk setback.</p>
+
+      <div class="limitacoes">
+        <p><strong>What this calculation simplifies.</strong> It uses street averages, splits the surroundings into two equal halves and assumes the ground scatters radiation evenly. Field measurements usually use six directions, with a weight of 0.06 for up and down and 0.22 for each side<sup class="ref"><a href="#ref-3">[3]</a></sup>. On open, uniform ground it comes to the same: each side sees half ground, and 0.06 + 4 × 0.22 × ½ = 0.50.</p>
+        <p style="margin-bottom:0"><strong>The simulated Tmrt was not calibrated against measurements.</strong> In a comparison with field data, ENVI-met underestimated Tmrt by about 6 °C on average<sup class="ref"><a href="#ref-4">[4]</a></sup>. The differences between the two pavements are more reliable than the absolute values.</p>
+      </div>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">DI NAPOLI, C.; HOGAN, R. J.; PAPPENBERGER, F. Mean radiant temperature from global-scale numerical weather prediction models. <i>International Journal of Biometeorology</i>, v. 64, n. 7, pp. 1233–1245, 2020. Equations 14 and 15. <a href="https://doi.org/10.1007/s00484-020-01900-5" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-2">ISO 7730. <i>Ergonomics of the thermal environment: analytical determination and interpretation of thermal comfort using calculation of the PMV and PPD indices and local thermal comfort criteria</i>.</li>
+          <li id="ref-3">MIDDEL, A.; TURNER, V. K.; SCHNEIDER, F. A.; ZHANG, Y.; STILLER, M. Solar reflective pavements: a policy panacea to heat mitigation? <i>Environmental Research Letters</i>, v. 15, n. 6, 064016, 2020. <a href="https://doi.org/10.1088/1748-9326/ab87d4" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-4">GÁL, C. V.; NICE, K. A. Mean radiant temperature modeling outdoors: a comparison of three approaches. <i>100th American Meteorological Society Annual Meeting</i>, 2020. <a href="https://ams.confex.com/ams/2020Annual/webprogram/Manuscript/Paper370981/AMS2020_Gal.pdf" target="_blank" rel="noopener">pdf</a></li>
+          <li id="ref-5">RIBAS, L. V. S.; SANTOS, J. R. P.; CASTELO BRANCO, V. T. F. Evaluating the microclimatic and thermal comfort impact of high-reflective pavements across different urban canyon settings in a tropical city. <i>Building and Environment</i>, v. 305, 115255, 2026. Source of the simulations. <a href="https://doi.org/10.1016/j.buildenv.2026.115255" target="_blank" rel="noopener">doi</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../projetos/fisica-tmrt/tmrt.js?v=1"></script>
+</body>
+</html>

@@ -43,7 +43,7 @@
       <div class="container estreito">
         <p class="rotulo">Urban climate · ENVI-met</p>
         <h1>Thermal comfort for people on the street</h1>
-        <p class="resumo">In the <a href="../pavimento-refletivo/index.html">previous project</a>, the reflective pavement cooled the street: its surface got up to 9.6 °C cooler. Here the question switches sides: what about the people walking on it? We used the same ENVI-met simulations, now with the BIO-met module, to calculate the heat people in the street feel 1.4 m above the ground. At noon, the street gets cooler and the pedestrian gets hotter.</p>
+        <p class="resumo">In the <a href="../pavimento-refletivo/index.html">previous project</a>, the reflective pavement cooled the street: its surface got up to 9.6 °C cooler. Here the question switches sides: what about the people walking on it? We used the same ENVI-met simulations, now with the BIO-met module, to calculate the heat people in the street feel 1.4 m above the ground. At noon, the street gets cooler, and people standing on the pavement in the sun feel hotter. A few metres away, the effect is already different.</p>
         <dl class="ficha">
           <div><dt>My part</dt><dd>Neighbourhood models (QGIS and ENVI-met), simulations and analysis in Python</dd></div>
           <div><dt>Tools</dt><dd>QGIS, ENVI-met 5.7 (BIO-met), Python</dd></div>
@@ -52,7 +52,7 @@
           <div><dt>Supervision</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Dr. Verônica Castelo Branco</a></dd></div>
           <div><dt>Publications</dt><dd><a href="#publicacao">RILEM 2026 and Building and Environment 2026</a></dd></div>
         </dl>
-        <p class="atualizado">Updated on <time datetime="2026-12-18">December 18, 2026</time></p>
+        <p class="atualizado">Updated on <time datetime="2026-12-21">December 21, 2026</time></p>
       </div>
     </section>
 
@@ -154,10 +154,12 @@
       <div class="numeros">
         <div><strong>+13 °C</strong><span>of mean radiant temperature over the pavement at noon, in both neighbourhoods</span></div>
         <div><strong>+2.6 °C</strong><span>of UTCI at the points with the largest increase, at noon</span></div>
-        <div><strong>−0.8 °C</strong><span>in the air over the streets at the same hour: the air cools while the pedestrian heats up</span></div>
+        <div><strong>−0.8 °C</strong><span>in the air over the streets at the same hour: the air cools while people on the pavement receive more radiation</span></div>
       </div>
 
-      <p>The increase follows the sun: it starts at 7 am, peaks around noon and drops below 3 °C by 4 pm. UTCI rises much less than Tmrt because the slightly cooler air offsets part of the extra radiation. At night, the sign flips: the reflective pavement stored less heat, and UTCI is up to 0.17 °C lower. It is a small gain compared with the daytime loss<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>.</p>
+      <p>The increase follows the sun: it starts at 7 am, peaks around noon and drops below 3 °C by 4 pm. UTCI rises much less than Tmrt because the slightly cooler air offsets part of the extra radiation. At night, the sign flips: the reflective pavement stored less heat, and UTCI is up to 0.17 °C lower. It is a small gain compared with the daytime increase<sup class="ref"><a href="#publicacao">RILEM 2026</a></sup>.</p>
+
+      <p>The increase is also concentrated over the pavement itself. On the sidewalk, right next to the street, it drops to 0.3 to 0.5 °C of UTCI at noon. From about 5 metres beyond the edge, very little reflected radiation arrives, the cooler air does, and UTCI is slightly lower than with ordinary asphalt. The <a href="../fisica-tmrt/index.html">Tmrt guide</a> explains the physics behind it, step by step.</p>
 
       <h2 id="regua">Which scale to use?</h2>
       <p>The UTCI categories were defined and validated in temperate climates, where there is cold, heat and everything in between. Fortaleza is hot all year round, and the people who live there get used to it. In her doctoral thesis, Petalas measured the climate and interviewed people in open spaces in Fortaleza, in the shade, and defined a local comfort range: UTCI between 27.4 and 31.1 °C. Above 35.5 °C, more than half of the people already report heat discomfort<sup class="ref"><a href="#ref-2">[2]</a></sup>. Compare the two scales on the same simulated day.</p>
@@ -193,11 +195,11 @@
       <div class="container estreito texto">
         <p class="rotulo">The answer</p>
         <h2 id="resposta">Is what is good for the infrastructure good for its users?</h2>
-        <p>Not necessarily. The reflective pavement makes the surface much cooler and reduces the energy the street absorbs, which helps the pavement itself and the air. But in hours of strong sun, people in the street receive the radiation the pavement sent back. For people walking, the day gets hotter, not cooler.</p>
-        <p>This does not rule out the solution, but it changes where to use it: on shaded streets, like the deepest ones in Meireles, or in areas with few pedestrians. Where many people walk in the sun, lower albedos and, above all, trees and shade alongside the pavement are the better choice.</p>
+        <p>It can be, depending on where it is applied. The reflective pavement makes the surface much cooler and reduces the energy the street absorbs, which helps the pavement itself and the air. In hours of strong sun, people standing on it receive part of the reflected radiation and feel hotter. A few metres away, in the shade or at night, this effect shrinks or reverses.</p>
+        <p>So comfort does not cancel out the solution: it helps choose the place. It tends to work well on roadways with the sidewalk set back, on shaded streets, like the deepest ones in Meireles, and in areas with few pedestrians. Where many people walk on the pavement in the sun, lower albedos and, above all, trees and shade alongside it are the better choice.</p>
         <div class="pv-destaque-num">
           <div><strong>−9.6 °C</strong><span>on the pavement surface</span></div>
-          <div><strong>+13 °C</strong><span>in the mean radiant temperature of passers-by</span></div>
+          <div><strong>+13 °C</strong><span>in the mean radiant temperature of people standing on it, at noon</span></div>
         </div>
       </div>
     </section>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O ar esfria, o chão esfria, e quem anda na rua sente mais calor? · Roberto</title>
+  <meta name="description" content="A física da temperatura radiante média (Tmrt), explicada com a conta aberta: por que um pavimento mais frio pode deixar o pedestre mais quente, e por que isso depende de onde ele é aplicado.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/fisica-tmrt/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/fisica-tmrt/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/fisica-tmrt/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="O ar esfria, o chão esfria, e quem anda na rua sente mais calor?">
+  <meta property="og:description" content="A física da temperatura radiante média (Tmrt), explicada com a conta aberta: por que um pavimento mais frio pode deixar o pedestre mais quente, e por que isso depende de onde ele é aplicado.">
+  <meta property="og:url" content="https://laibras.github.io/projetos/fisica-tmrt/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/fisica-tmrt/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/pavimento.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/tmrt.css?v=1">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projetos</a>
+        <a href="../../galeria/index.html">Galeria</a>
+        <a href="../../index.html#sobre">Sobre</a>
+        <a class="idioma" href="../../en/projetos/fisica-tmrt/index.html" hreflang="en" lang="en" title="Read in English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Guia · Temperatura radiante média</p>
+        <h1>O ar esfria, o chão esfria, e quem anda na rua sente mais calor?</h1>
+        <p class="resumo">Parece contradição, mas é física. Trocar o asfalto por um pavimento refletivo baixa a temperatura do chão e a do ar. Mesmo assim, quem anda sobre ele ao sol forte recebe mais calor. A explicação está na temperatura radiante média, a Tmrt. E o tamanho do efeito depende de onde a pessoa está, da sombra e da forma da rua.</p>
+        <dl class="ficha">
+          <div><dt>Dados</dt><dd>Simulações do <a href="../conforto-termico-pedestre/index.html">projeto de conforto térmico</a></dd></div>
+          <div><dt>Ferramentas</dt><dd>ENVI-met 5.7 (BIO-met), Python, JavaScript</dd></div>
+          <div><dt>Pesquisa principal</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dra. Larissa Ribas</a></dd></div>
+          <div><dt>Orientação</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Profa. Dra. Verônica Castelo Branco</a></dd></div>
+        </dl>
+        <p class="atualizado">Atualizado em <time datetime="2026-12-21">21 de dezembro de 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="tm-cx">
+          <h2 id="tres-temperaturas">Três temperaturas, na mesma rua</h2>
+          <p>É meio-dia no Álvaro Weyne, em Fortaleza. Vamos começar pelo caso mais exigente: quem está sobre o pavimento, numa hora de sol forte. Nas simulações, trocamos o asfalto comum (que reflete 10% do sol) por um pavimento refletivo (50%) e comparamos três temperaturas nas mesmas ruas. Duas caem. A terceira sobe mais do que as outras caíram.</p>
+        </div>
+        <figure class="grafico largo">
+          <div class="tm-ter" id="tmTer"></div>
+          <p class="tm-chave"><span><i></i>asfalto comum</span><span class="r"><i></i>pavimento refletivo</span><span>escala de 30 a 80 °C</span></p>
+          <figcaption>Médias sobre todas as ruas do bairro às 12h de 19/11/2021<sup class="ref"><a href="#ref-5">[5]</a></sup>. No <a href="../conforto-termico-pedestre/index.html">projeto</a> aparece +13 °C de Tmrt porque lá o número é o dos pontos de maior aumento.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="dois-caminhos">O calor chega ao corpo por dois caminhos</h2>
+      <p>O primeiro é o <strong>ar</strong>, que encosta na pele e troca calor com ela. É isso que o termômetro à sombra mede. O segundo é a <strong>radiação</strong>, que atravessa o ar sem depender da temperatura dele. É o que se sente ao sair da sombra: o ar é o mesmo, o calor não.</p>
+      <p>A <strong>Tmrt</strong> resume esse segundo caminho num número. Imagine a pessoa dentro de uma sala com todas as paredes na mesma temperatura. A Tmrt é a temperatura que essas paredes precisariam ter para o corpo absorver a mesma radiação que absorve na rua. Por isso ela pode passar de 60 °C com o ar a 37 °C: não é a temperatura de nenhum objeto da rua, é a soma de tudo que irradia para a pessoa.</p>
+
+      <h2 id="conta">A conta aberta: cinco radiações</h2>
+      <p>Cinco parcelas chegam a quem está na rua. Três vêm do sol: a direta, a espalhada pelo céu e a refletida pelo chão e pelas paredes. Duas são calor emitido: o do chão e o do céu com as fachadas. Mude a hora e toque em cada parcela para ver o papel dela.</p>
+
+      <figure class="grafico largo" id="figConta">
+        <div class="pv-abas-linha">
+          <div class="lz-abas" id="tmBairro" role="group" aria-label="Bairro"><button type="button" data-b="alvaro">Álvaro Weyne</button><button type="button" data-b="meireles">Meireles</button></div>
+          <div class="lz-abas" id="tmPav" role="group" aria-label="Pavimento no desenho"><button type="button" data-m="asf">Desenho: asfalto</button><button type="button" data-m="ref">Desenho: refletivo</button></div>
+        </div>
+        <div class="tm-grade">
+          <div>
+            <svg class="tm-cena" id="tmCena" viewBox="0 0 360 320" role="img" aria-label="Pessoa na rua recebendo as cinco parcelas de radiação; a espessura de cada seta acompanha o peso da parcela"></svg>
+            <div class="lz-hora"><button class="lz-play" id="tmPlay" type="button" aria-label="Animar as horas"></button><input type="range" id="tmHora" min="0" max="17" step="1" value="7" aria-label="Hora do dia"><b id="tmHoraTxt" style="min-width:52px;font-variant-numeric:tabular-nums"></b></div>
+          </div>
+          <div>
+            <div class="tm-pilha"><div class="cab"><span>Asfalto comum</span><span><small>Tmrt</small> <b id="tmTa"></b></span></div><div class="tm-barra" id="tmBa"></div></div>
+            <div class="tm-pilha"><div class="cab"><span>Pavimento refletivo</span><span><small>Tmrt</small> <b id="tmTr"></b></span></div><div class="tm-barra" id="tmBr"></div></div>
+            <table class="tm-lin" id="tmLin"></table>
+            <p class="tm-exp" id="tmExp" aria-live="polite"></p>
+          </div>
+        </div>
+        <figcaption>Valores em W/m², já com o peso de cada parcela na equação abaixo. Fluxos médios sobre as ruas, das saídas do ENVI-met; a Tmrt é calculada aqui na página. Ela fica a menos de 1,6 °C da média do BIO-met em todas as horas, nos dois bairros. <span id="tmBio"></span></figcaption>
+      </figure>
+
+      <p>Ao meio-dia, com pavimento refletivo, o sol refletido pesa quase o dobro do sol direto. Parece estranho, mas o sol está quase a pino e acerta pouco mais que a cabeça e os ombros. O chão ilumina o corpo inteiro, por baixo e pelos lados.</p>
+
+      <h2 id="equacao">A equação, peça por peça</h2>
+      <p>As barras acima são os termos desta equação, a mesma base usada em modelos de previsão do tempo<sup class="ref"><a href="#ref-1">[1]</a></sup> e no ENVI-met<sup class="ref"><a href="#ref-4">[4]</a></sup>. As cores são as mesmas da figura.</p>
+      <div class="tm-eq" role="img" aria-label="Tmrt é a raiz quarta de um sobre sigma vezes a soma de: meia radiação do céu, meia radiação do chão, e 0,70 sobre 0,97 vezes a soma de fp vezes a direta, meia difusa e meia refletida; menos 273,15">
+        <span class="nq">T<sub>mrt</sub> = [ <sup>1</sup>/<sub>σ</sub> ( <span class="t" style="border-color:var(--t-ceu)">½ L<sub>céu</sub></span> + <span class="t" style="border-color:var(--t-chao)">½ L<sub>chão</sub></span></span>
+        <span class="nq">+ <sup>0,70</sup>/<sub>0,97</sub> ( <span class="t" style="border-color:var(--t-dir)">f<sub>p</sub> I</span> + <span class="t" style="border-color:var(--t-dif)">½ D</span> + <span class="t" style="border-color:var(--t-ref)">½ R</span> ) ) ]<sup>¼</sup></span> <span class="nq">− 273,15</span>
+      </div>
+      <div class="tm-ideias">
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><path d="M85 46a45 45 0 0 1 90 0z" fill="#a3b4be"/><path d="M85 46a45 45 0 0 0 90 0z" fill="#36424a"/><g fill="#fff"><circle cx="130" cy="26" r="6"/><path d="M122 35h16l2 19h-4l-2 20h-8l-2-20h-4z"/></g><text x="190" y="32" font-size="14" fill="#5c6468">½ céu</text><text x="190" y="70" font-size="14" fill="#5c6468">½ chão</text></svg>
+          <h3>½: metade é chão</h3><p>Num lugar aberto, metade do que envolve a pessoa está acima do horizonte e metade abaixo. O chão entra com 50% do campo de visão do corpo. Por isso mexer nele muda tanto a conta.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><g stroke="#eab02c" stroke-width="3"><path d="M58 4v14M70 4v14M82 4v14"/><path d="M168 38l22 8M165 50l22 8M162 62l22 8"/></g><g fill="#36424a"><circle cx="70" cy="30" r="7"/><path d="M61 40h18l2 22h-4l-2 26H65l-2-26h-4z"/><circle cx="205" cy="30" r="7"/><path d="M196 40h18l2 22h-4l-2 26h-10l-2-26h-4z"/></g><text x="92" y="24" font-size="14" fill="#5c6468">12h: 0,13</text><text x="112" y="86" font-size="14" fill="#5c6468">7h: 0,28</text></svg>
+          <h3>f<sub>p</sub>: o corpo visto pelo sol</h3><p>É a fração do corpo que o sol direto alcança. Às 7h ele vem de lado e pega 0,28. Ao meio-dia vem de cima e pega só 0,13. O sol fica mais forte, mas o alvo fica menor.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><rect x="20" y="16" width="200" height="22" rx="3" fill="#eef0ec"/><rect x="20" y="16" width="140" height="22" rx="3" fill="#eab02c"/><rect x="20" y="54" width="200" height="22" rx="3" fill="#eef0ec"/><rect x="20" y="54" width="194" height="22" rx="3" fill="#36424a"/><text x="28" y="32" font-size="13" fill="#1d2326">sol: 70%</text><text x="28" y="70" font-size="13" fill="#fff">calor: 97%</text></svg>
+          <h3>0,70 e 0,97: o que a pessoa absorve</h3><p>Pele e roupa absorvem cerca de 70% da radiação solar e 97% do calor emitido pelas coisas ao redor. Um W/m² de sol pesa um pouco menos, mas são muitos a mais.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 92" aria-hidden="true"><path d="M20 82H240M20 82V8" stroke="#c9d0d4" fill="none"/><path id="curvaT4" fill="none" stroke="#36424a" stroke-width="3"/><text x="150" y="78" font-size="12" fill="#5c6468">0 °C → 80 °C</text><text x="28" y="20" font-size="12" fill="#5c6468">calor emitido</text></svg>
+          <h3>σ e ¼: de radiação para temperatura</h3><p>Todo corpo emite conforme a quarta potência da temperatura absoluta (em kelvin). Perto de 50 °C, esfriar o chão em 1 °C tira só uns 7 W/m² do que ele emite. O sol refletido se conta às centenas.</p>
+        </div>
+      </div>
+
+      <h2 id="para-onde-foi">Para onde foi a energia</h2>
+      <p>Ao meio-dia, o pavimento refletivo deixou de absorver 385 W/m² de sol. É essa a força da solução: menos energia para aquecer o ar, o solo e o próprio pavimento. O sol que ele não absorveu volta para cima. Uma parte segue para o céu, outra bate nas fachadas, e outra encontra quem estiver no caminho.</p>
+      <figure class="grafico largo">
+        <div class="tm-cam" id="tmCam"></div>
+        <figcaption>Diferença entre os dois pavimentos (refletivo menos asfalto), média sobre as ruas do Álvaro Weyne às 12h. Saídas do ENVI-met. As três partes somam 372; os outros 13 W/m² não aparecem nesses três fluxos.</figcaption>
+      </figure>
+      <p>É aqui que a contradição se desfaz. A maior parte do ganho vai para o <strong>ar</strong> e para o <strong>solo</strong>: é por isso que a rua esfria. A Tmrt não enxerga essa parte. Ela enxerga os 47 W/m² a menos de calor irradiado e a fração dos 385 que chega à pessoa. Essa fração é grande para quem está em cima do pavimento e cai rápido para quem está ao lado.</p>
+
+      <h2 id="empate">Quanto o chão teria que esfriar para empatar?</h2>
+      <p>Dá para testar. Mexa na reflexão (o albedo) e na temperatura do chão, e veja qual dos dois efeitos vence para quem está sobre o pavimento, ao sol, sempre em comparação com o asfalto comum.</p>
+      <figure class="grafico largo">
+        <div class="tm-bts" id="tmBts"><button type="button" data-k="sim">O que a simulação encontrou</button><button type="button" data-k="emp">Achar o empate</button><button type="button" data-k="asf">Voltar ao asfalto</button></div>
+        <div class="tm-sl">
+          <label>Albedo do pavimento<b id="tmAlbT"></b><input type="range" id="tmAlb" min="0.1" max="0.5" step="0.01"></label>
+          <label>Temperatura do chão<b id="tmTsT"></b><input type="range" id="tmTs" min="0" max="60" step="0.1"></label>
+        </div>
+        <div class="tm-duelo">
+          <div><p><span>Sol refletido a mais no corpo</span><b id="tmD1t"></b></p><div class="f"><i id="tmD1" style="background:var(--t-ref)"></i></div></div>
+          <div><p><span id="tmD2n"></span><b id="tmD2t"></b></p><div class="f"><i id="tmD2"></i></div></div>
+        </div>
+        <p class="tm-ver" id="tmVer" aria-live="polite"></p>
+        <figcaption>Álvaro Weyne, 12h, com o sol e o céu da simulação. Entre os albedos 0,1 e 0,5, os dois simulados, a radiação refletida foi interpolada em linha reta. Emissividade do pavimento: 0,9. Esta conta simplificada dá um aumento um pouco maior que o do BIO-met (+10,7 °C); com o valor dele, o empate ficaria perto de 7 °C.</figcaption>
+      </figure>
+      <p>Para empatar só pela temperatura, com albedo 0,5, o chão teria que estar <strong>perto de 2 °C, ao meio-dia, em Fortaleza</strong>. Cada 0,1 a mais de albedo pede um chão pelo menos 10 °C mais frio para compensar. Na simulação, ele esfriou menos de 2 °C para cada 0,1. Ou seja, para quem está em cima do pavimento, o que resolve não é esfriar mais o chão. É mudar a geometria: afastar a pessoa ou tirar o sol.</p>
+
+      <h2 id="ar">E o ar mais fresco, não ajuda?</h2>
+      <p>Ajuda, mas pouco. Com o vento da simulação, 0,8 °C a menos no ar tira do corpo algo perto de 15 W/m². A radiação extra traz mais de 90.</p>
+      <figure class="grafico">
+        <div class="tm-duelo" style="margin-top:0">
+          <div><p><span>Radiação a mais absorvida</span><b>+94 W/m²</b></p><div class="f"><i style="width:94%;background:var(--t-ref)"></i></div></div>
+          <div><p><span>Alívio do ar mais fresco</span><b>−15 W/m²</b></p><div class="f"><i style="width:15%;background:var(--t-frio)"></i></div></div>
+        </div>
+        <figcaption>Ordem de grandeza, por m² de superfície do corpo. Radiação: da Tmrt do BIO-met. Ar: coeficiente de convecção da ISO 7730<sup class="ref"><a href="#ref-2">[2]</a></sup>, 12,1·√v, com v = 2,1 m/s, vento acima da faixa para a qual a norma foi pensada.</figcaption>
+      </figure>
+      <p>O UTCI, índice que junta ar, radiação, vento e umidade, faz esse balanço completo e confirma: sobe 1,9 °C. Bem menos que os 10,7 °C da Tmrt, porque o corpo também perde calor para o vento e pelo suor. Mas sobe.</p>
+
+      <h2 id="onde">Depende de onde a pessoa está</h2>
+      <p>O sol refletido não vai todo para a pessoa. Ele se espalha em todas as direções, e o que conta é quanto do chão que ela enxerga é pavimento refletivo. No meio da rua, quase tudo. Na calçada, só uma fatia. Leve a pessoa para longe da pista e acompanhe o UTCI, que soma a radiação e o ar mais fresco.</p>
+      <figure class="grafico largo" id="figOnde">
+        <div class="pv-abas-linha"><div class="lz-abas" id="onB" role="group" aria-label="Bairro"><button type="button" data-b="alvaro">Álvaro Weyne</button><button type="button" data-b="meireles">Meireles</button></div>
+          <div class="lz-abas" id="onH" role="group" aria-label="Hora"><button type="button" data-h="7">12h</button><button type="button" data-h="4">9h</button><button type="button" data-h="10">15h</button></div></div>
+        <svg id="onCena" viewBox="0 0 480 120" role="img" aria-label="Corte da rua: a área laranja é a parte do pavimento refletivo que a pessoa enxerga" style="width:100%;height:auto;display:block"></svg>
+        <label class="on-sl"><span>Onde a pessoa está: <b id="onNome"></b></span><input type="range" id="onP" min="0" max="5" step="1" value="0"></label>
+        <div class="on-num"><div><strong id="onV"></strong><span>do chão que ela enxerga é pavimento refletivo</span></div><div><strong id="onT"></strong><span>de Tmrt, em relação ao asfalto comum</span></div><div><strong id="onU"></strong><span>de UTCI, o calor que o corpo sente</span></div></div>
+        <div class="on-bars" id="onBars"></div>
+        <figcaption>Tmrt e UTCI: médias das simulações, por distância até o pavimento refletivo, em células de 3 m. A distância é aproximada. A fração do chão é só geometria, para uma rua reta de 12 m de largura e olhos a 1,4 m. Fora da rua, o piso é o mesmo nos dois cenários.</figcaption>
+      </figure>
+      <p>Ao meio-dia, quem está sobre o pavimento tem entre 1,6 e 2 °C a mais de UTCI. Na primeira faixa fora dele, o aumento já cai para 0,3 a 0,5 °C. <strong>A partir de uns 5 metros da borda, o sinal se inverte:</strong> a radiação refletida quase não chega, o ar mais fresco chega, e a pessoa sente um pouco menos de calor. <span id="onArea"></span> É um alívio pequeno, de décimos de grau, mas cobre uma área grande do bairro.</p>
+
+      <h2 id="sombra">Tire o sol e o efeito encolhe</h2>
+      <p>Se a explicação está certa, sem sol para refletir o problema deve diminuir. É o que acontece onde o chão está na sombra.</p>
+      <figure class="grafico largo">
+        <div class="pv-abas-linha"><div class="lz-abas" id="tmSB" role="group" aria-label="Bairro"><button type="button" data-b="meireles">Meireles</button><button type="button" data-b="alvaro">Álvaro Weyne</button></div></div>
+        <div class="tm-ss" id="tmSS"></div>
+        <figcaption>Médias das ruas às 12h. "Sombra" são as células de 3 m com o chão sombreado: <span id="tmSN"></span></figcaption>
+      </figure>
+      <p>Na sombra, no Meireles, o pavimento refletivo soma só 0,2 °C de UTCI. No Álvaro Weyne, as sombras do meio-dia são estreitas, o sol ainda alcança o corpo e o chão claro ao lado, e o aumento é maior: 0,9 °C. A altura dos prédios e a direção da rua também entram na conta, porque decidem onde há sol para refletir. Nos dois bairros, um asfalto comum na sombra é mais confortável do que qualquer pavimento ao sol.</p>
+      <p>À noite, o sinal se inverte. Sem sol, sobra só o calor emitido, e o chão mais frio ganha: às 20h, no Álvaro Weyne, a Tmrt fica 0,2 °C mais baixa. A física é a mesma, mudou a parcela que domina.</p>
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">A resposta</p>
+        <h2 id="resposta">Então, sente mais calor?</h2>
+        <p>Depende de onde. Quem está sobre o pavimento, ao sol forte, sente. A poucos metros dele, na sombra ou à noite, o efeito encolhe ou se inverte, e o ar mais fresco passa a contar a favor.</p>
+        <p>Isso não faz do pavimento refletivo uma solução ruim. Ele cumpre o que promete: esfria a superfície e o ar. O que a Tmrt acrescenta é um critério para escolher o lugar.</p>
+        <div class="on-lug">
+          <div><h3>Onde tende a funcionar bem</h3><ul><li>pistas de veículos, com a calçada afastada</li><li>ruas com árvores ou sombra de prédios nas horas de sol forte</li><li>áreas grandes com pouca gente a pé</li></ul></div>
+          <div><h3>Onde pede cuidado</h3><ul><li>calçadões e praças sem sombra</li><li>travessias e paradas de ônibus ao sol</li><li>lugares onde se fica parado sobre o pavimento ao meio-dia</li></ul></div>
+        </div>
+        <p style="margin-top:22px">Nesses últimos, um albedo intermediário e sombra ajudam a juntar os dois benefícios. A pergunta útil não é só "quanto a rua esfriou?", mas "quem está nela, onde e a que horas?".</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="campo">Alguém já mediu isso na rua?</h2>
+      <p>Sim. Em Los Angeles, em julho de 2019, Middel e colegas mediram a radiação nas seis direções sobre ruas com revestimento refletivo<sup class="ref"><a href="#ref-3">[3]</a></sup>. As mesmas três temperaturas foram para os mesmos lados.</p>
+      <div class="numeros">
+        <div><strong>−6 °C</strong><span>na superfície, até, ao meio-dia</span></div>
+        <div><strong>−0,5 °C</strong><span>no ar, até, durante a tarde</span></div>
+        <div><strong>+4 °C</strong><span>na temperatura radiante média, ao meio-dia</span></div>
+      </div>
+      <p>O aumento foi menor que o nosso, e o albedo ajuda a explicar: lá o revestimento tinha 0,18 e 0,25, contra 0,5 nas simulações. Na calçada, a 1 m da rua, o sol refletido a mais no fim da tarde ficou entre 20 e 30 W/m², contra até 168 W/m² sobre o pavimento ao meio-dia. Os autores concluem que o efeito desses revestimentos depende muito do contexto: clima, forma dos prédios, céu visível e recuo da calçada.</p>
+
+      <div class="limitacoes">
+        <p><strong>O que esta conta simplifica.</strong> Ela usa a média das ruas, divide o entorno em duas metades iguais e supõe que o chão espalha a radiação por igual. Medições em campo costumam usar seis direções, com peso 0,06 para cima e para baixo e 0,22 para cada lado<sup class="ref"><a href="#ref-3">[3]</a></sup>. Num chão aberto e uniforme, dá no mesmo: cada lado vê metade chão, e 0,06 + 4 × 0,22 × ½ = 0,50.</p>
+        <p style="margin-bottom:0"><strong>A Tmrt simulada não foi calibrada com medições.</strong> Numa comparação com dados de campo, o ENVI-met subestimou a Tmrt em cerca de 6 °C na média<sup class="ref"><a href="#ref-4">[4]</a></sup>. As diferenças entre os dois pavimentos são mais confiáveis que os valores absolutos.</p>
+      </div>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">Referências</p>
+        <ol class="referencias">
+          <li id="ref-1">DI NAPOLI, C.; HOGAN, R. J.; PAPPENBERGER, F. Mean radiant temperature from global-scale numerical weather prediction models. <i>International Journal of Biometeorology</i>, v. 64, n. 7, p. 1233–1245, 2020. Equações 14 e 15. <a href="https://doi.org/10.1007/s00484-020-01900-5" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-2">ISO 7730. <i>Ergonomics of the thermal environment: analytical determination and interpretation of thermal comfort using calculation of the PMV and PPD indices and local thermal comfort criteria</i>.</li>
+          <li id="ref-3">MIDDEL, A.; TURNER, V. K.; SCHNEIDER, F. A.; ZHANG, Y.; STILLER, M. Solar reflective pavements: a policy panacea to heat mitigation? <i>Environmental Research Letters</i>, v. 15, n. 6, 064016, 2020. <a href="https://doi.org/10.1088/1748-9326/ab87d4" target="_blank" rel="noopener">doi</a></li>
+          <li id="ref-4">GÁL, C. V.; NICE, K. A. Mean radiant temperature modeling outdoors: a comparison of three approaches. <i>100th American Meteorological Society Annual Meeting</i>, 2020. <a href="https://ams.confex.com/ams/2020Annual/webprogram/Manuscript/Paper370981/AMS2020_Gal.pdf" target="_blank" rel="noopener">pdf</a></li>
+          <li id="ref-5">RIBAS, L. V. S.; SANTOS, J. R. P.; CASTELO BRANCO, V. T. F. Evaluating the microclimatic and thermal comfort impact of high-reflective pavements across different urban canyon settings in a tropical city. <i>Building and Environment</i>, v. 305, 115255, 2026. Origem das simulações. <a href="https://doi.org/10.1016/j.buildenv.2026.115255" target="_blank" rel="noopener">doi</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← Todos os projetos</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, exceto imagens com crédito de terceiros</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="tmrt.js?v=1"></script>
+</body>
+</html>
