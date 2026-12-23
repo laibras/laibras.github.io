@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css?v=9">
   <link rel="stylesheet" href="../../assets/css/lcz.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/ndvi.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/ndvi.css?v=5">
 </head>
 <body>
 
@@ -101,7 +101,7 @@
             <div id="ndLeg" aria-live="polite"></div>
           </div>
         </div>
-        <figcaption>Recortes de 500 × 500 m, com pontos de 0,5 m. O NDVI e a classificação são calculados na hora, no seu navegador. Passe o mouse ou toque no mapa para ler os valores. Ortofoto, MDS e MDT 2023: Prefeitura de Fortaleza, IDE-SEFIN<sup class="ref"><a href="#ref-2">[2]</a></sup>.</figcaption>
+        <figcaption>Recortes de 500 × 500 m, com pontos de 0,5 m. O NDVI e a classificação são calculados na hora, no seu navegador. Passe o mouse ou toque no mapa para ler os valores. Ortofoto infravermelha, MDS e MDT 2023: Prefeitura de Fortaleza, IDE-SEFIN, CC BY 4.0<sup class="ref"><a href="#ref-2">[2]</a></sup>.</figcaption>
       </figure>
 
       <p>Usamos NDVI a partir de 0,15 e altura entre 2 e 30 m.</p>
@@ -147,14 +147,15 @@
 
       <p class="limitacoes"><strong>Limitações:</strong> A foto é de julho e o laser é de dezembro de 2023, então uma árvore cortada ou podada nesse intervalo pode aparecer errada. Entre prédios altos, a sombra escurece a foto e deixa o NDVI menos confiável. O mapa mostra copas, e não árvores contadas uma a uma. O valor do município é uma estimativa nas bordas, porque a conta foi feita em blocos de 1 km. O resultado não foi conferido em campo.</p>
 
-      <!-- CÓDIGO E DADOS: preencher os dois links quando o repositório e o arquivo do CDSM estiverem públicos
+      <p class="nd-credito"><strong>Crédito dos dados:</strong> Elaborado a partir de dados da Prefeitura Municipal de Fortaleza, Secretaria Municipal das Finanças (SEFIN), IDE-SEFIN: Ortofoto 2023 - Infravermelha; Modelo Digital de Superfície - MDS de Fortaleza 2023; Modelo Digital de Terreno - MDT de Fortaleza 2023; Edificações - 2023. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Disponível em: <a href="https://ide.sefin.fortaleza.ce.gov.br" target="_blank" rel="noopener">ide.sefin.fortaleza.ce.gov.br</a>. A camada de vegetação de 2023, também da IDE-SEFIN, foi usada só na comparação. O mapa de copas é resultado do nosso processamento e não foi validado pela SEFIN.</p>
+
       <section class="publicacao" id="codigo">
         <p class="rotulo">Código e dados</p>
-        <h3>Refaça ou use o mapa</h3>
-        <p><a href="LINK_DO_GITHUB">Código em Python no GitHub</a></p>
-        <p><a href="LINK_DO_DOI">CDSM de Fortaleza, 0,5 m (cerca de 1 GB)</a></p>
+        <h3>Refaça o mapa</h3>
+        <p><a href="https://github.com/laibras/entradas-solweig-fortaleza" target="_blank" rel="noopener">Código em Python no GitHub</a></p>
+        <!-- CDSM: trocar esta frase pelo link do DOI quando sair o Zenodo -->
+        <p>O mapa de copas da cidade (CDSM, 0,5 m, cerca de 1 GB) será publicado no Zenodo.</p>
       </section>
-      -->
 
       <section class="referencias-bloco" id="referencias">
         <p class="rotulo">Referências</p>

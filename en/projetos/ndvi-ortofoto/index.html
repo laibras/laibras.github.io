@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/style.css?v=9">
   <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
-  <link rel="stylesheet" href="../../../assets/css/ndvi.css?v=4">
+  <link rel="stylesheet" href="../../../assets/css/ndvi.css?v=5">
 </head>
 <body>
 
@@ -101,7 +101,7 @@
             <div id="ndLeg" aria-live="polite"></div>
           </div>
         </div>
-        <figcaption>Clips of 500 × 500 m, with 0.5 m pixels. The NDVI and the classification are calculated live, in your browser. Hover over or tap the map to read the values. Orthophoto, DSM and DTM 2023: City of Fortaleza, IDE-SEFIN<sup class="ref"><a href="#ref-2">[2]</a></sup>.</figcaption>
+        <figcaption>Clips of 500 × 500 m, with 0.5 m pixels. The NDVI and the classification are calculated live, in your browser. Hover over or tap the map to read the values. Infrared orthophoto, DSM and DTM 2023: City of Fortaleza, IDE-SEFIN, CC BY 4.0<sup class="ref"><a href="#ref-2">[2]</a></sup>.</figcaption>
       </figure>
 
       <p>We used NDVI from 0.15 and height between 2 and 30 m.</p>
@@ -147,14 +147,15 @@
 
       <p class="limitacoes"><strong>Limitations:</strong> The photo is from July and the laser survey from December 2023, so a tree cut down or pruned in between may appear wrong. Between tall buildings, shadows darken the photo and make the NDVI less reliable. The map shows canopy, not trees counted one by one. The value for the municipality is an estimate at the edges, because it was calculated in 1 km blocks. The result has not been checked in the field.</p>
 
-      <!-- CÓDIGO E DADOS (EN): preencher os dois links quando o repositório e o arquivo do CDSM estiverem públicos
+      <p class="nd-credito"><strong>Data credit:</strong> Derived from data by the City of Fortaleza, Municipal Finance Department (SEFIN), IDE-SEFIN: <span lang="pt-BR">Ortofoto 2023 - Infravermelha; Modelo Digital de Superfície - MDS de Fortaleza 2023; Modelo Digital de Terreno - MDT de Fortaleza 2023; Edificações - 2023</span> (infrared orthophoto, surface model, terrain model and buildings). Licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Available at: <a href="https://ide.sefin.fortaleza.ce.gov.br" target="_blank" rel="noopener">ide.sefin.fortaleza.ce.gov.br</a>. The 2023 vegetation layer, also from IDE-SEFIN, was used only for the comparison. The canopy map is the result of our own processing and has not been validated by SEFIN.</p>
+
       <section class="publicacao" id="codigo">
         <p class="rotulo">Code and data</p>
-        <h3>Remake or use the map</h3>
-        <p><a href="LINK_DO_GITHUB">Python code on GitHub</a></p>
-        <p><a href="LINK_DO_DOI">CDSM of Fortaleza, 0.5 m (about 1 GB)</a></p>
+        <h3>Remake the map</h3>
+        <p><a href="https://github.com/laibras/entradas-solweig-fortaleza" target="_blank" rel="noopener">Python code on GitHub</a></p>
+        <!-- CDSM: trocar esta frase pelo link do DOI quando sair o Zenodo -->
+        <p>The canopy map of the city (CDSM, 0.5 m, about 1 GB) will be published on Zenodo.</p>
       </section>
-      -->
 
       <section class="referencias-bloco" id="referencias">
         <p class="rotulo">References</p>

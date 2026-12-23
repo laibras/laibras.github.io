@@ -33,6 +33,7 @@
 .nd-barra .r { background: #8fa3ae; }
 .nd-mat-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave); margin: 0 0 16px !important; }
 .nd-mat-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.nd-credito { font-size: 14px; line-height: 1.6; color: var(--suave); }
 @media (max-width: 760px) { .nd-grade { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .nd-mat-l { grid-template-columns: 74px minmax(0, 1fr) 64px; gap: 10px; }
