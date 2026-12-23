@@ -1,0 +1,61 @@
+/* Projeto 10: NDVI e copas a partir da ortofoto. Usa também lcz.css (abas, escala, dica). */
+.nd-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.nd-mapa { position: relative; line-height: 0; }
+.nd-mapa canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--figura-fundo); cursor: crosshair; touch-action: pan-y; }
+.nd-mapa .lz-dica { line-height: 1.4; }
+.nd-topo { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 16px; }
+.nd-lado h3 { font-family: var(--fonte-titulo); font-size: 21px; line-height: 1.25; margin: 0 0 8px; }
+.nd-lado > p { font-size: 15px; color: var(--suave); margin: 0 0 16px; }
+.nd-ctrl { display: block; font-size: 14px; margin: 0 0 14px; }
+.nd-ctrl[hidden] { display: none; }
+.nd-ctrl span { display: flex; justify-content: space-between; gap: 12px; }
+.nd-ctrl b { font-variant-numeric: tabular-nums; }
+.nd-ctrl input { width: 100%; accent-color: var(--destaque); margin: 6px 0 0; height: 24px; }
+.nd-leg { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 7px; font-size: 14px; }
+.nd-leg li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 9px; align-items: center; }
+.nd-leg i { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.nd-leg b { font-variant-numeric: tabular-nums; }
+.nd-voltar { font: 600 14px var(--fonte-texto); color: var(--destaque-2); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.nd-voltar[hidden] { display: none; }
+.nd-cidade { position: relative; }
+.nd-cidade img { width: 100%; border: 0; background: none; }
+.nd-cidade svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nd-cidade rect { fill: none; stroke: var(--destaque); stroke-width: 5; }
+.nd-cidade text { font: 600 27px var(--fonte-texto); fill: var(--texto); paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 7px; stroke-linejoin: round; }
+.nd-cidade-leg { max-width: 420px; margin-top: 14px; }
+.nd-mat { display: grid; gap: 16px; }
+.nd-mat-l { display: grid; grid-template-columns: 120px minmax(0, 1fr) 92px; gap: 16px; align-items: center; }
+.nd-mat-l > b { font-size: 15px; }
+.nd-mat-l > strong { font-family: var(--fonte-titulo); font-size: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+.nd-barra { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 8px; align-items: center; font-size: 13px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.nd-barra i { display: block; height: 11px; border-radius: 0 4px 4px 0; }
+.nd-barra .n { background: #b3262e; }
+.nd-barra .r { background: #8fa3ae; }
+.nd-mat-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave); margin: 0 0 16px !important; }
+.nd-mat-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 760px) { .nd-grade { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .nd-mat-l { grid-template-columns: 74px minmax(0, 1fr) 64px; gap: 10px; }
+  .nd-mat-l > strong { font-size: 19px; }
+  .nd-cidade text { font-size: 44px; stroke-width: 10px; }
+  .nd-cidade rect { stroke-width: 8; }
+}
+.nd-bairros svg { width: 100%; height: auto; display: block; }
+.nd-bairros path { stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.nd-bairros path.on { stroke: var(--destaque); stroke-width: 4; }
+.nd-bairros path:hover { stroke: var(--texto); stroke-width: 3; }
+.nd-bairros text { font: 600 19px var(--fonte-texto); fill: var(--texto); paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.nd-ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; margin-top: 22px; }
+.nd-rank-tit { font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+.nd-rank { display: grid; grid-template-columns: 136px minmax(0, 1fr) 50px; gap: 10px; align-items: center; font-size: 14px; padding: 4px 0; }
+.nd-rank i { height: 10px; background: var(--figura-fundo); border-radius: 99px; overflow: hidden; }
+.nd-rank em { display: block; height: 100%; border-radius: 99px; }
+.nd-rank b { text-align: right; font-variant-numeric: tabular-nums; }
+.nd-teste { width: 100%; height: auto; display: block; }
+.nd-teste .gr { stroke: var(--linha); }
+.nd-teste .ax { font-size: 12px; fill: var(--suave); }
+.nd-teste .c { fill: #8fa3ae; fill-opacity: .6; }
+.nd-teste .v { fill: #2f8f4e; fill-opacity: .6; }
+.nd-teste .corte { stroke: var(--destaque); stroke-width: 2; }
+.nd-teste .corte-t { font: 600 13px var(--fonte-texto); fill: #b84a0c; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+@media (max-width: 560px) { .nd-bairros text { font-size: 38px; stroke-width: 9px; } .nd-ranks { grid-template-columns: 1fr; } .nd-teste .ax { font-size: 17px; } .nd-teste .corte-t { font-size: 18px; } }

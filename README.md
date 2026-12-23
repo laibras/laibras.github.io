@@ -13,6 +13,7 @@ Site: https://laibras.github.io (também em inglês: https://laibras.github.io/e
 - [Onde Fortaleza esquenta mais](https://laibras.github.io/projetos/zonas-climaticas-lcz/)
 - [Quanto um pavimento refletivo esfria a rua](https://laibras.github.io/projetos/pavimento-refletivo/)
 - [Conforto térmico de quem anda na rua](https://laibras.github.io/projetos/conforto-termico-pedestre/)
+- [Achando as árvores de Fortaleza numa foto aérea](https://laibras.github.io/projetos/ndvi-ortofoto/)
 - [Guia: o que os parâmetros de área da ISO 25178 medem](https://laibras.github.io/projetos/parametros-iso25178/)
 - [Guia: por que quem anda na rua pode sentir mais calor num pavimento mais frio](https://laibras.github.io/projetos/fisica-tmrt/)
 
