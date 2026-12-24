@@ -1,0 +1,76 @@
+/* Guia da forma dos agregados. Usa também lcz.css (abas). */
+.fa-cx { max-width: 672px; margin-left: auto; margin-right: auto; }
+.fa-tela { display: block; width: 100%; height: auto; border-radius: 6px; background: #e9eef0; }
+.fa-gira { cursor: grab; touch-action: pan-y; }
+.fa-gira:active { cursor: grabbing; }
+.fa-dica { font-size: 13px; color: var(--suave); margin: 8px 0 0 !important; }
+
+/* três distâncias */
+.fa-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 32px 0 0; }
+.fa-tres > div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; }
+.fa-quadro .fa-tela { border-radius: 0; }
+.fa-tres .tx { padding: 18px 20px 20px; }
+.fa-tres h3 { font-family: var(--fonte-titulo); font-size: 22px; line-height: 1.2; margin: 0 0 6px; }
+.fa-tres .perg { font-weight: 600; font-size: 16px; line-height: 1.4; margin: 0 0 6px; }
+.fa-tres p { font-size: 15px; line-height: 1.55; margin: 0; }
+
+/* figuras de duas colunas */
+.fa-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.fa-ctl { display: grid; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 14px; margin-top: 12px; }
+.fa-ctl input, .fa-des input { width: 100%; accent-color: var(--destaque); }
+.fa-ctl output { text-align: right; font-variant-numeric: tabular-nums; }
+.fa-mapa { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.fa-mapa text { font: 13px var(--fonte-texto); fill: var(--suave); }
+.fa-mapa .cl { font-weight: 600; font-size: 14px; fill: #36424a; }
+.fa-mapa .cl.on { fill: #b8480c; }
+.fa-leitura { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 16px 0 0; }
+.fa-leitura div { font-size: 13px; color: var(--suave); }
+.fa-leitura b { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--texto); font-variant-numeric: tabular-nums; }
+
+/* angularidade */
+.fa-cont, .fa-graf, .fa-perfil { display: block; width: 100%; height: auto; }
+.fa-graf text, .fa-perfil text, .fa-cont text { font: 13px var(--fonte-texto); fill: var(--suave); }
+.fa-des { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 14px; margin-top: 18px; }
+
+/* textura */
+.fa-abas { margin-bottom: 16px; }
+.fa-foto { position: relative; }
+.fa-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 0; }
+.fa-foto::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--destaque); }
+
+/* monte a sua */
+.fa-ops { display: grid; gap: 18px; }
+.fa-ops p { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.fa-nome { border-left: 3px solid var(--destaque); padding: 2px 0 2px 14px; margin: 24px 0 0; min-height: 112px; }
+.fa-nome b { display: block; font-family: var(--fonte-titulo); font-size: 22px; line-height: 1.25; margin-bottom: 4px; }
+.fa-nome span { font-size: 15px; line-height: 1.5; display: block; }
+
+/* do número ao nome: as três faixas têm 8 px de recuo, metade do botão do controle */
+.fa-regua { margin: 18px 0 0; }
+.fa-regua p { font-size: 14px; color: var(--suave); margin: 0; }
+.fa-regua b { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 22px; line-height: 1.3; }
+.fa-barra { position: relative; height: 62px; margin: 8px 8px 0; }
+.fa-barra i { position: absolute; top: 0; height: 26px; background: #c9d3d9; border-right: 2px solid #fff; transition: background .2s; }
+.fa-barra i.on { background: var(--destaque); }
+.fa-barra s { position: absolute; top: 28px; transform: translateX(-50%); text-decoration: none; font-size: 13px; line-height: 16px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.fa-barra s.b { top: 44px; }
+.fa-barra u { position: absolute; top: -4px; height: 34px; border-left: 3px solid var(--texto); margin-left: -1.5px; }
+.fa-pontos { position: relative; margin: 14px 8px 0; }
+.fa-pontos i { position: absolute; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #5d707b; }
+.fa-valor { display: block; width: 100%; margin: 6px 0 0; accent-color: var(--destaque); }
+.fa-frase { font-size: 15px; margin: 14px 0 0 !important; }
+
+/* na mistura */
+.fa-mist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; }
+.fa-mist svg { display: block; width: 100%; height: auto; border-radius: 6px; background: #e9eef0; }
+.fa-mist h3 { font-family: var(--fonte-titulo); font-size: 19px; margin: 14px 0 4px; }
+.fa-mist p { font-size: 15px; line-height: 1.55; margin: 0; }
+
+@media (max-width: 760px) {
+  .fa-tres, .fa-duas, .fa-mist { grid-template-columns: minmax(0, 1fr); }
+  .fa-mist { gap: 32px; }
+}
+@media (max-width: 560px) {
+  .fa-mapa text, .fa-mapa .cl, .fa-graf text, .fa-perfil text { font-size: 18px; }   /* o SVG encolhe na tela do celular */
+  .fa-pontos i { width: 4px; height: 4px; margin-left: -2px; }
+}

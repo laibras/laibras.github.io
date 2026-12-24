@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do you describe the shape of an aggregate? · Roberto</title>
+  <meta name="description" content="An illustrated guide to aggregate shape properties: form, angularity and surface texture, each seen from its own distance.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/forma-agregados/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/forma-agregados/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/forma-agregados/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How do you describe the shape of an aggregate?">
+  <meta property="og:description" content="An illustrated guide to aggregate shape properties: form, angularity and surface texture, each seen from its own distance.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/forma-agregados/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/forma-agregados/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/forma.css?v=1">
+  <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
+  <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/forma-agregados/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Guide · Shape properties</p>
+        <h1>How do you describe the shape of an aggregate?</h1>
+        <p class="resumo">Calling a stone “irregular” does not say much. In pavement engineering, the description is split into three properties: form, angularity and surface texture. What changes from one to the next is how close you look.</p>
+        <dl class="ficha">
+          <div><dt>Data</dt><dd>Real particles from the <a href="../agregados-aims/index.html">AIMS project</a></dd></div>
+          <div><dt>Standard</dt><dd>DNIT 432/2020 ME</dd></div>
+          <div><dt>Tools</dt><dd>Python, JavaScript, WebGL</dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-24">December 24, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="fa-cx">
+          <h2 id="tres-distancias">The same particle, three distances</h2>
+          <p>The three images below show the same particle. Only the camera moves closer. Each distance reveals a feature that could not be seen from the previous one<sup class="ref"><a href="#ref-1">[1]</a></sup>.</p>
+        </div>
+        <div class="fa-tres">
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faLonge" width="640" height="480" role="img" aria-label="The whole particle"></canvas></div>
+            <div class="tx"><h3>Form</h3><p class="perg">What are the proportions?</p><p>From afar, all you notice is whether the particle is compact, flat or long.</p></div>
+          </div>
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faPerto" width="640" height="480" role="img" aria-label="A corner of the particle, closer up"></canvas></div>
+            <div class="tx"><h3>Angularity</h3><p class="perg">Are the corners sharp or worn?</p><p>Closer up, the corners and edges of the outline appear.</p></div>
+          </div>
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faLupa" width="640" height="480" role="img" aria-label="The surface of the particle, seen through a magnifier"></canvas></div>
+            <div class="tx"><h3>Surface texture</h3><p class="perg">Is the surface smooth or rough?</p><p>Through a magnifier, corners and proportions vanish. What remains is the roughness of the surface.</p></div>
+          </div>
+        </div>
+        <p class="fa-dica fa-sem3d" hidden>This browser could not draw the particles in 3D.</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="forma">Form: three measurements are enough</h2>
+      <p>To describe the proportions, imagine the particle inside the smallest possible box and measure its length, width and thickness. What matters is the ratios between the three, not the size. A piece of gravel and a boulder can have the same form.</p>
+      <p>Change the ratios with the sliders or drag the orange dot on the map.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <div>
+            <canvas class="fa-tela fa-gira" id="faForma" width="840" height="630" tabindex="0" role="img" aria-label="Particle with the chosen proportions; drag or use the arrow keys to rotate"></canvas>
+            <p class="fa-dica">Drag the particle to rotate it.</p>
+            <label class="fa-ctl"><span>Width</span><input type="range" id="faLarg" min="0.2" max="1" step="0.01" value="0.8"><output id="faLargV"></output></label>
+            <label class="fa-ctl"><span>Thickness</span><input type="range" id="faEsp" min="0.2" max="1" step="0.01" value="0.4"><output id="faEspV"></output></label>
+            <div class="fa-leitura" aria-live="polite"><div><b id="faClasse"></b>name of the form</div><div><b id="faEsf"></b>sphericity (0 to 1)</div></div>
+          </div>
+          <svg class="fa-mapa" id="faMapa" viewBox="0 0 400 392" role="img" aria-label="Map of forms: width divided by length on the horizontal axis, thickness divided by width on the vertical axis"></svg>
+        </div>
+        <figcaption>Width is a fraction of length, and thickness is a fraction of width. The dashed lines sit at 2/3, the limit proposed by Zingg<sup class="ref"><a href="#ref-2">[2]</a></sup>. Grey dots: real 12.5 and 9.5 mm particles from the <a href="../agregados-aims/index.html">AIMS project</a> (one very thin particle falls off the map).</figcaption>
+      </figure>
+      <p><strong>Sphericity</strong> combines the three measurements into a single number. It equals 1 when length, width and thickness are the same, in a sphere or in a cube, and drops as the particle becomes flat or long. It does not say which of the two happened, and that is where the map helps.</p>
+
+      <h2 id="angularidade">Angularity: what happens at the corners</h2>
+      <p>Imagine an ant walking along the outline of the particle. On a rounded stone, it turns a little all the time. On an angular stone, it walks in a straight line and then suddenly has to turn a lot. Angularity describes those turns.</p>
+      <p>The outline below belongs to a real particle. Drag the slider to wear down its corners.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <svg class="fa-cont" id="faCont" viewBox="0 0 400 300" role="img" aria-label="Outline of the particle, in orange where the direction changes most"></svg>
+          <svg class="fa-graf" id="faGraf" viewBox="0 0 400 300" role="img" aria-label="Change of direction along the outline"></svg>
+        </div>
+        <label class="fa-des"><span>Angular</span><input type="range" id="faGasto" min="0" max="1" step="0.01" value="0" aria-label="Corner wear"><span>Rounded</span></label>
+        <div class="fa-leitura"><div><b id="faMaior"></b>sharpest turn of the outline</div></div>
+        <figcaption>Orange: stretches where the direction changes a lot. The white circle marks the start of the lap. The wear is simulated and keeps the length and width of the outline.</figcaption>
+      </figure>
+      <p>AIMS uses the same idea: it compares the direction of the outline at neighbouring points and sums up the differences in an index from 0 to 10,000<sup class="ref"><a href="#ref-3">[3]</a></sup>. The chart above is a simplified version, made to show the principle.</p>
+
+      <h2 id="textura">Surface texture: the relief only a magnifier shows</h2>
+      <p>Texture is the roughness of the surface, in details smaller than half a millimetre<sup class="ref"><a href="#ref-3">[3]</a></sup>. You can feel it with a finger, but a photo reveals it too. On a smooth surface, the grey level barely changes. On a rough one, every bump casts light and shadow, and the grey keeps going up and down.</p>
+      <figure class="grafico largo">
+        <div class="lz-abas fa-abas" id="faTexAbas" role="group" aria-label="Surface"><button type="button">Smooth</button><button type="button">Intermediate</button><button type="button">Rough</button></div>
+        <div class="fa-duas">
+          <div class="fa-foto"><img id="faFoto" data-pasta="../../../projetos/agregados-aims/img/textura/" src="../../../projetos/agregados-aims/img/textura/g95-49.jpg" alt="Surface of a real particle seen through the AIMS microscope"></div>
+          <svg class="fa-perfil" id="faPerfil" viewBox="0 0 400 280" role="img" aria-label="Grey level along the orange line in the photo"></svg>
+        </div>
+        <div class="fa-leitura" aria-live="polite"><div><b id="faIndice"></b>AIMS texture index (0 to 1,000)</div><div><b id="faIndiceCl"></b>class in the DNIT standard<sup class="ref"><a href="#ref-3">[3]</a></sup></div></div>
+        <figcaption>Real images of three particles, taken with AIMS. The index is computed from the whole image, not just the line.</figcaption>
+      </figure>
+
+      <h2 id="monte">One does not depend on the other</h2>
+      <p>The three properties are independent<sup class="ref"><a href="#ref-1">[1]</a></sup>: you can change one and keep the others. That is why none of them describes the particle on its own. Try combining them.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <div><canvas class="fa-tela fa-gira" id="faMonte" width="840" height="630" tabindex="0" role="img" aria-label="Particle with the three chosen properties; drag or use the arrow keys to rotate"></canvas><p class="fa-dica">Drag the particle to rotate it.</p></div>
+          <div>
+            <div class="fa-ops" id="faOps">
+              <div><p>Form</p><div class="lz-abas"><button type="button" data-k="f" data-v="cubica">Cubic</button><button type="button" data-k="f" data-v="lamelar">Flat</button><button type="button" data-k="f" data-v="along">Elongated</button></div></div>
+              <div><p>Angularity</p><div class="lz-abas"><button type="button" data-k="a" data-v="0">Rounded</button><button type="button" data-k="a" data-v="1">Angular</button></div></div>
+              <div><p>Surface texture</p><div class="lz-abas"><button type="button" data-k="t" data-v="0">Smooth</button><button type="button" data-k="t" data-v="1">Rough</button></div></div>
+            </div>
+            <div class="fa-nome" id="faNome" aria-live="polite"></div>
+          </div>
+        </div>
+      </figure>
+
+      <h2 id="classes">From number to name: a Brazilian classification</h2>
+      <p>Is a texture index of 500 high or low? To answer, the scale has to be split into classes. One of the most widely used systems came from aggregates in the United States<sup class="ref"><a href="#ref-4">[4]</a></sup>. In 2018, Ibiapina's PhD thesis at UFC (Federal University of Ceará) proposed another, based on almost 13,000 particles from 20 aggregates in eight Brazilian states<sup class="ref"><a href="#ref-5">[5]</a></sup>. That is the one found today in the standard of DNIT, Brazil's transport infrastructure department<sup class="ref"><a href="#ref-3">[3]</a></sup>.</p>
+      <p>Move the slider and see what name the same value gets in each one.</p>
+      <figure class="grafico largo">
+        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Property"><button type="button" data-p="tx">Texture</button><button type="button" data-p="ang">Angularity</button><button type="button" data-p="esf">Sphericity</button></div>
+        <div class="fa-regua"><p>Al-Rousan (2004), aggregates from the United States</p><b id="faClA"></b><div class="fa-barra" id="faBarA"></div></div>
+        <div class="fa-pontos" id="faPts" role="img" aria-label="Real particles positioned by their measured value"></div>
+        <input class="fa-valor" type="range" id="faVal" aria-label="Index value">
+        <div class="fa-regua"><p>Ibiapina (2018), Brazilian aggregates, in the DNIT standard</p><b id="faClB"></b><div class="fa-barra" id="faBarB"></div></div>
+        <p class="fa-frase" id="faFrase" aria-live="polite"></p>
+        <figcaption>Each dot is a real 12.5 or 9.5 mm particle from the <a href="../agregados-aims/index.html">AIMS project</a>. The numbers under the bars are the limits between classes.</figcaption>
+      </figure>
+      <p>The particle does not change, only its name. So when you read that an aggregate is “sub-angular” or “rough”, check which classification was used.</p>
+
+      <h2 id="na-mistura">What each one changes in an asphalt mixture</h2>
+      <p>Aggregates form the skeleton of the pavement, and the three properties influence how the mixture behaves<sup class="ref"><a href="#ref-6">[6]</a></sup>.</p>
+      <div class="fa-mist largo">
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><path d="M160 24v34m-9-10l9 10 9-10" fill="none" stroke="#f26b1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 78l108-6 8 10-7 10 6 12-112-3-10-10z" fill="#36424a"/><path d="M163 71l112 7 9 11-10 13-112 2-6-12 8-10z" fill="#36424a"/><path d="M48 186l-18-34 20-34 44-6 24 32-10 42zM216 186l-16-38 26-34 42-2 24 36-14 38z" fill="#8fa3ae"/></svg>
+          <h3>Form</h3><p>Flat and elongated particles break more easily, during compaction and under traffic.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#e9eef0" stroke-width="3" stroke-linejoin="round"><path d="M14 108l34-32 48 10 12 44-36 30-48-8z" fill="#36424a"/><path d="M99 84l42-40 54 14 8 42-38 26-52 2z" fill="#8fa3ae"/><path d="M206 104l-8-46 46-20 50 26 6 40-46 22z" fill="#36424a"/><path d="M76 164l36-32 54-2 14 34-20 28H92z" fill="#5d707b"/><path d="M184 164l-14-36 36-22 48 24 40-20 14 40-30 38h-74z" fill="#8fa3ae"/></g></svg>
+          <h3>Angularity</h3><p>Angular particles fit together and lock each other in place. The skeleton resists deformation better.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 200V122l14-14 12 10 16-22 14 16 12-8 16 18 14-26 16 14 12-10 18 22 14-18 14 8 16-20 14 18 14-6 16 16 14-22 16 12 12-8 18 16 14-14 13 8V200z" fill="#8fa3ae"/><path d="M0 122l14-14 12 10 16-22 14 16 12-8 16 18 14-26 16 14 12-10 18 22 14-18 14 8 16-20 14 18 14-6 16 16 14-22 16 12 12-8 18 16 14-14 13 8V66q-40-12-80 0t-80 0-80 0-80 0z" fill="#1d2326"/><text x="16" y="52" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d2326">asphalt binder</text><text x="16" y="182" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d2326">aggregate</text></svg>
+          <h3>Surface texture</h3><p>A rough surface offers more area and more anchoring points for the asphalt binder.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:40px">Want to see how these properties are measured? The project <a href="../agregados-aims/index.html">Reading the shape of every aggregate particle</a> shows the AIMS test and one hundred real particles, one by one.</p>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo" style="margin-top:56px">References</p>
+        <ol class="referencias">
+          <li id="ref-1">BARRETT, P. J. The shape of rock particles, a critical review. <i>Sedimentology</i>, v. 27, n. 3, p. 291–303, 1980. <a href="https://doi.org/10.1111/j.1365-3091.1980.tb01179.x" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref-2">ZINGG, T. Beitrag zur Schotteranalyse. <i>Schweizerische Mineralogische und Petrographische Mitteilungen</i>, v. 15, p. 39–140, 1935.</li>
+          <li id="ref-3">DNIT 432/2020 – ME. <i>Agregados – Determinação das propriedades de forma por meio do processamento digital de imagens (PDI) – Método de ensaio</i> [Aggregates: determination of shape properties by digital image processing, test method]. Departamento Nacional de Infraestrutura de Transportes (Brazil), 2020.</li>
+          <li id="ref-4">AL-ROUSAN, T. M. <i>Characterization of aggregate shape properties using a computer automated system</i>. PhD thesis, Texas A&amp;M University, College Station, 2004.</li>
+          <li id="ref-5">IBIAPINA, D. S. <i>Proposição de um sistema de classificação das propriedades de forma de agregados caracterizados com o uso do processamento digital de imagens para a seleção de materiais brasileiros</i> [Proposal of a classification system for aggregate shape properties measured by digital image processing, for selecting Brazilian materials]. PhD thesis, Universidade Federal do Ceará, Fortaleza, 2018 (in Portuguese). <a href="https://repositorio.ufc.br/handle/riufc/34019" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref-6">MASAD, E. et al. <i>Test methods for characterizing aggregate shape, texture, and angularity</i>. NCHRP Report 555. Washington, DC: Transportation Research Board, 2007. <a href="https://nap.nationalacademies.org/catalog/14017" target="_blank" rel="noopener">Link</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+
+  <script src="../../../projetos/forma-agregados/dados.js"></script>
+  <script src="../../../projetos/forma-agregados/forma.js"></script>
+</body>
+</html>

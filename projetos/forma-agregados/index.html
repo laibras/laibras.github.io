@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como descrever a forma de um agregado? · Roberto</title>
+  <meta name="description" content="Guia ilustrado das propriedades de forma dos agregados: forma, angularidade e textura superficial, cada uma vista de uma distância.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/forma-agregados/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/forma-agregados/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/forma-agregados/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Como descrever a forma de um agregado?">
+  <meta property="og:description" content="Guia ilustrado das propriedades de forma dos agregados: forma, angularidade e textura superficial, cada uma vista de uma distância.">
+  <meta property="og:url" content="https://laibras.github.io/projetos/forma-agregados/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/forma-agregados/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/forma.css?v=1">
+  <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
+  <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projetos</a>
+        <a href="../../galeria/index.html">Galeria</a>
+        <a href="../../index.html#sobre">Sobre</a>
+        <a class="idioma" href="../../en/projetos/forma-agregados/index.html" hreflang="en" lang="en" title="Read in English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Guia · Propriedades de forma</p>
+        <h1>Como descrever a forma de um agregado?</h1>
+        <p class="resumo">Dizer que uma pedra é “irregular” não ajuda muito. Na pavimentação, a descrição se divide em três propriedades: forma, angularidade e textura superficial. O que muda de uma para outra é a distância de onde se olha.</p>
+        <dl class="ficha">
+          <div><dt>Dados</dt><dd>Partículas reais do <a href="../agregados-aims/index.html">projeto do AIMS</a></dd></div>
+          <div><dt>Norma</dt><dd>DNIT 432/2020 ME</dd></div>
+          <div><dt>Ferramentas</dt><dd>Python, JavaScript, WebGL</dd></div>
+        </dl>
+        <p class="atualizado">Atualizado em <time datetime="2026-12-24">24 de dezembro de 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="fa-cx">
+          <h2 id="tres-distancias">A mesma partícula, três distâncias</h2>
+          <p>As três imagens abaixo são da mesma partícula. Só a câmera se aproxima. A cada distância aparece uma característica que não dava para ver na anterior<sup class="ref"><a href="#ref-1">[1]</a></sup>.</p>
+        </div>
+        <div class="fa-tres">
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faLonge" width="640" height="480" role="img" aria-label="Partícula inteira"></canvas></div>
+            <div class="tx"><h3>Forma</h3><p class="perg">Quais são as proporções?</p><p>De longe, só se nota se a partícula é compacta, achatada ou comprida.</p></div>
+          </div>
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faPerto" width="640" height="480" role="img" aria-label="Um canto da partícula, mais de perto"></canvas></div>
+            <div class="tx"><h3>Angularidade</h3><p class="perg">Os cantos são vivos ou gastos?</p><p>Mais de perto, aparecem os cantos e as arestas do contorno.</p></div>
+          </div>
+          <div>
+            <div class="fa-quadro"><canvas class="fa-tela" id="faLupa" width="640" height="480" role="img" aria-label="A superfície da partícula, vista com lupa"></canvas></div>
+            <div class="tx"><h3>Textura superficial</h3><p class="perg">A superfície é lisa ou áspera?</p><p>Com uma lupa, cantos e proporções somem. Sobra a rugosidade da superfície.</p></div>
+          </div>
+        </div>
+        <p class="fa-dica fa-sem3d" hidden>Este navegador não conseguiu desenhar as partículas em 3D.</p>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="forma">Forma: três medidas bastam</h2>
+      <p>Para descrever as proporções, imagine a partícula dentro da menor caixa possível e meça o comprimento, a largura e a espessura. O que interessa são as razões entre as três, não o tamanho. Uma brita e um matacão podem ter a mesma forma.</p>
+      <p>Mude as razões nos controles ou arraste o ponto laranja no mapa.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <div>
+            <canvas class="fa-tela fa-gira" id="faForma" width="840" height="630" tabindex="0" role="img" aria-label="Partícula com as proporções escolhidas; arraste ou use as setas para girar"></canvas>
+            <p class="fa-dica">Arraste a partícula para girar.</p>
+            <label class="fa-ctl"><span>Largura</span><input type="range" id="faLarg" min="0.2" max="1" step="0.01" value="0.8"><output id="faLargV"></output></label>
+            <label class="fa-ctl"><span>Espessura</span><input type="range" id="faEsp" min="0.2" max="1" step="0.01" value="0.4"><output id="faEspV"></output></label>
+            <div class="fa-leitura" aria-live="polite"><div><b id="faClasse"></b>nome da forma</div><div><b id="faEsf"></b>esfericidade (0 a 1)</div></div>
+          </div>
+          <svg class="fa-mapa" id="faMapa" viewBox="0 0 400 392" role="img" aria-label="Mapa das formas: largura dividida por comprimento na horizontal, espessura dividida por largura na vertical"></svg>
+        </div>
+        <figcaption>A largura é uma fração do comprimento, e a espessura, uma fração da largura. As linhas tracejadas ficam em 2/3, o limite proposto por Zingg<sup class="ref"><a href="#ref-2">[2]</a></sup>. Pontos cinza: partículas reais de 12,5 e 9,5 mm do <a href="../agregados-aims/index.html">projeto do AIMS</a> (uma, muito fina, ficou fora do mapa).</figcaption>
+      </figure>
+      <p>A <strong>esfericidade</strong> junta as três medidas num número só. Ela vale 1 quando comprimento, largura e espessura são iguais, seja numa esfera ou num cubo, e cai quando a partícula fica achatada ou comprida. Ela não diz qual das duas coisas aconteceu, e por isso o mapa ajuda.</p>
+
+      <h2 id="angularidade">Angularidade: o que acontece nos cantos</h2>
+      <p>Imagine uma formiga andando pelo contorno da partícula. Numa pedra arredondada, ela vira aos poucos, o tempo todo. Numa pedra angulosa, anda em linha reta e, de repente, precisa virar muito. A angularidade descreve essas viradas.</p>
+      <p>O contorno abaixo é de uma partícula real. Arraste o controle para gastar os cantos dela.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <svg class="fa-cont" id="faCont" viewBox="0 0 400 300" role="img" aria-label="Contorno da partícula, em laranja onde a direção muda mais"></svg>
+          <svg class="fa-graf" id="faGraf" viewBox="0 0 400 300" role="img" aria-label="Mudança de direção ao longo do contorno"></svg>
+        </div>
+        <label class="fa-des"><span>Angulosa</span><input type="range" id="faGasto" min="0" max="1" step="0.01" value="0" aria-label="Desgaste dos cantos"><span>Arredondada</span></label>
+        <div class="fa-leitura"><div><b id="faMaior"></b>maior virada do contorno</div></div>
+        <figcaption>Laranja: trechos em que a direção muda muito. O círculo branco marca o começo da volta. O desgaste é simulado e mantém o comprimento e a largura do contorno.</figcaption>
+      </figure>
+      <p>O AIMS usa essa mesma ideia: compara a direção do contorno em pontos vizinhos e resume as diferenças num índice de 0 a 10.000<sup class="ref"><a href="#ref-3">[3]</a></sup>. O gráfico acima é uma versão simplificada, feita para mostrar o princípio.</p>
+
+      <h2 id="textura">Textura superficial: o relevo que só a lupa mostra</h2>
+      <p>A textura é a aspereza da superfície, em detalhes menores que meio milímetro<sup class="ref"><a href="#ref-3">[3]</a></sup>. Dá para sentir com o dedo, mas a foto também a revela. Numa superfície lisa, o tom de cinza quase não muda. Numa áspera, cada saliência faz luz e sombra, e o cinza sobe e desce sem parar.</p>
+      <figure class="grafico largo">
+        <div class="lz-abas fa-abas" id="faTexAbas" role="group" aria-label="Superfície"><button type="button">Lisa</button><button type="button">Intermediária</button><button type="button">Áspera</button></div>
+        <div class="fa-duas">
+          <div class="fa-foto"><img id="faFoto" data-pasta="../agregados-aims/img/textura/" src="../agregados-aims/img/textura/g95-49.jpg" alt="Superfície de uma partícula real vista no microscópio do AIMS"></div>
+          <svg class="fa-perfil" id="faPerfil" viewBox="0 0 400 280" role="img" aria-label="Tom de cinza ao longo da linha laranja da foto"></svg>
+        </div>
+        <div class="fa-leitura" aria-live="polite"><div><b id="faIndice"></b>índice de textura do AIMS (0 a 1.000)</div><div><b id="faIndiceCl"></b>classe na norma do DNIT<sup class="ref"><a href="#ref-3">[3]</a></sup></div></div>
+        <figcaption>Imagens reais de três partículas, feitas no AIMS. O índice é calculado com a imagem inteira, não só com a linha.</figcaption>
+      </figure>
+
+      <h2 id="monte">Uma não depende da outra</h2>
+      <p>As três propriedades são independentes<sup class="ref"><a href="#ref-1">[1]</a></sup>: dá para mudar uma e manter as outras. Por isso, nenhuma delas descreve a partícula sozinha. Experimente combinar.</p>
+      <figure class="grafico largo">
+        <div class="fa-duas">
+          <div><canvas class="fa-tela fa-gira" id="faMonte" width="840" height="630" tabindex="0" role="img" aria-label="Partícula com as três propriedades escolhidas; arraste ou use as setas para girar"></canvas><p class="fa-dica">Arraste a partícula para girar.</p></div>
+          <div>
+            <div class="fa-ops" id="faOps">
+              <div><p>Forma</p><div class="lz-abas"><button type="button" data-k="f" data-v="cubica">Cúbica</button><button type="button" data-k="f" data-v="lamelar">Lamelar</button><button type="button" data-k="f" data-v="along">Alongada</button></div></div>
+              <div><p>Angularidade</p><div class="lz-abas"><button type="button" data-k="a" data-v="0">Arredondada</button><button type="button" data-k="a" data-v="1">Angulosa</button></div></div>
+              <div><p>Textura superficial</p><div class="lz-abas"><button type="button" data-k="t" data-v="0">Lisa</button><button type="button" data-k="t" data-v="1">Áspera</button></div></div>
+            </div>
+            <div class="fa-nome" id="faNome" aria-live="polite"></div>
+          </div>
+        </div>
+      </figure>
+
+      <h2 id="classes">Do número ao nome: uma classificação brasileira</h2>
+      <p>Um índice de textura de 500 é alto ou baixo? Para responder, é preciso dividir a escala em classes. Uma das divisões mais usadas veio de agregados dos Estados Unidos<sup class="ref"><a href="#ref-4">[4]</a></sup>. Em 2018, a tese de Ibiapina, na UFC, propôs outra, a partir de quase 13 mil partículas de 20 agregados de oito estados brasileiros<sup class="ref"><a href="#ref-5">[5]</a></sup>. É essa que aparece hoje na norma do DNIT<sup class="ref"><a href="#ref-3">[3]</a></sup>.</p>
+      <p>Mova o controle e veja que nome o mesmo valor recebe em cada uma.</p>
+      <figure class="grafico largo">
+        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Propriedade"><button type="button" data-p="tx">Textura</button><button type="button" data-p="ang">Angularidade</button><button type="button" data-p="esf">Esfericidade</button></div>
+        <div class="fa-regua"><p>Al-Rousan (2004), agregados dos Estados Unidos</p><b id="faClA"></b><div class="fa-barra" id="faBarA"></div></div>
+        <div class="fa-pontos" id="faPts" role="img" aria-label="Partículas reais posicionadas pelo valor medido"></div>
+        <input class="fa-valor" type="range" id="faVal" aria-label="Valor do índice">
+        <div class="fa-regua"><p>Ibiapina (2018), agregados brasileiros, na norma do DNIT</p><b id="faClB"></b><div class="fa-barra" id="faBarB"></div></div>
+        <p class="fa-frase" id="faFrase" aria-live="polite"></p>
+        <figcaption>Cada ponto é uma partícula real de 12,5 ou 9,5 mm do <a href="../agregados-aims/index.html">projeto do AIMS</a>. Os números sob as barras são os limites entre as classes.</figcaption>
+      </figure>
+      <p>A partícula não muda, só o nome dela. Por isso, ao ler que um agregado é “subangular” ou “rugoso”, vale conferir qual classificação foi usada.</p>
+
+      <h2 id="na-mistura">O que cada uma muda na mistura asfáltica</h2>
+      <p>Os agregados formam o esqueleto do pavimento, e as três propriedades influenciam o comportamento da mistura<sup class="ref"><a href="#ref-6">[6]</a></sup>.</p>
+      <div class="fa-mist largo">
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><path d="M160 24v34m-9-10l9 10 9-10" fill="none" stroke="#f26b1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 78l108-6 8 10-7 10 6 12-112-3-10-10z" fill="#36424a"/><path d="M163 71l112 7 9 11-10 13-112 2-6-12 8-10z" fill="#36424a"/><path d="M48 186l-18-34 20-34 44-6 24 32-10 42zM216 186l-16-38 26-34 42-2 24 36-14 38z" fill="#8fa3ae"/></svg>
+          <h3>Forma</h3><p>Partículas lamelares e alongadas quebram com mais facilidade, na compactação e sob o tráfego.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#e9eef0" stroke-width="3" stroke-linejoin="round"><path d="M14 108l34-32 48 10 12 44-36 30-48-8z" fill="#36424a"/><path d="M99 84l42-40 54 14 8 42-38 26-52 2z" fill="#8fa3ae"/><path d="M206 104l-8-46 46-20 50 26 6 40-46 22z" fill="#36424a"/><path d="M76 164l36-32 54-2 14 34-20 28H92z" fill="#5d707b"/><path d="M184 164l-14-36 36-22 48 24 40-20 14 40-30 38h-74z" fill="#8fa3ae"/></g></svg>
+          <h3>Angularidade</h3><p>Partículas angulosas se encaixam e travam umas nas outras. O esqueleto resiste melhor à deformação.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 200V122l14-14 12 10 16-22 14 16 12-8 16 18 14-26 16 14 12-10 18 22 14-18 14 8 16-20 14 18 14-6 16 16 14-22 16 12 12-8 18 16 14-14 13 8V200z" fill="#8fa3ae"/><path d="M0 122l14-14 12 10 16-22 14 16 12-8 16 18 14-26 16 14 12-10 18 22 14-18 14 8 16-20 14 18 14-6 16 16 14-22 16 12 12-8 18 16 14-14 13 8V66q-40-12-80 0t-80 0-80 0-80 0z" fill="#1d2326"/><text x="16" y="52" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d2326">ligante asfáltico</text><text x="16" y="182" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d2326">agregado</text></svg>
+          <h3>Textura superficial</h3><p>Uma superfície áspera oferece mais área e mais pontos de ancoragem para o ligante asfáltico.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:40px">Quer ver como essas propriedades são medidas? O projeto <a href="../agregados-aims/index.html">Lendo a forma de cada partícula de agregado</a> mostra o ensaio no AIMS e cem partículas reais, uma a uma.</p>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo" style="margin-top:56px">Referências</p>
+        <ol class="referencias">
+          <li id="ref-1">BARRETT, P. J. The shape of rock particles, a critical review. <i>Sedimentology</i>, v. 27, n. 3, p. 291–303, 1980. <a href="https://doi.org/10.1111/j.1365-3091.1980.tb01179.x" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref-2">ZINGG, T. Beitrag zur Schotteranalyse. <i>Schweizerische Mineralogische und Petrographische Mitteilungen</i>, v. 15, p. 39–140, 1935.</li>
+          <li id="ref-3">DNIT 432/2020 – ME. <i>Agregados – Determinação das propriedades de forma por meio do processamento digital de imagens (PDI) – Método de ensaio</i>. Departamento Nacional de Infraestrutura de Transportes, 2020.</li>
+          <li id="ref-4">AL-ROUSAN, T. M. <i>Characterization of aggregate shape properties using a computer automated system</i>. Tese (Doutorado) – Texas A&amp;M University, College Station, 2004.</li>
+          <li id="ref-5">IBIAPINA, D. S. <i>Proposição de um sistema de classificação das propriedades de forma de agregados caracterizados com o uso do processamento digital de imagens para a seleção de materiais brasileiros</i>. Tese (Doutorado em Engenharia de Transportes) – Universidade Federal do Ceará, Fortaleza, 2018. <a href="https://repositorio.ufc.br/handle/riufc/34019" target="_blank" rel="noopener">Link</a></li>
+          <li id="ref-6">MASAD, E. et al. <i>Test methods for characterizing aggregate shape, texture, and angularity</i>. NCHRP Report 555. Washington, DC: Transportation Research Board, 2007. <a href="https://nap.nationalacademies.org/catalog/14017" target="_blank" rel="noopener">Link</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← Todos os projetos</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, exceto imagens com crédito de terceiros</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="forma.js"></script>
+</body>
+</html>

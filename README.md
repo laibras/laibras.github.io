@@ -17,6 +17,7 @@ Site: https://laibras.github.io (também em inglês: https://laibras.github.io/e
 - [Sol e sombra numa caminhada pelo campus](https://laibras.github.io/projetos/caminhada-pici/)
 - [Guia: o que os parâmetros de área da ISO 25178 medem](https://laibras.github.io/projetos/parametros-iso25178/)
 - [Guia: por que quem anda na rua pode sentir mais calor num pavimento mais frio](https://laibras.github.io/projetos/fisica-tmrt/)
+- [Guia: como descrever a forma de um agregado](https://laibras.github.io/projetos/forma-agregados/)
 
 Pesquisas feitas no laboratório TRAMA (Transportes e Meio Ambiente), UFC.
 
