@@ -27,6 +27,11 @@
 .fa-leitura div { font-size: 13px; color: var(--suave); }
 .fa-leitura b { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--texto); font-variant-numeric: tabular-nums; }
 
+/* graúdos e miúdos */
+.fa-med svg { display: block; width: 100%; height: auto; border-radius: 6px; background: #e9eef0; }
+.fa-med h3 { font-family: var(--fonte-titulo); font-size: 19px; line-height: 1.3; margin: 14px 0 4px; }
+.fa-med p { font-size: 15px; line-height: 1.55; margin: 0; }
+
 /* angularidade */
 .fa-cont, .fa-graf, .fa-perfil { display: block; width: 100%; height: auto; }
 .fa-graf text, .fa-perfil text, .fa-cont text { font: 13px var(--fonte-texto); fill: var(--suave); }
