@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css?v=9">
   <link rel="stylesheet" href="../../assets/css/lcz.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/forma.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/forma.css?v=3">
   <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
   <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -156,13 +156,13 @@
       <p>Um índice de textura de 500 é alto ou baixo? Para responder, é preciso dividir a escala em classes. Uma das divisões mais usadas veio de agregados dos Estados Unidos<sup class="ref"><a href="#ref-4">[4]</a></sup>. Em 2018, a tese de Ibiapina, na UFC, propôs outra, a partir de quase 13 mil partículas de 20 agregados de oito estados brasileiros<sup class="ref"><a href="#ref-5">[5]</a></sup>. É essa que aparece hoje na norma do DNIT<sup class="ref"><a href="#ref-3">[3]</a></sup>.</p>
       <p>Mova o controle e veja que nome o mesmo valor recebe em cada uma.</p>
       <figure class="grafico largo">
-        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Propriedade"><button type="button" data-p="tx">Textura</button><button type="button" data-p="ang">Angularidade</button><button type="button" data-p="esf">Esfericidade</button></div>
+        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Propriedade"><button type="button" data-p="tx">Textura</button><button type="button" data-p="ang">Angularidade</button><button type="button" data-p="esf">Esfericidade</button><button type="button" data-p="f2d">Forma 2D</button></div>
         <div class="fa-regua"><p>Al-Rousan (2004), agregados dos Estados Unidos</p><b id="faClA"></b><div class="fa-barra" id="faBarA"></div></div>
         <div class="fa-pontos" id="faPts" role="img" aria-label="Partículas reais posicionadas pelo valor medido"></div>
         <input class="fa-valor" type="range" id="faVal" aria-label="Valor do índice">
         <div class="fa-regua"><p>Ibiapina (2018), agregados brasileiros, na norma do DNIT</p><b id="faClB"></b><div class="fa-barra" id="faBarB"></div></div>
         <p class="fa-frase" id="faFrase" aria-live="polite"></p>
-        <figcaption>Cada ponto é uma partícula real de 12,5 ou 9,5 mm do <a href="../agregados-aims/index.html">projeto do AIMS</a>. Os números sob as barras são os limites entre as classes.</figcaption>
+        <figcaption><span id="faLegPontos">Cada ponto é uma partícula real de 12,5 ou 9,5 mm do <a href="../agregados-aims/index.html">projeto do AIMS</a>.</span><span id="faLegBarras" hidden>As barras cinza-escuras contam 470 partículas miúdas reais, de 2,36 a 0,075 mm, do <a href="../agregados-aims/index.html">projeto do AIMS</a>. Uma ficou fora por passar de 20.</span> Os números sob as faixas são os limites entre as classes.</figcaption>
       </figure>
       <p>A partícula não muda, só o nome dela. Por isso, ao ler que um agregado é “subangular” ou “rugoso”, vale conferir qual classificação foi usada.</p>
 
@@ -214,7 +214,7 @@
     </div>
   </footer>
 
-  <script src="dados.js"></script>
-  <script src="forma.js"></script>
+  <script src="dados.js?v=2"></script>
+  <script src="forma.js?v=2"></script>
 </body>
 </html>

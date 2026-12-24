@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/style.css?v=9">
   <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
-  <link rel="stylesheet" href="../../../assets/css/forma.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/forma.css?v=3">
   <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
   <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -156,13 +156,13 @@
       <p>Is a texture index of 500 high or low? To answer, the scale has to be split into classes. One of the most widely used systems came from aggregates in the United States<sup class="ref"><a href="#ref-4">[4]</a></sup>. In 2018, Ibiapina's PhD thesis at UFC (Federal University of Ceará) proposed another, based on almost 13,000 particles from 20 aggregates in eight Brazilian states<sup class="ref"><a href="#ref-5">[5]</a></sup>. That is the one found today in the standard of DNIT, Brazil's transport infrastructure department<sup class="ref"><a href="#ref-3">[3]</a></sup>.</p>
       <p>Move the slider and see what name the same value gets in each one.</p>
       <figure class="grafico largo">
-        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Property"><button type="button" data-p="tx">Texture</button><button type="button" data-p="ang">Angularity</button><button type="button" data-p="esf">Sphericity</button></div>
+        <div class="lz-abas fa-abas" id="faClAbas" role="group" aria-label="Property"><button type="button" data-p="tx">Texture</button><button type="button" data-p="ang">Angularity</button><button type="button" data-p="esf">Sphericity</button><button type="button" data-p="f2d">Form 2D</button></div>
         <div class="fa-regua"><p>Al-Rousan (2004), aggregates from the United States</p><b id="faClA"></b><div class="fa-barra" id="faBarA"></div></div>
         <div class="fa-pontos" id="faPts" role="img" aria-label="Real particles positioned by their measured value"></div>
         <input class="fa-valor" type="range" id="faVal" aria-label="Index value">
         <div class="fa-regua"><p>Ibiapina (2018), Brazilian aggregates, in the DNIT standard</p><b id="faClB"></b><div class="fa-barra" id="faBarB"></div></div>
         <p class="fa-frase" id="faFrase" aria-live="polite"></p>
-        <figcaption>Each dot is a real 12.5 or 9.5 mm particle from the <a href="../agregados-aims/index.html">AIMS project</a>. The numbers under the bars are the limits between classes.</figcaption>
+        <figcaption><span id="faLegPontos">Each dot is a real 12.5 or 9.5 mm particle from the <a href="../agregados-aims/index.html">AIMS project</a>.</span><span id="faLegBarras" hidden>The dark grey bars count 470 real fine particles, from 2.36 to 0.075 mm, from the <a href="../agregados-aims/index.html">AIMS project</a>. One was left out for exceeding 20.</span> The numbers under the strips are the limits between classes.</figcaption>
       </figure>
       <p>The particle does not change, only its name. So when you read that an aggregate is “sub-angular” or “rough”, check which classification was used.</p>
 
@@ -215,7 +215,7 @@
   </footer>
 
 
-  <script src="../../../projetos/forma-agregados/dados.js"></script>
-  <script src="../../../projetos/forma-agregados/forma.js"></script>
+  <script src="../../../projetos/forma-agregados/dados.js?v=2"></script>
+  <script src="../../../projetos/forma-agregados/forma.js?v=2"></script>
 </body>
 </html>

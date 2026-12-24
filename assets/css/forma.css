@@ -62,6 +62,7 @@
 .fa-barra u { position: absolute; top: -4px; height: 34px; border-left: 3px solid var(--texto); margin-left: -1.5px; }
 .fa-pontos { position: relative; margin: 14px 8px 0; }
 .fa-pontos i { position: absolute; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #5d707b; }
+.fa-pontos b { position: absolute; bottom: 0; width: 1.25%; background: #5d707b; border-right: 1px solid #fff; }
 .fa-valor { display: block; width: 100%; margin: 6px 0 0; accent-color: var(--destaque); }
 .fa-frase { font-size: 15px; margin: 14px 0 0 !important; }
 

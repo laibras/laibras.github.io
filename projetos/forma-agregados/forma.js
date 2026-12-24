@@ -258,6 +258,7 @@ void main(){
 
   /* ---------- Classes: Al-Rousan (2004) e Ibiapina (2018) / DNIT 432/2020, Anexo D ---------- */
   const ANGULOS = tr(['Arredondado', 'Subarredondado', 'Subangular', 'Angular'], ['Rounded', 'Sub-rounded', 'Sub-angular', 'Angular']);
+  const FORMAS2D = tr(['Circular', 'Semicircular', 'Semialongado', 'Alongado'], ['Circular', 'Semi-circular', 'Semi-elongated', 'Elongated']);
   const CLASSES = {
     tx: { min: 0, max: 1000, passo: 5, dec: 0, ini: 500, nome: tr('Índice de textura', 'Texture index'),
       a: [[165, 275, 350, 460], tr(['Polido', 'Macio', 'Baixa rugosidade', 'Rugosidade moderada', 'Alta rugosidade'], ['Polished', 'Smooth', 'Low roughness', 'Moderate roughness', 'High roughness'])],
@@ -267,7 +268,9 @@ void main(){
       b: [[1260, 4080, 7180], ANGULOS] },
     esf: { min: 0.2, max: 1, passo: 0.01, dec: 2, ini: 0.75, nome: tr('Esfericidade', 'Sphericity'),
       a: [[0.6, 0.7, 0.8], tr(['Achatado/alongado', 'Baixa esfericidade', 'Esfericidade moderada', 'Alta esfericidade'], ['Flat/elongated', 'Low sphericity', 'Moderate sphericity', 'High sphericity'])],
-      b: [[0.5, 0.7, 0.9], tr(['Achatado/alongado', 'Pouco esférico', 'Moderadamente esférico', 'Muito esférico'], ['Flat/elongated', 'Slightly spherical', 'Moderately spherical', 'Very spherical'])] }
+      b: [[0.5, 0.7, 0.9], tr(['Achatado/alongado', 'Pouco esférico', 'Moderadamente esférico', 'Muito esférico'], ['Flat/elongated', 'Slightly spherical', 'Moderately spherical', 'Very spherical'])] },
+    f2d: { min: 0, max: 20, passo: 0.1, dec: 1, ini: 6, nome: tr('Forma 2D', 'Form 2D'),
+      a: [[6.5, 8, 10.5], FORMAS2D], b: [[4, 11, 15.5], FORMAS2D] }
   };
   const posto = (v, lim) => lim.filter(x => v >= x).length;
 
@@ -316,12 +319,18 @@ void main(){
       $(id).innerHTML = nomes.map((n, i) => `<i style="left:${pc(f[i])}%;width:${pc(f[i + 1]) - pc(f[i])}%" title="${n}"></i>`).join('') +
         lim.map((v, i) => `<s${i % 2 ? ' class="b"' : ''} style="left:${pc(v)}%">${num(v, C.dec && 1)}</s>`).join('') + '<u></u>';
     });
-    const pilha = {};
-    $('faPts').innerHTML = FORMA.valores[p].map(v => {
+    const miudos = p === 'f2d', pilha = {};
+    if (miudos) {   // são centenas de partículas: uma barra por faixa de valor, em vez de um ponto por partícula
+      FORMA.valores[p].forEach(v => { const k = Math.floor(pc(v) / 1.25); pilha[k] = (pilha[k] || 0) + 1; });
+      const topo = Math.max(...Object.values(pilha));
+      $('faPts').innerHTML = Object.entries(pilha).map(([k, n]) => `<b style="left:${k * 1.25}%;height:${n / topo * 100}%"></b>`).join('');
+      $('faPts').style.height = '84px';
+    } else $('faPts').innerHTML = FORMA.valores[p].map(v => {
       const k = Math.round(pc(v) / 1.25), n = pilha[k] = (pilha[k] || 0) + 1;
       return `<i data-v="${v}" style="left:${k * 1.25}%;bottom:${(n - 1) * 7}px"></i>`;
     }).join('');
-    $('faPts').style.height = Math.max(...Object.values(pilha)) * 7 + 6 + 'px';
+    if (!miudos) $('faPts').style.height = Math.max(...Object.values(pilha)) * 7 + 6 + 'px';
+    $('faLegPontos').hidden = miudos; $('faLegBarras').hidden = !miudos;
     const r = $('faVal'); r.min = C.min; r.max = C.max; r.step = C.passo; r.value = C.ini;
     document.querySelectorAll('#faClAbas button').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     atualClasses();
