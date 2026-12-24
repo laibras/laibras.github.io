@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol e sombra numa caminhada pelo campus · Roberto</title>
+  <meta name="description" content="Fotos comuns e térmicas em 28 pontos do Campus do Pici, em Fortaleza, mostram quanto a sombra muda a temperatura do pavimento.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/caminhada-pici/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/caminhada-pici/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/caminhada-pici/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sol e sombra numa caminhada pelo campus">
+  <meta property="og:description" content="Fotos comuns e térmicas em 28 pontos do Campus do Pici, em Fortaleza, mostram quanto a sombra muda a temperatura do pavimento.">
+  <meta property="og:url" content="https://laibras.github.io/projetos/caminhada-pici/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/caminhada-pici/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/pavimento.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/caminhada.css?v=1">
+  <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
+  <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projetos</a>
+        <a href="../../galeria/index.html">Galeria</a>
+        <a href="../../index.html#sobre">Sobre</a>
+        <a class="idioma" href="../../en/projetos/caminhada-pici/index.html" hreflang="en" lang="en" title="Read in English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Clima urbano · Trabalho de campo</p>
+        <h1>Sol e sombra numa caminhada pelo campus</h1>
+        <p class="resumo">Percorremos 2,7 km do Campus do Pici, em Fortaleza, às 13h e às 19h, com uma câmera térmica e um sensor de temperatura e umidade. Paramos a cada 100 metros para fotografar o chão. À tarde, o pavimento na sombra estava cerca de 12 °C mais frio que o pavimento ao sol.</p>
+        <dl class="ficha">
+          <div><dt>Minha parte</dt><dd>Coleta de campo e análise de dados</dd></div>
+          <div><dt>Ferramentas</dt><dd>FLIR C3-X, HOBO MX1101, GPS, Sentinel-2, Python</dd></div>
+          <div><dt>Local e data</dt><dd>Campus do Pici, UFC, 1º de julho de 2026</dd></div>
+          <div><dt>Pesquisa principal</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dra. Larissa Ribas</a> e <a href="https://busca-cv-lattes.cnpq.br/curriculo/6263902197921665" target="_blank" rel="noopener">Marina Soriano</a></dd></div>
+          <div><dt>Orientação</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Profa. Dra. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publicação</dt><dd><a href="#publicacao">ANPET 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Atualizado em <time datetime="2026-12-24">24 de dezembro de 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="estreito" style="margin:0 auto">
+          <h2 id="caminhada">A caminhada, ponto a ponto</h2>
+          <p>Arraste a linha branca sobre a foto para trocar a imagem comum pela térmica. O círculo marca onde a temperatura do pavimento foi lida. Começamos no ponto 24, onde sol e sombra dividem o mesmo asfalto.</p>
+        </div>
+        <figure class="largo">
+          <div class="cp-painel">
+            <div class="cp-mapa-caixa"><svg id="cpMapa" class="cp-mapa" role="img" aria-label="Mapa da rota no Campus do Pici com os 28 pontos de medição"></svg></div>
+            <div>
+              <div class="cp-cab">
+                <p aria-live="polite"><strong id="cpTit"></strong><span id="cpSub"></span></p>
+                <div class="cp-nav"><button id="cpAnt" type="button" aria-label="Ponto anterior">←</button><button id="cpProx" type="button" aria-label="Próximo ponto">→</button></div>
+              </div>
+              <div class="cp-foto" id="cpFoto">
+                <img id="cpImgFoto" alt=""><img id="cpImgTerm" class="termica" alt="">
+                <div class="cp-linha"></div><div class="cp-alvo" id="cpAlvo"><b></b></div><div class="cp-dica" id="cpDica" hidden></div>
+              </div>
+              <input class="cp-faixa" id="cpFaixa" type="range" min="0" max="100" value="50" aria-label="Dividir entre a foto comum e a térmica">
+              <div class="cp-escala"><span>28 °C</span><i></i><span>58 °C</span></div>
+            </div>
+            <div class="cp-barras">
+              <p class="cp-leg"><span style="--c:var(--sol)">ao sol</span><span style="--c:var(--sombra)">na sombra</span><span style="--c:var(--incerto)">luz incerta</span></p>
+              <svg id="cpBarras" viewBox="0 0 1000 144" role="img" aria-label="Temperatura do pavimento às 13h em cada um dos 28 pontos, em graus Celsius"></svg>
+            </div>
+          </div>
+          <figcaption>Temperatura do pavimento por volta das 13h, em °C, com a mesma escala de cores em todos os pontos. No computador, passe o mouse sobre a imagem para ler outras temperaturas. Placas e rostos foram borrados. No mapa, quanto mais verde o fundo, mais vegetação.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="sombra">A sombra pesa mais que o pavimento</h2>
+      <p>Ao sol, o asfalto ficou em média 3 °C mais quente que o paralelepípedo. Entre sol e sombra, a diferença foi de 12 °C. No <button class="cp-ir" type="button" data-p="24">ponto 24</button> dá para ver isso numa imagem só: o mesmo asfalto vai de 44 °C, nas faixas de sombra, a 56 °C ao sol.</p>
+
+      <figure class="largo">
+        <div class="cp-graf">
+          <div class="lz-abas" id="cpHora" role="tablist" aria-label="Horário">
+            <button data-k="ts" role="tab">13h</button>
+            <button data-k="tn" role="tab">19h</button>
+          </div>
+          <svg id="cpPontos" viewBox="0 0 1000 304" role="img" aria-label="Temperatura do pavimento em cada ponto, separada por asfalto ao sol, paralelepípedo ao sol e sombra"></svg>
+        </div>
+        <figcaption><b id="cpResumo" aria-live="polite"></b> Cada círculo é um ponto da rota, e o traço é a média do grupo. A separação entre sol e sombra vem das fotos das 13h. O ponto 1 ficou de fora porque a luz não estava clara, e o ponto 0 não entra às 19h (veja as limitações).</figcaption>
+      </figure>
+
+      <p>Às 19h, já sem sol, a diferença desaparece. Os locais que estavam ao sol e os que estavam na sombra ficam todos perto de 30 °C.</p>
+      <p>A sombra também protege quem passa, e não só o chão: ela corta a radiação que chega direto do sol. O <a href="../../projetos/fisica-tmrt/index.html">guia da Tmrt</a> explica por que isso pesa tanto no calor que o corpo sente.</p>
+
+      <h2 id="como-medimos">Como medimos</h2>
+      <figure class="cp-abrigo">
+        <canvas id="cpAbrigo" width="420" height="420" role="img" aria-label="Animação do abrigo do sensor girando: a parte com aletas sobe e mostra a base onde o sensor é preso"></canvas>
+        <div>
+          <p>A câmera térmica registrou o chão em cada parada. Já o ar foi medido o tempo todo, por um sensor de temperatura e umidade levado a 1,5 m de altura.</p>
+          <p>Se o sol batesse direto nele, o sensor mediria o próprio aquecimento, e não o do ar. Por isso ele foi dentro deste abrigo: as aletas barram o sol e deixam o ar passar.</p>
+          <figcaption>Arraste para girar. Modelo 3D cedido pelo Laboratório de Climatologia e Estudos Ambientais (CLIMAS), do Departamento de Geografia da UFC, e impresso em 3D no TRAMA.</figcaption>
+        </div>
+      </figure>
+
+      <h2 id="ar">E o calor no ar?</h2>
+      <p>Com a temperatura e a umidade do ar se calcula o <strong>índice de calor</strong>. Às 13h, todos os trechos ficaram acima da faixa de conforto definida para Fortaleza<sup class="ref"><a href="#ref-1">[1]</a></sup>. Às 19h, todos voltaram para dentro dela.</p>
+
+      <figure class="largo">
+        <div class="cp-graf"><svg id="cpAr" viewBox="0 0 960 284" role="img" aria-label="Índice de calor médio nos 27 trechos da rota, às 13h e às 19h, com a faixa de conforto até 32,1 graus"></svg></div>
+        <figcaption>Índice de calor médio em cada trecho de 100 m, em °C, na ordem da caminhada. A faixa verde é a de conforto, de 29,3 a 32,1 °C.</figcaption>
+      </figure>
+
+      <p>Aqui a sombra não aparece com a mesma clareza, e parte disso vem do instrumento. O sensor leva cerca de 7 minutos e meio para responder a uma mudança de temperatura<sup class="ref"><a href="#ref-2">[2]</a></sup>, e cada trecho dura uns 2 minutos. O que ele registra é uma mistura dos últimos trechos. A caminhada também levou quase uma hora, e o dia mudou enquanto andávamos.</p>
+
+      <h2 id="verde">O verde visto do satélite</h2>
+      <p>Calculamos também o NDVI, um índice de vegetação feito com imagens de satélite, numa faixa de 20 m para cada lado da rota. Os trechos vão de 0,42 a 0,76, valores de áreas bem arborizadas, mas o NDVI quase não acompanha o índice de calor. Faz sentido: ele mostra quanto verde existe em volta, e não onde a sombra cai na hora em que se passa.</p>
+      <p class="limitacoes"><strong>Sobre o NDVI:</strong> Depois do artigo, refizemos o cálculo com quatro imagens de satélite, de 11 de junho a 31 de julho de 2026, sem os pontos cobertos por nuvens. Por isso os valores daqui são diferentes dos publicados.</p>
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">A resposta</p>
+        <h2 id="resposta">Trocar o pavimento ou plantar árvores?</h2>
+        <p>Nesta rota, a sombra fez mais diferença na temperatura do chão do que o tipo de pavimento. As duas coisas não competem: um pavimento que esquenta menos ajuda onde a sombra não chega. Mas, para um caminho de pedestres, vale começar por saber onde falta sombra nas horas de sol forte.</p>
+        <div class="pv-destaque-num">
+          <div><strong>−12 °C</strong><span>no pavimento na sombra, em relação ao sol</span></div>
+          <div><strong>−3 °C</strong><span>no paralelepípedo ao sol, em relação ao asfalto ao sol</span></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <p class="limitacoes"><strong>Limitações:</strong> Foi um único dia, com uma leitura por ponto e só cinco pontos na sombra. Separamos sol e sombra olhando as fotos. A câmera usou a mesma emissividade (0,95) para todos os pavimentos, o que pode deslocar um pouco a comparação entre eles. O bloco intertravado aparece em um único ponto, na sombra, e por isso não dá para avaliá-lo. A primeira imagem térmica das 19h ficou fora das médias porque o valor destoava dos demais.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publicação</p>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('img/termica-24.webp')"></div><div class="txt"><span class="tp">Artigo</span><span class="vn">40º ANPET</span><span class="an">Búzios · 2026</span></div></div>
+          <div>
+            <h3>Avaliação da influência dos tipos de pavimento e da cobertura vegetal no conforto térmico de rotas para pedestres no Campus do Pici - UFC</h3>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Soriano, M. A. G.; Castelo Branco, V. T. F. <i>40º Congresso de Pesquisa e Ensino em Transportes (ANPET)</i>, Búzios, 2026.</p>
+            <p>Esta página é uma nova leitura dos dados de campo, com foco em sol e sombra. Alguns resultados diferem do artigo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">Referências</p>
+        <ol class="referencias">
+          <li id="ref-1">PETALAS, K. V. <i>Estudo da sensação térmica e definição de limites de conforto para espaços abertos na cidade de Fortaleza, CE</i>. Tese (Doutorado em Engenharia Civil) – Universidade Federal do Ceará, Fortaleza, 2015. <a href="https://repositorio.ufc.br/handle/riufc/11385" target="_blank" rel="noopener">repositório</a></li>
+          <li id="ref-2">ONSET. <i>HOBO MX1101 Data Logger</i>. Folha de dados. <a href="https://core.instrumart.com/assets/HOBO-MX1101-Datasheet.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← Todos os projetos</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, exceto imagens com crédito de terceiros</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="caminhada.js?v=4"></script>
+</body>
+</html>

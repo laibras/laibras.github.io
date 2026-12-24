@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sun and shade on a walk across campus · Roberto</title>
+  <meta name="description" content="Regular and thermal photos at 28 points on the Pici campus in Fortaleza, Brazil, show how much shade changes pavement temperature.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://laibras.github.io/projetos/caminhada-pici/">
+  <link rel="alternate" hreflang="en" href="https://laibras.github.io/en/projetos/caminhada-pici/">
+  <link rel="alternate" hreflang="x-default" href="https://laibras.github.io/projetos/caminhada-pici/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sun and shade on a walk across campus">
+  <meta property="og:description" content="Regular and thermal photos at 28 points on the Pici campus in Fortaleza, Brazil, show how much shade changes pavement temperature.">
+  <meta property="og:url" content="https://laibras.github.io/en/projetos/caminhada-pici/">
+  <meta property="og:image" content="https://laibras.github.io/projetos/caminhada-pici/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../../../assets/css/lcz.css?v=2">
+  <link rel="stylesheet" href="../../../assets/css/pavimento.css?v=7">
+  <link rel="stylesheet" href="../../../assets/css/caminhada.css?v=1">
+  <!-- Contador de visitas (GoatCounter): manter em toda página nova -->
+  <script data-goatcounter="https://laibras.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="../../index.html">Roberto<span>.</span></a>
+      <nav class="nav">
+        <a href="../../index.html#projetos">Projects</a>
+        <a href="../../galeria/index.html">Gallery</a>
+        <a href="../../index.html#sobre">About</a>
+        <a class="idioma" href="../../../projetos/caminhada-pici/index.html" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="projeto-topo">
+      <div class="container estreito">
+        <p class="rotulo">Urban climate · Fieldwork</p>
+        <h1>Sun and shade on a walk across campus</h1>
+        <p class="resumo">We walked 2.7 km across the Pici campus in Fortaleza, Brazil, at 1 pm and at 7 pm, with a thermal camera and a temperature and humidity sensor. We stopped every 100 metres to photograph the ground. In the afternoon, the pavement in the shade was about 12 °C cooler than the pavement in the sun.</p>
+        <dl class="ficha">
+          <div><dt>My part</dt><dd>Field data collection and data analysis</dd></div>
+          <div><dt>Tools</dt><dd>FLIR C3-X, HOBO MX1101, GPS, Sentinel-2, Python</dd></div>
+          <div><dt>Place and date</dt><dd>Pici campus, UFC, July 1, 2026</dd></div>
+          <div><dt>Lead researchers</dt><dd><a href="http://lattes.cnpq.br/4610454065904633" target="_blank" rel="noopener">Dr. Larissa Ribas</a> and <a href="https://busca-cv-lattes.cnpq.br/curriculo/6263902197921665" target="_blank" rel="noopener">Marina Soriano</a></dd></div>
+          <div><dt>Supervision</dt><dd><a href="http://lattes.cnpq.br/9622285360678246" target="_blank" rel="noopener">Prof. Dr. Verônica Castelo Branco</a></dd></div>
+          <div><dt>Publication</dt><dd><a href="#publicacao">ANPET 2026</a></dd></div>
+        </dl>
+        <p class="atualizado">Updated on <time datetime="2026-12-24">December 24, 2026</time></p>
+      </div>
+    </section>
+
+    <section class="banda banda-textura">
+      <div class="container texto">
+        <div class="estreito" style="margin:0 auto">
+          <h2 id="caminhada">The walk, point by point</h2>
+          <p>Drag the white line across the photo to switch between the regular and the thermal image. The circle marks where the pavement temperature was read. We start at point 24, where sun and shade share the same asphalt.</p>
+        </div>
+        <figure class="largo">
+          <div class="cp-painel">
+            <div class="cp-mapa-caixa"><svg id="cpMapa" class="cp-mapa" role="img" aria-label="Map of the route on the Pici campus with the 28 measurement points"></svg></div>
+            <div>
+              <div class="cp-cab">
+                <p aria-live="polite"><strong id="cpTit"></strong><span id="cpSub"></span></p>
+                <div class="cp-nav"><button id="cpAnt" type="button" aria-label="Previous point">←</button><button id="cpProx" type="button" aria-label="Next point">→</button></div>
+              </div>
+              <div class="cp-foto" id="cpFoto">
+                <img id="cpImgFoto" alt=""><img id="cpImgTerm" class="termica" alt="">
+                <div class="cp-linha"></div><div class="cp-alvo" id="cpAlvo"><b></b></div><div class="cp-dica" id="cpDica" hidden></div>
+              </div>
+              <input class="cp-faixa" id="cpFaixa" type="range" min="0" max="100" value="50" aria-label="Split between the regular and the thermal photo">
+              <div class="cp-escala"><span>28 °C</span><i></i><span>58 °C</span></div>
+            </div>
+            <div class="cp-barras">
+              <p class="cp-leg"><span style="--c:var(--sol)">in the sun</span><span style="--c:var(--sombra)">in the shade</span><span style="--c:var(--incerto)">uncertain light</span></p>
+              <svg id="cpBarras" viewBox="0 0 1000 144" role="img" aria-label="Pavement temperature at 1 pm at each of the 28 points, in degrees Celsius"></svg>
+            </div>
+          </div>
+          <figcaption>Pavement temperature around 1 pm, in °C, with the same colour scale at every point. On a computer, move the mouse over the image to read other temperatures. Licence plates and faces were blurred. On the map, the greener the background, the more vegetation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <h2 id="sombra">Shade matters more than the pavement</h2>
+      <p>In the sun, asphalt was on average 3 °C hotter than cobblestone. Between sun and shade, the difference was 12 °C. At <button class="cp-ir" type="button" data-p="24">point 24</button> a single image shows it: the same asphalt goes from 44 °C in the strips of shade to 56 °C in the sun.</p>
+
+      <figure class="largo">
+        <div class="cp-graf">
+          <div class="lz-abas" id="cpHora" role="tablist" aria-label="Time">
+            <button data-k="ts" role="tab">1 pm</button>
+            <button data-k="tn" role="tab">7 pm</button>
+          </div>
+          <svg id="cpPontos" viewBox="0 0 1000 304" role="img" aria-label="Pavement temperature at each point, split into asphalt in the sun, cobblestone in the sun and shade"></svg>
+        </div>
+        <figcaption><b id="cpResumo" aria-live="polite"></b> Each circle is a point on the route, and the bar is the group mean. The split between sun and shade comes from the 1 pm photos. Point 1 was left out because the light was unclear, and point 0 is not included at 7 pm (see the limitations).</figcaption>
+      </figure>
+
+      <p>At 7 pm, with the sun gone, the difference disappears. The places that had been in the sun and those that had been in the shade are all close to 30 °C.</p>
+      <p>Shade also protects the people walking by, not just the ground: it cuts the radiation coming straight from the sun. The <a href="../../projetos/fisica-tmrt/index.html">Tmrt guide</a> explains why this weighs so much on the heat the body feels.</p>
+
+      <h2 id="como-medimos">How we measured</h2>
+      <figure class="cp-abrigo">
+        <canvas id="cpAbrigo" width="420" height="420" role="img" aria-label="Animation of the sensor shield rotating: the finned part lifts and shows the base where the sensor is attached"></canvas>
+        <div>
+          <p>The thermal camera recorded the ground at each stop. The air was measured all along the way, by a temperature and humidity sensor carried 1.5 m above the ground.</p>
+          <p>In direct sun, the sensor would measure its own heating instead of the air’s. That is why it travelled inside this shield: the fins block the sun and let the air through.</p>
+          <figcaption>Drag to rotate. 3D model provided by the Climatology and Environmental Studies Laboratory (CLIMAS), Department of Geography, UFC, and 3D printed at TRAMA.</figcaption>
+        </div>
+      </figure>
+
+      <h2 id="ar">What about the heat in the air?</h2>
+      <p>Air temperature and humidity give the <strong>heat index</strong>. At 1 pm, every segment was above the comfort range defined for Fortaleza<sup class="ref"><a href="#ref-1">[1]</a></sup>. At 7 pm, all of them were back inside it.</p>
+
+      <figure class="largo">
+        <div class="cp-graf"><svg id="cpAr" viewBox="0 0 960 284" role="img" aria-label="Mean heat index in the 27 segments of the route, at 1 pm and 7 pm, with the comfort range up to 32.1 degrees"></svg></div>
+        <figcaption>Mean heat index in each 100 m segment, in °C, in walking order. The green band is the comfort range, from 29.3 to 32.1 °C.</figcaption>
+      </figure>
+
+      <p>Shade does not show up as clearly here, and part of the reason is the instrument. The sensor takes about seven and a half minutes to respond to a change in temperature<sup class="ref"><a href="#ref-2">[2]</a></sup>, and each segment lasts about 2 minutes. What it records is a mix of the last few segments. The walk also took almost an hour, and the day changed while we were walking.</p>
+
+      <h2 id="verde">Greenery seen from the satellite</h2>
+      <p>We also calculated the NDVI, a vegetation index based on satellite images, in a strip of 20 m on each side of the route. The segments range from 0.42 to 0.76, values typical of areas with plenty of trees, but the NDVI barely follows the heat index. That makes sense: it shows how much greenery is around, not where the shade falls at the time you walk by.</p>
+      <p class="limitacoes"><strong>About the NDVI:</strong> After the paper, we redid the calculation with four satellite images, from June 11 to July 31, 2026, without the points covered by clouds. That is why the values here differ from the published ones.</p>
+    </article>
+
+    <section class="banda pv-destaque">
+      <div class="container estreito texto">
+        <p class="rotulo">The answer</p>
+        <h2 id="resposta">Change the pavement or plant trees?</h2>
+        <p>On this route, shade made more difference to ground temperature than the type of pavement. The two do not compete: a pavement that heats up less helps where shade does not reach. But for a walking route, a good start is knowing where shade is missing when the sun is strong.</p>
+        <div class="pv-destaque-num">
+          <div><strong>−12 °C</strong><span>on pavement in the shade, compared with the sun</span></div>
+          <div><strong>−3 °C</strong><span>on cobblestone in the sun, compared with asphalt in the sun</span></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="container estreito texto">
+      <p class="limitacoes"><strong>Limitations:</strong> It was a single day, with one reading per point and only five points in the shade. We separated sun and shade by looking at the photos. The camera used the same emissivity (0.95) for every pavement, which may slightly shift the comparison between them. Interlocking block appears at a single point, in the shade, so it cannot be assessed. The first thermal image at 7 pm was left out of the means because its value was out of line with the others.</p>
+
+      <section class="publicacao" id="publicacao">
+        <p class="rotulo">Publication</p>
+        <div class="pub-grade">
+          <div class="pub-capa" aria-hidden="true"><div class="fig" style="background-image:url('../../../projetos/caminhada-pici/img/termica-24.webp')"></div><div class="txt"><span class="tp">Paper</span><span class="vn">40º ANPET</span><span class="an">Búzios · 2026</span></div></div>
+          <div>
+            <h3 lang="pt-BR">Avaliação da influência dos tipos de pavimento e da cobertura vegetal no conforto térmico de rotas para pedestres no Campus do Pici - UFC</h3>
+            <p><i>(Influence of pavement types and vegetation cover on the thermal comfort of pedestrian routes on the Pici campus, UFC; in Portuguese.)</i></p>
+            <p>Ribas, L. V. S.; Santos, J. R. P.; Soriano, M. A. G.; Castelo Branco, V. T. F. <i>40º Congresso de Pesquisa e Ensino em Transportes (ANPET)</i>, Búzios, 2026.</p>
+            <p>This page is a new reading of the field data, focused on sun and shade. Some results differ from the paper.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="referencias-bloco" id="referencias">
+        <p class="rotulo">References</p>
+        <ol class="referencias">
+          <li id="ref-1">PETALAS, K. V. <i>Estudo da sensação térmica e definição de limites de conforto para espaços abertos na cidade de Fortaleza, CE</i>. Tese (Doutorado em Engenharia Civil) – Universidade Federal do Ceará, Fortaleza, 2015. <i>(Doctoral thesis on thermal sensation and comfort limits in open spaces in Fortaleza; in Portuguese.)</i> <a href="https://repositorio.ufc.br/handle/riufc/11385" target="_blank" rel="noopener">repository</a></li>
+          <li id="ref-2">ONSET. <i>HOBO MX1101 Data Logger</i>. Data sheet. <a href="https://core.instrumart.com/assets/HOBO-MX1101-Datasheet.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ol>
+      </section>
+
+      <a class="voltar" href="../../index.html#projetos">← All projects</a>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 Roberto Santos · Content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, except images credited to third parties</span>
+      <span>
+        <a href="mailto:jose.roberto.santos@det.ufc.br">email</a> ·
+        <a href="https://lattes.cnpq.br/1352389806290653" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://orcid.org/0009-0001-5398-888X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="https://github.com/laibras" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.instagram.com/tramaufc/" target="_blank" rel="noopener">Trama</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../projetos/caminhada-pici/caminhada.js?v=4"></script>
+</body>
+</html>
